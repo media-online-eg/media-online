@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ميديا أون لاين | بوابة الإعلام والتكنولوجيا</title>
+<link rel="alternate" type="application/rss+xml" title="ميديا أون لاين" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -130,6 +131,14 @@ a{color:var(--c1);text-decoration:none}
 .art .lnk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lnk.own{color:var(--c1);border-color:var(--line2)}
 .empty{background:var(--card);border:1px dashed var(--line2);border-radius:18px;padding:34px;text-align:center;color:var(--muted);font-size:14.5px}
+
+/* search */
+.sbox{position:relative;max-width:640px;margin:0 auto 34px}
+.sbox input{width:100%;font:inherit;font-size:15.5px;color:var(--txt);background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px 50px 14px 18px;outline:none;transition:.25s}
+.sbox input::placeholder{color:var(--muted2)}
+.sbox input:focus{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.sbox svg{position:absolute;inset-inline-start:auto;right:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.scount{max-width:640px;margin:-22px auto 26px;text-align:center;font-size:13.5px;color:var(--muted)}
 
 /* tools */
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:38px}
@@ -288,8 +297,10 @@ footer .fl a:hover{color:var(--c1)}
     </div>
   </div>
 
+  <div class="sbox"><input id="q" type="search" placeholder="ابحث في المقالات بالعنوان أو النص…" aria-label="بحث في المقالات" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+  <div class="scount" id="qc" style="display:none"></div>
   <div class="shd rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 9l-4 3.9 1 5.6-5-2.8-5 2.8 1-5.6L4 9l5.6-.8z"/></svg></div>
-    <div><h2>أحدث المقالات</h2><div class="sub">آخر ما نشرناه في كل الأقسام</div></div><div class="ln"></div></div>
+    <div><h2 id="lt">أحدث المقالات</h2><div class="sub" id="ls">آخر ما نشرناه في كل الأقسام</div></div><div class="ln"></div></div>
   <div class="grid" id="latest"><div class="empty">جارٍ تحميل المقالات...</div></div>
 </section>
 
@@ -569,10 +580,29 @@ function renderArts(){
     var items=list.filter(function(a){return a.cat===cat});
     g.innerHTML=items.length?items.map(function(a){return artCard(a,false)}).join(""):'<div class="empty">ستُضاف مقالات هذا القسم قريبًا بإذن الله.</div>';
   });
-  var lat=document.getElementById('latest');
-  var six=list.slice(0,6);
-  lat.innerHTML=six.length?six.map(function(a){return artCard(a,true)}).join(""):'<div class="empty">ستُضاف المقالات قريبًا بإذن الله.</div>';
+  renderLatest();
 }
+function nrm(t){return String(t||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+function renderLatest(){
+  if(!ARTS)return;
+  var list=ARTS.slice().reverse();
+  var lat=document.getElementById('latest'), qi=document.getElementById('q'), qc=document.getElementById('qc');
+  var q=nrm(qi?qi.value:'').trim();
+  var lt=document.getElementById('lt'), ls=document.getElementById('ls');
+  if(!q){
+    var six=list.slice(0,6);
+    lat.innerHTML=six.length?six.map(function(a){return artCard(a,true)}).join(""):'<div class="empty">ستُضاف المقالات قريبًا بإذن الله.</div>';
+    qc.style.display='none'; lt.textContent='أحدث المقالات'; ls.textContent='آخر ما نشرناه في كل الأقسام';
+    return;
+  }
+  var words=q.split(/\s+/).filter(Boolean);
+  var hits=list.filter(function(a){var h=nrm(a.title+' '+a.body);return words.every(function(w){return h.indexOf(w)>-1})});
+  lat.innerHTML=hits.length?hits.slice(0,30).map(function(a){return artCard(a,true)}).join(""):'<div class="empty">لا توجد مقالات مطابقة. جرّب كلمة أخرى.</div>';
+  qc.style.display='block'; qc.textContent=hits.length?('عدد النتائج: '+hits.length+(hits.length>30?' (يعرض أول 30)':'')):'لا نتائج';
+  lt.textContent='نتائج البحث'; ls.textContent='في العنوان ونص المقال';
+}
+(function(){var qi=document.getElementById('q');if(qi){var t;qi.addEventListener('input',function(){clearTimeout(t);t=setTimeout(renderLatest,150)})}
+  var h=(location.hash||'').replace('#','');if(h&&document.getElementById('s-'+h))go(h)})();
 function loadArts(){
 fetchTab('مقالات',function(rows){
   if(rows){
