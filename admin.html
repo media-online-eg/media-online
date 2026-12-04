@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | ميديا أون لاين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0e1d;--ink2:#0e1430;--card:#121a3c;--card2:#161f47;--line:rgba(148,163,255,.14);--line2:rgba(148,163,255,.28);--txt:#eef1ff;--muted:#a6b0d8;--c1:#22d3ee;--c2:#8b5cf6;--grad:linear-gradient(90deg,var(--c1),var(--c2))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--ink);color:var(--txt);line-height:1.8;background-image:radial-gradient(800px 420px at 85% -60px, rgba(139,92,246,.18), transparent 60%),radial-gradient(700px 400px at 10% -40px, rgba(34,211,238,.12), transparent 60%);background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.hd{text-align:center;margin-bottom:26px}
+.hd h1{font-size:28px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd p{color:var(--muted);font-size:14px}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:420px;margin:0 auto}
+.gate label,.card label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+.gate label:first-child{margin-top:0}
+input,textarea,select{width:100%;font:inherit;font-size:14.5px;color:var(--txt);background:var(--ink2);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;outline:none;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--c1)}
+textarea{min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-weight:900;font-size:15.5px;padding:13px;border-radius:13px;border:0;cursor:pointer;background:var(--grad);color:#081018;margin-top:18px;transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.msg{display:none;margin-top:14px;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700}
+.msg.ok{display:block;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:var(--c1)}
+.msg.er{display:block;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.4);color:#fda4af}
+.msg.wt{display:block;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fcd34d}
+.panel{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:18px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;inset-inline-start:0;inset-inline-end:0;height:3px;background:var(--grad)}
+.card h2{font-size:18px;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 svg{width:20px;height:20px;stroke:var(--c1);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:6px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs div{position:relative;width:86px;height:86px;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs b{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.filebtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:inherit;font-weight:800;font-size:13.5px;color:var(--c1);background:none;border:1px dashed var(--line2);border-radius:12px;padding:10px 16px;cursor:pointer}
+.filebtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:13px;color:var(--muted);margin-top:6px}
+.note a{color:var(--c1);font-weight:800}
+.logout{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;display:block;margin:18px auto 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <h1>لوحة التحكم</h1>
+    <p>ميديا أون لاين — النشر والتحديث دون الحاجة إلى محرر الموقع</p>
+  </div>
+
+  <div class="gate" id="gate">
+    <label for="pw">كلمة السر</label>
+    <input type="password" id="pw" autocomplete="off" placeholder="أدخل كلمة السر">
+    <button class="btn" id="enter">دخول</button>
+    <div class="msg" id="gm"></div>
+  </div>
+
+  <div class="panel" id="panel">
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 13h6"/></svg>نشر مقال جديد</h2>
+      <p class="sub">يظهر المقال في قسمه وفي «أحدث المقالات» على الرئيسية خلال دقيقة تقريبًا.</p>
+      <label for="a-cat">القسم</label>
+      <select id="a-cat">
+        <option value="تقنية">أخبار التقنية</option>
+        <option value="ذكاء">الذكاء الاصطناعي</option>
+        <option value="إعلام">الإعلام</option>
+        <option value="تصميم">تصميم</option>
+      </select>
+      <label for="a-title">عنوان المقال</label>
+      <input id="a-title" placeholder="مثال: أداة جديدة تختصر عليك ساعات من العمل">
+      <label for="a-body">نص المقال</label>
+      <textarea id="a-body" placeholder="اكتب المقال هنا... اترك سطرًا فارغًا بين الفقرات"></textarea>
+      <label for="a-link">رابط خارجي (اختياري)</label>
+      <input id="a-link" placeholder="https://..." dir="ltr" style="text-align:left">
+      <button class="filebtn" id="a-pick"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>إضافة صور (حتى 6)</button>
+      <input type="file" id="a-file" accept="image/*" multiple hidden>
+      <div class="thumbs" id="a-th"></div>
+      <button class="btn" id="a-go">نشر المقال</button>
+      <div class="msg" id="a-m"></div>
+    </div>
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/></svg>إضافة فيديو أو مقال لقسم الشروحات</h2>
+      <p class="sub">يظهر في «مكتبة الشروحات» بصفحة شروحات وأدوات مجانية.</p>
+      <label for="l-title">العنوان</label>
+      <input id="l-title" placeholder="مثال: شرح أداة CapCut من الصفر">
+      <label for="l-kind">النوع</label>
+      <select id="l-kind">
+        <option value="فيديو">فيديو</option>
+        <option value="مقال">مقال</option>
+      </select>
+      <label for="l-url">الرابط</label>
+      <input id="l-url" placeholder="https://..." dir="ltr" style="text-align:left">
+      <label for="l-desc">وصف قصير (اختياري)</label>
+      <input id="l-desc" placeholder="سطر واحد يصف المحتوى">
+      <button class="btn" id="l-go">إضافة إلى المكتبة</button>
+      <div class="msg" id="l-m"></div>
+    </div>
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M7.5 9h6M7.5 13h6"/></svg>خبر سريع لشريط الأخبار</h2>
+      <p class="sub">سطر واحد يظهر في الشريط المتحرك أعلى الموقع.</p>
+      <label for="t-text">نص الخبر</label>
+      <input id="t-text" placeholder="مثال: قريبًا — سلسلة شروحات جديدة على القناة">
+      <label for="t-url">رابط (اختياري)</label>
+      <input id="t-url" placeholder="https://..." dir="ltr" style="text-align:left">
+      <button class="btn" id="t-go">نشر في الشريط</button>
+      <div class="msg" id="t-m"></div>
+    </div>
+
+    <div class="note">تظهر التحديثات على الموقع خلال دقيقة تقريبًا دون إعادة نشر. للتعديل الكامل أو حذف محتوى قديم:
+      <a href="https://docs.google.com/spreadsheets/d/1FIeQmcXnZHM0dZcL2sc5ISGjGKKhwF9Tc1ZZOQ7UJ-0/edit" target="_blank" rel="noopener">فتح جدول البيانات</a> (يتطلب تسجيل الدخول بحسابك).</div>
+
+    <button class="logout" id="out">تسجيل الخروج</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbwQAEKQL6I9ABCCBD0rtS8LmG5n9aeyy2QfMrrb7ORu7qI40_9Ft8lKNTN3V9U7poBr/exec", MAX=6, CODE="";
+var $=function(i){return document.getElementById(i)};
+function msg(el,t,c){var m=$(el);m.className="msg "+c;m.textContent=t}
+function busy(b,on){b.disabled=on}
+
+function failMsg(v){
+  if(v&&v.error==='badcode')return "كلمة السر غير صحيحة.";
+  if(v&&v.error==='locked')return "توقف مؤقت بعد محاولات كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى.";
+  return "تعذر الحفظ. تأكد من البيانات وحاول مرة أخرى.";
+}
+function post(payload,cb){
+  fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(v){cb(v)})
+    .catch(function(){cb(null)});
+}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+/* الدخول */
+function unlock(){
+  $("gate").style.display="none";$("panel").style.display="block";
+  try{sessionStorage.setItem("mo_admin","1");sessionStorage.setItem("mo_code",CODE)}catch(e){}
+}
+$("enter").onclick=function(){
+  var v=$("pw").value.trim();
+  if(!v){msg("gm","اكتب كلمة السر.","er");return}
+  busy($("enter"),true);
+  fetch(API+"?check=1&code="+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(r2){
+    busy($("enter"),false);
+    if(r2&&r2.ok){CODE=v;$("pw").value="";unlock()}
+    else msg("gm",failMsg(r2),"er");
+  }).catch(function(){busy($("enter"),false);msg("gm","تعذر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.","er")});
+};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("enter").click()});
+$("out").onclick=function(){try{sessionStorage.removeItem("mo_admin");sessionStorage.removeItem("mo_code")}catch(e){}CODE="";$("panel").style.display="none";$("gate").style.display="block"};
+try{if(sessionStorage.getItem("mo_admin")==="1"){CODE=sessionStorage.getItem("mo_code")||"";if(CODE)unlock()}}catch(e){}
+
+/* صور المقال */
+var ph=[];
+function shrink(file,cb){var u=URL.createObjectURL(file),im=new Image();
+im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,1280/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.round(w*s);cv.height=Math.round(h*s);
+cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cb(cv.toDataURL("image/jpeg",0.8))};
+im.onerror=function(){URL.revokeObjectURL(u);cb(null)};im.src=u}
+function draw(){var th=$("a-th");th.innerHTML="";ph.forEach(function(d,i){var v=document.createElement("div"),g=document.createElement("img");g.src=d;var x=document.createElement("b");x.textContent="×";x.onclick=function(){ph.splice(i,1);draw()};v.appendChild(g);v.appendChild(x);th.appendChild(v)})}
+$("a-pick").onclick=function(){$("a-file").click()};
+$("a-file").onchange=function(){var fs=[].slice.call(this.files||[]),self=this;if(!fs.length)return;
+var room=MAX-ph.length;if(fs.length>room)msg("a-m","الحد الأقصى "+MAX+" صور. أُضيفت "+Math.max(room,0)+" فقط.","wt");
+fs=fs.slice(0,Math.max(room,0));var n=fs.length;if(!n){self.value="";return}
+fs.forEach(function(f){shrink(f,function(d){if(d)ph.push(d);if(--n===0){draw();self.value=""}})})};
+
+/* نشر مقال */
+$("a-go").onclick=function(){
+  var t=$("a-title").value.trim(),b=$("a-body").value.trim();
+  if(!t){msg("a-m","اكتب عنوان المقال.","er");return}
+  if(!b){msg("a-m","اكتب نص المقال.","er");return}
+  var btn=this;busy(btn,true);msg("a-m","جارٍ النشر...","wt");
+  post({code:CODE,action:"article",cat:$("a-cat").value,title:t,body:b,link:$("a-link").value.trim(),images:ph.map(function(d){return{data:d.split(",")[1]}})},function(v){
+    busy(btn,false);
+    if(v&&v.ok){msg("a-m","تم نشر المقال بنجاح. سيظهر على الموقع خلال دقيقة.","ok");
+      $("a-title").value="";$("a-body").value="";$("a-link").value="";ph=[];draw()}
+    else msg("a-m",failMsg(v),"er");
+  });
+};
+
+/* إضافة رابط */
+$("l-go").onclick=function(){
+  var t=$("l-title").value.trim(),u=$("l-url").value.trim();
+  if(!t){msg("l-m","اكتب العنوان.","er");return}
+  if(!/^https?:\/\//.test(u)){msg("l-m","اكتب رابطًا صحيحًا يبدأ بـ https://","er");return}
+  var btn=this;busy(btn,true);msg("l-m","جارٍ الإضافة...","wt");
+  post({code:CODE,action:"link",title:t,kind:$("l-kind").value,url:u,desc:$("l-desc").value.trim()},function(v){
+    busy(btn,false);
+    if(v&&v.ok){msg("l-m","تمت الإضافة إلى مكتبة الشروحات. ستظهر خلال دقيقة.","ok");
+      $("l-title").value="";$("l-url").value="";$("l-desc").value=""}
+    else msg("l-m",failMsg(v),"er");
+  });
+};
+
+/* خبر الشريط */
+$("t-go").onclick=function(){
+  var t=$("t-text").value.trim();
+  if(!t){msg("t-m","اكتب نص الخبر.","er");return}
+  var btn=this;busy(btn,true);msg("t-m","جارٍ النشر...","wt");
+  post({code:CODE,action:"ticker",text:t,url:$("t-url").value.trim()},function(v){
+    busy(btn,false);
+    if(v&&v.ok){msg("t-m","تم نشر الخبر في الشريط. سيظهر خلال دقيقة.","ok");$("t-text").value="";$("t-url").value=""}
+    else msg("t-m",failMsg(v),"er");
+  });
+};
+})();
+</script>
+</body>
+</html>
