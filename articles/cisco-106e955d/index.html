@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 7: قوائم التحكم في الوصول ACL: كيف تسمح لجهاز وتمنع آخر؟ | ميديا أون لاين</title>
+<meta name="description" content="تخيل أن شبكة شركتك فيها قسم المحاسبة وقسم الضيوف، وتريد أن يصل المحاسبون إلى الخادم المالي وألا يصل إليه أحد غيرهم. هنا تأتي قوائم التحكم في الوصول (ACL)،">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/articles/cisco-106e955d/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الدرس 7: قوائم التحكم في الوصول ACL: كيف تسمح لجهاز وتمنع آخر؟">
+<meta property="og:description" content="تخيل أن شبكة شركتك فيها قسم المحاسبة وقسم الضيوف، وتريد أن يصل المحاسبون إلى الخادم المالي وألا يصل إليه أحد غيرهم. هنا تأتي قوائم التحكم في الوصول (ACL)،">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/articles/cisco-106e955d/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 7: قوائم التحكم في الوصول ACL: كيف تسمح لجهاز وتمنع آخر؟", "description": "تخيل أن شبكة شركتك فيها قسم المحاسبة وقسم الضيوف، وتريد أن يصل المحاسبون إلى الخادم المالي وألا يصل إليه أحد غيرهم. هنا تأتي قوائم التحكم في الوصول (ACL)،", "inLanguage": "ar", "mainEntityOfPage": "https://media-online-eg.github.io/media-online/articles/cisco-106e955d/", "publisher": {"@type": "Organization", "name": "ميديا أون لاين"}, "author": {"@type": "Person", "name": "أشرف الطاهر"}, "articleSection": "كورسات سيسكو", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
+<style>
+:root{--bg:#070b18;--card:#0f1730;--txt:#e8ecf8;--muted:#9aa7c7;--c1:#5ee7ff;--c2:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.95}
+a{color:var(--c1)}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #1b2547;padding-bottom:14px;margin-bottom:26px}
+.brand{font-weight:900;font-size:19px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:999px;background:#132043;color:var(--c1);margin-bottom:14px}
+h1{font-size:30px;line-height:1.5;margin:6px 0 10px}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+.cover{width:100%;height:auto;border-radius:16px;margin:6px 0 24px;display:block}
+p{font-size:17px;margin:0 0 18px}
+.src{font-size:14px;color:var(--muted)}
+h2{font-size:20px;margin:34px 0 12px}
+ul.rel{padding-inline-start:18px}
+ul.rel li{margin:8px 0;font-size:15.5px}
+footer{margin-top:44px;border-top:1px solid #1b2547;padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted currentColor}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="https://media-online-eg.github.io/media-online/">ميديا أون لاين</a><a href="https://media-online-eg.github.io/media-online/">الموقع الرئيسي</a></div>
+<span class="badge">كورسات سيسكو</span>
+<h1>الدرس 7: قوائم التحكم في الوصول ACL: كيف تسمح لجهاز وتمنع آخر؟</h1>
+<div class="meta">2026-12-04</div>
+<img class="cover" src="https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="الدرس 7: قوائم التحكم في الوصول ACL: كيف تسمح لجهاز وتمنع آخر؟" loading="lazy">
+<p>تخيل أن شبكة شركتك فيها قسم المحاسبة وقسم الضيوف، وتريد أن يصل المحاسبون إلى الخادم المالي وألا يصل إليه أحد غيرهم. هنا تأتي قوائم التحكم في الوصول (ACL)، وهي من أهم أدوات الراوتر في الحماية وتظهر دائمًا في مواد سيسكو التدريبية.</p>
+<p>ما هي؟ بحسب مادة «Access-control list» في ويكيبيديا، قائمة التحكم في الوصول هي قائمة صلاحيات مرتبطة بمورد في النظام، وتحدد من يُسمح له بالوصول إليه وما العمليات المسموحة. وفي الراوتر، تُطبَّق الفكرة على حركة الشبكة: قائمة قواعد يفحصها الجهاز واحدة تلو الأخرى لكل رزمة، ليقرر السماح أو المنع.</p>
+<p>القواعد الثلاث التي تحكم كل ACL في أجهزة سيسكو:</p>
+<p>الأولى، الترتيب من الأعلى إلى الأسفل. يقارن الراوتر الرزمة بالسطر الأول، فإن تطابقت نفّذ القرار وتوقف. فضع القواعد الأخص أولًا.</p>
+<p>الثانية، المنع الضمني في النهاية. كل قائمة تنتهي بقاعدة مخفية تمنع كل ما لم يُذكر صراحة. فإذا كتبت قواعد منع فقط فستمنع كل شيء، لذلك تحتاج أن تضيف سطر سماح في النهاية.</p>
+<p>الثالثة، الإسناد إلى واجهة واتجاه. القائمة لا تعمل حتى تُطبَّق على واجهة، إما للداخل (in) أو للخارج (out).</p>
+<p>الأنواع: القوائم القياسية تُرقَّم عادة من 1 إلى 99 وتفحص عنوان المصدر فقط. والقوائم الممتدة تُرقَّم عادة من 100 إلى 199 وتفحص المصدر والوجهة والبروتوكول والمنفذ. وقاعدة التطبيق المعتادة: القياسية قريبًا من الوجهة، والممتدة قريبًا من المصدر.</p>
+<p>القناع العكسي (Wildcard). تُكتب الشبكة مع قناع عكسي: الأصفار تعني «يجب أن يتطابق» والآحاد تعني «لا يهم». فالقناع 0.0.0.255 مع العنوان 192.168.10.0 يعني كل العناوين من 192.168.10.0 إلى 192.168.10.255.</p>
+<p>تمرين مع الحل: الشبكة 192.168.10.0/24 هي المحاسبة، والشبكة 192.168.20.0/24 هي الضيوف، والخادم عنوانه 192.168.30.10. نريد منع الضيوف من الوصول إلى الخادم والسماح لبقية الحركة. نكتب على الراوتر:</p>
+<p>access-list 110 deny ip 192.168.20.0 0.0.0.255 host 192.168.30.10<br>access-list 110 permit ip any any</p>
+<p>ثم نطبّقها على الواجهة القريبة من الضيوف للداخل:</p>
+<p>interface g0/1<br>ip access-group 110 in</p>
+<p>الشرح: السطر الأول يمنع أي رزمة مصدرها شبكة الضيوف ووجهتها الخادم. والثاني يسمح بالبقية، وبدونه سيمنع المنع الضمني كل شيء. وتطبيقها في اتجاه «in» على واجهة الضيوف يفحص الرزمة عند دخولها الراوتر.</p>
+<p>للتحقق: أمر show access-lists يعرض القواعد وعدد التطابقات لكل سطر، وshow ip interface يبين القائمة المطبقة.</p>
+<p>أسئلة تدريبية مع الحل:</p>
+<p>1) ماذا يحدث لو حذفنا سطر permit ip any any؟ الجواب: يمنع المنع الضمني كل حركة المرور عبر الواجهة، لأن الرزمة التي لا تطابق شيئًا تُمنع.</p>
+<p>2) ما الفرق بين القياسية والممتدة؟ الجواب: القياسية تفحص عنوان المصدر فقط، والممتدة تفحص المصدر والوجهة والبروتوكول والمنفذ.</p>
+<p>3) ماذا يعني القناع العكسي 0.0.0.255؟ الجواب: تتطابق أول ثلاث خانات تمامًا وتُهمل الرابعة، أي شبكة /24.</p>
+<p>4) لماذا يهم ترتيب القواعد؟ الجواب: لأن الراوتر يتوقف عند أول تطابق، فقاعدة عامة في الأعلى قد تلغي أثر قاعدة أخص تحتها.</p>
+<p>للتوسع بشكل رسمي ومجاني: مادة Cisco Networking Academy وموقع Skills for All (skillsforall.com) فيها مقررات مجانية تغطي أمن الشبكات، ووثائق سيسكو الرسمية على cisco.com تشرح أوامر القوائم. هذا الدرس كتابتنا الخاصة وليس نقلًا عن مواد سيسكو، وبعض تفاصيل الأوامر تختلف بين إصدارات IOS فراجع وثائق إصدارك.</p>
+<p>المصدر: مادة «Access-control list» في ويكيبيديا للتعريف العام، اطلعنا عليها بتاريخ 2026-12-04.</p>
+<p class="src"><a href="https://en.wikipedia.org/wiki/Access-control_list" target="_blank" rel="noopener">المصدر / الرابط الأصلي</a></p>
+<h2>مقالات ذات صلة</h2>
+<ul class="rel"><li><a href="../../cisco-16a15cd9/">الدرس 1: كيف تتكلم الأجهزة في الشبكة؟ شرح مبسّط لطبقات الشبكة</a></li>
+<li><a href="../../cisco-bdbd880d/">الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة</a></li>
+<li><a href="../../cisco-2f9c75ef/">الدرس 3: السويتش وشبكات VLAN: كيف تفصل الأقسام داخل شبكة واحدة؟</a></li>
+<li><a href="../../cisco-d2ce03da/">الدرس 4: الراوتر وجدول التوجيه: كيف تجد الرسالة طريقها بين الشبكات؟</a></li></ul>
+<footer>
+<span>ميديا أون لاين © 2026 — تصميم وتطوير: أشرف الطاهر</span>
+<a href="https://sites.google.com/view/media-online-eg" target="_blank" rel="noopener">نسخة احتياطية من الموقع</a>
+</footer>
+</div>
+</body>
+</html>
