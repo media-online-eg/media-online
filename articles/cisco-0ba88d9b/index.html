@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 9: التوجيه الديناميكي: أساسيات OSPF من دليل سيسكو | ميديا أون لاين</title>
+<meta name="description" content="في الدرس 4 تعلمنا التوجيه الثابت، وهو يعمل جيدًا في شبكة صغيرة. لكن مع عشرات الراوترات يصبح تعديل المسارات يدويًا مرهقًا. هنا يأتي التوجيه الديناميكي، وأحد">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/articles/cisco-0ba88d9b/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الدرس 9: التوجيه الديناميكي: أساسيات OSPF من دليل سيسكو">
+<meta property="og:description" content="في الدرس 4 تعلمنا التوجيه الثابت، وهو يعمل جيدًا في شبكة صغيرة. لكن مع عشرات الراوترات يصبح تعديل المسارات يدويًا مرهقًا. هنا يأتي التوجيه الديناميكي، وأحد">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/articles/cisco-0ba88d9b/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 9: التوجيه الديناميكي: أساسيات OSPF من دليل سيسكو", "description": "في الدرس 4 تعلمنا التوجيه الثابت، وهو يعمل جيدًا في شبكة صغيرة. لكن مع عشرات الراوترات يصبح تعديل المسارات يدويًا مرهقًا. هنا يأتي التوجيه الديناميكي، وأحد", "inLanguage": "ar", "mainEntityOfPage": "https://media-online-eg.github.io/media-online/articles/cisco-0ba88d9b/", "publisher": {"@type": "Organization", "name": "ميديا أون لاين"}, "author": {"@type": "Person", "name": "أشرف الطاهر"}, "articleSection": "كورسات سيسكو", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://images.pexels.com/photos/2881232/pexels-photo-2881232.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
+<style>
+:root{--bg:#070b18;--card:#0f1730;--txt:#e8ecf8;--muted:#9aa7c7;--c1:#5ee7ff;--c2:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.95}
+a{color:var(--c1)}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #1b2547;padding-bottom:14px;margin-bottom:26px}
+.brand{font-weight:900;font-size:19px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:999px;background:#132043;color:var(--c1);margin-bottom:14px}
+h1{font-size:30px;line-height:1.5;margin:6px 0 10px}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+.cover{width:100%;height:auto;border-radius:16px;margin:6px 0 24px;display:block}
+p{font-size:17px;margin:0 0 18px}
+.src{font-size:14px;color:var(--muted)}
+h2{font-size:20px;margin:34px 0 12px}
+ul.rel{padding-inline-start:18px}
+ul.rel li{margin:8px 0;font-size:15.5px}
+footer{margin-top:44px;border-top:1px solid #1b2547;padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted currentColor}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="https://media-online-eg.github.io/media-online/">ميديا أون لاين</a><a href="https://media-online-eg.github.io/media-online/">الموقع الرئيسي</a></div>
+<span class="badge">كورسات سيسكو</span>
+<h1>الدرس 9: التوجيه الديناميكي: أساسيات OSPF من دليل سيسكو</h1>
+<div class="meta">2026-12-04</div>
+<img class="cover" src="https://images.pexels.com/photos/2881232/pexels-photo-2881232.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="الدرس 9: التوجيه الديناميكي: أساسيات OSPF من دليل سيسكو" loading="lazy">
+<p>في الدرس 4 تعلمنا التوجيه الثابت، وهو يعمل جيدًا في شبكة صغيرة. لكن مع عشرات الراوترات يصبح تعديل المسارات يدويًا مرهقًا. هنا يأتي التوجيه الديناميكي، وأحد أشهر بروتوكولاته OSPF. نشرح في هذا الدرس الفكرة والخطوات الأساسية كما وردت في دليل سيسكو الرسمي، مع أسئلة تدريب بإجاباتها.</p>
+<p>ما هو OSPF؟ يصفه دليل سيسكو لسويتشات Catalyst 9200 بأنه بروتوكول بوابة داخلية (IGP) صُمم خصيصًا لشبكات IP، ويدعم التقسيم إلى شبكات فرعية، وهو بروتوكول حالة الارتباط (link-state). وتطبّق سيسكو الإصدار الثاني منه (OSPFv2) في IPv4، وللإصدار المخصص لـIPv6 قسم منفصل في الدليل نفسه.</p>
+<p>مفاهيم أساسية من الدليل. المناطق (areas): يذكر الدليل أن كل المناطق يجب أن تتصل بمنطقة العمود الفقري (backbone). والرقم المعطى لعملية OSPF (process-id) يُخصَّص محليًا ويمكن أن يكون أي عدد صحيح موجب، فهو لا يلزم أن يتطابق بين الراوترات. وتكلفة الواجهة (cost) تُحسب حسب عرض النطاق، بالمعادلة: قيمة مرجعية مقسومة على عرض نطاق الواجهة (ويمكن ضبط عرض النطاق بأمر bandwidth). وكلما قلّت التكلفة كان المسار أفضل.</p>
+<p>الإعداد الأساسي حسب الدليل. الخطوات بالترتيب:<br>1) enable ثم configure terminal.<br>2) router ospf process-id: لتفعيل OSPF والدخول إلى وضع الإعداد، مثال الدليل router ospf 15.<br>3) network address wildcard-mask area area-id: لتحديد الواجهات التي يعمل عليها OSPF ورقم المنطقة. يقول الدليل إن القناع يتيح تعريف واجهة أو عدة واجهات بأمر واحد، وإن رقم المنطقة قد يكون عددًا عشريًا أو بصيغة عنوان IP.<br>4) end ثم show ip protocols للتحقق من الإدخالات.<br>5) copy running-config startup-config لحفظ الإعداد.</p>
+<p>القناع هنا هو «قناع عكسي» (wildcard). قاعدة حسابية عامة: لشبكة بقناع 255.255.255.0 يكون العكسي 0.0.0.255، أي نطرح كل بايت من 255. فالمثال: network 192.168.1.0 0.0.0.255 area 0 (مثال تعليمي من عندنا لتوضيح الصيغة، وليس منسوخًا من الدليل).</p>
+<p>ضبط الواجهات. يذكر الدليل أوامر على مستوى الواجهة منها ip ospf cost لتحديد التكلفة يدويًا، وip ospf priority، وip ospf hello-interval، وip ospf dead-interval. ويقول إن مدة hello وdead يجب أن تتطابق بين جميع العقد على الشبكة نفسها. وافتراضيًا مدة hello عشر ثوانٍ، وdead أربعة أضعافها.</p>
+<p>الواجهات السلبية. لمنع إرسال حزم hello من واجهة تتصل بأجهزة مستخدمين، يتحدث الدليل عن إعداد الواجهة كـ passive. ولم نتحقق هنا من صيغة الأمر الدقيقة، فراجع الدليل قبل التطبيق.</p>
+<p>المراقبة. يورد الدليل أوامر منها show ip ospf interface وshow ip ospf neighbor detail وshow ip ospf [process-id] database.</p>
+<p>أخطاء شائعة: اختلاف مدة hello بين راوترين متصلين، وكتابة قناع عادي بدل العكسي في أمر network، ونسيان حفظ الإعداد.</p>
+<p>أسئلة تدريب:<br>س1: هل يجب أن يتطابق process-id بين راوترين متجاورين؟ الجواب: لا، فالدليل يقول إنه يُخصَّص محليًا.<br>س2: ما القناع العكسي للقناع 255.255.255.0؟ الجواب: 0.0.0.255.<br>س3: ما القيمة الافتراضية لمدة hello؟ الجواب: 10 ثوانٍ بحسب الدليل.<br>س4: أي أمر يتحقق من الجيران؟ الجواب: show ip ospf neighbor detail كما في الدليل.</p>
+<p>تنبيه: الدليل المرجعي مكتوب لسويتشات Catalyst 9200 بإصدار IOS XE 26.x، وقد تختلف التفاصيل بحسب الجهاز والإصدار. جرّب الأوامر في بيئة تدريب مثل Packet Tracer لا على شبكة عمل.</p>
+<p>المصدر الرسمي: Cisco، «Configuring OSPF» في IP Routing Configuration Guide لسويتشات Catalyst 9200 (cisco.com، رابط أدناه)، اطلعنا عليه بتاريخ 2026-12-04.</p>
+<p class="src"><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/configuration_guide/rtng/b_26x_rtng_9200_cg/configuring_ospf.html" target="_blank" rel="noopener">المصدر / الرابط الأصلي</a></p>
+<h2>مقالات ذات صلة</h2>
+<ul class="rel"><li><a href="../../cisco-16a15cd9/">الدرس 1: كيف تتكلم الأجهزة في الشبكة؟ شرح مبسّط لطبقات الشبكة</a></li>
+<li><a href="../../cisco-bdbd880d/">الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة</a></li>
+<li><a href="../../cisco-2f9c75ef/">الدرس 3: السويتش وشبكات VLAN: كيف تفصل الأقسام داخل شبكة واحدة؟</a></li>
+<li><a href="../../cisco-d2ce03da/">الدرس 4: الراوتر وجدول التوجيه: كيف تجد الرسالة طريقها بين الشبكات؟</a></li></ul>
+<footer>
+<span>ميديا أون لاين © 2026 — تصميم وتطوير: أشرف الطاهر</span>
+<a href="https://sites.google.com/view/media-online-eg" target="_blank" rel="noopener">نسخة احتياطية من الموقع</a>
+</footer>
+</div>
+</body>
+</html>
