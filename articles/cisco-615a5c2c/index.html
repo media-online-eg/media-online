@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 8: أمان المنافذ Port Security: كيف تمنع جهازًا غريبًا من استخدام منفذ السويتش؟ | ميديا أون لاين</title>
+<meta name="description" content="تخيل أن موظفًا وصل كابل شبكة من مكتبه إلى قاعة الاجتماعات وأوصل بالسويتش جهازًا غريبًا لا تعرفه. السويتش بشكل افتراضي لا يسأل: من هذا؟ هنا يأتي دور أمان ال">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/articles/cisco-615a5c2c/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الدرس 8: أمان المنافذ Port Security: كيف تمنع جهازًا غريبًا من استخدام منفذ السويتش؟">
+<meta property="og:description" content="تخيل أن موظفًا وصل كابل شبكة من مكتبه إلى قاعة الاجتماعات وأوصل بالسويتش جهازًا غريبًا لا تعرفه. السويتش بشكل افتراضي لا يسأل: من هذا؟ هنا يأتي دور أمان ال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/articles/cisco-615a5c2c/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 8: أمان المنافذ Port Security: كيف تمنع جهازًا غريبًا من استخدام منفذ السويتش؟", "description": "تخيل أن موظفًا وصل كابل شبكة من مكتبه إلى قاعة الاجتماعات وأوصل بالسويتش جهازًا غريبًا لا تعرفه. السويتش بشكل افتراضي لا يسأل: من هذا؟ هنا يأتي دور أمان ال", "inLanguage": "ar", "mainEntityOfPage": "https://media-online-eg.github.io/media-online/articles/cisco-615a5c2c/", "publisher": {"@type": "Organization", "name": "ميديا أون لاين"}, "author": {"@type": "Person", "name": "أشرف الطاهر"}, "articleSection": "كورسات سيسكو", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
+<style>
+:root{--bg:#070b18;--card:#0f1730;--txt:#e8ecf8;--muted:#9aa7c7;--c1:#5ee7ff;--c2:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.95}
+a{color:var(--c1)}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #1b2547;padding-bottom:14px;margin-bottom:26px}
+.brand{font-weight:900;font-size:19px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:999px;background:#132043;color:var(--c1);margin-bottom:14px}
+h1{font-size:30px;line-height:1.5;margin:6px 0 10px}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+.cover{width:100%;height:auto;border-radius:16px;margin:6px 0 24px;display:block}
+p{font-size:17px;margin:0 0 18px}
+.src{font-size:14px;color:var(--muted)}
+h2{font-size:20px;margin:34px 0 12px}
+ul.rel{padding-inline-start:18px}
+ul.rel li{margin:8px 0;font-size:15.5px}
+footer{margin-top:44px;border-top:1px solid #1b2547;padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted currentColor}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="https://media-online-eg.github.io/media-online/">ميديا أون لاين</a><a href="https://media-online-eg.github.io/media-online/">الموقع الرئيسي</a></div>
+<span class="badge">كورسات سيسكو</span>
+<h1>الدرس 8: أمان المنافذ Port Security: كيف تمنع جهازًا غريبًا من استخدام منفذ السويتش؟</h1>
+<div class="meta">2026-12-04</div>
+<img class="cover" src="https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="الدرس 8: أمان المنافذ Port Security: كيف تمنع جهازًا غريبًا من استخدام منفذ السويتش؟" loading="lazy">
+<p>تخيل أن موظفًا وصل كابل شبكة من مكتبه إلى قاعة الاجتماعات وأوصل بالسويتش جهازًا غريبًا لا تعرفه. السويتش بشكل افتراضي لا يسأل: من هذا؟ هنا يأتي دور أمان المنافذ (Port Security)، وهو من أوائل الأدوات التي يتعلمها دارس CCNA في حماية الطبقة الثانية.</p>
+<p>ما فكرته؟ بحسب دليل Cisco الرسمي، تتيح الخاصية تقييد الدخول إلى منفذ عبر تحديد عدد عناوين MAC المسموح بها والتعرف عليها. فإذا خصصت عناوين MAC آمنة لمنفذ، فإنه لا يمرر الإطارات التي عنوان مصدرها خارج المجموعة المحددة. وإذا وصل المنفذ إلى الحد الأقصى من العناوين وجاء جهاز بعنوان مختلف، تحدث «مخالفة أمنية» (Security Violation).</p>
+<p>أنواع عناوين MAC الآمنة كما يذكرها الدليل: الثابتة (Static) تكتبها بنفسك وتُحفظ في جدول العناوين وفي الإعداد الجاري. والديناميكية (Dynamic) يتعلمها السويتش وتُحفظ في جدول العناوين فقط وتُحذف عند إعادة التشغيل. والملتصقة (Sticky) يمكن تعلمها ديناميكيًا أو كتابتها يدويًا وتُضاف إلى الإعداد الجاري، فإن حفظت الإعداد لا يحتاج المنفذ إلى تعلمها من جديد بعد إعادة التشغيل.</p>
+<p>خطوات الإعداد كما في الدليل، على منفذ وصول:</p>
+<p>enable<br>configure terminal<br>interface gigabitethernet 1/0/1<br>switchport mode access<br>switchport port-security<br>switchport port-security maximum 2<br>switchport port-security violation restrict<br>switchport port-security mac-address sticky</p>
+<p>نقطة مهمة يذكرها الدليل: المنفذ في الوضع الافتراضي (dynamic auto) لا يمكن إعداده كمنفذ آمن، لذا اضبطه أولًا على access أو trunk. وأسماء المنافذ تختلف بحسب الجهاز، فاستبدل gigabitethernet 1/0/1 باسم منفذك.</p>
+<p>أوضاع المخالفة الأربعة:<br>protect: تُسقَط الإطارات ذات العناوين المجهولة بعد بلوغ الحد، دون أي إشعار بحدوث مخالفة.<br>restrict: تُسقَط الإطارات نفسها، لكن يُرسل إنذار SNMP ويُسجَّل في السجل ويزيد عداد المخالفات.<br>shutdown: يدخل المنفذ حالة error-disabled وتنطفئ لمبته، مع الإنذار والتسجيل والعداد.<br>shutdown vlan: يعطّل الشبكة الافتراضية المخالفة فقط بدل المنفذ كله.</p>
+<p>كيف تعيد منفذًا معطلًا؟ يذكر الدليل طريقتين: الأمر errdisable recovery cause psecure-violation في وضع الإعداد العام للاسترداد التلقائي، أو يدويًا بالأمرين shutdown ثم no shutdown على المنفذ.</p>
+<p>مثال تطبيقي: منفذ مكتب المحاسبة، وفيه حاسوب واحد وهاتف. اجعل الحد الأقصى 2 (والدليل ينصح بحد أقصى عنوانين مع الهاتف الصوتي)، والمخالفة restrict لتتلقى إنذارًا دون أن تقطع عمل الموظف. أما منفذ في قاعة عامة فالأنسب shutdown.</p>
+<p>أسئلة للتدريب<br>س1: ما الذي يميز الوضع protect عن restrict؟<br>س2: لماذا يرفض السويتش تفعيل port-security على منفذ لم تحدد وضعه؟<br>س3: ما الفرق بين العنوان الديناميكي والملتصق؟<br>س4: منفذ دخل error-disabled، كيف تعيده يدويًا؟</p>
+<p>الحلول<br>ج1: كلاهما يُسقط الإطارات المجهولة، لكن restrict يرسل إنذار SNMP ويسجل ويزيد العداد، بينما protect لا يخبرك بحدوث مخالفة.<br>ج2: لأن المنفذ في الوضع الافتراضي dynamic auto لا يمكن إعداده كمنفذ آمن، فيجب ضبطه على access أو trunk أولًا.<br>ج3: الديناميكي يُخزن في جدول العناوين فقط ويزول عند إعادة التشغيل، أما الملتصق فيُضاف إلى الإعداد الجاري ويبقى إن حفظت الإعداد.<br>ج4: بالأمرين shutdown ثم no shutdown على المنفذ، أو بتفعيل الاسترداد التلقائي لهذا السبب.</p>
+<p>تنبيه: هذا الدرس مكتوب بأسلوبنا من دليل Cisco لسويتشات Catalyst 9300، وصياغة بعض الأوامر والقيم الافتراضية قد تختلف في موديلك وإصدارك. لم نذكر أوامر العرض والتحقق لأننا لم نراجعها في الصفحة، فراجع قسم التحقق في دليل جهازك. وللتدريب المجاني استخدم Packet Tracer من Cisco Networking Academy.</p>
+<p>المصدر الرسمي الذي راجعناه: صفحتا «How to Configure Port Security» و«Port Security» في دليل إعداد الأمان لسويتشات Catalyst 9300 على موقع Cisco، اطلعنا عليهما بتاريخ 2026-12-04.</p>
+<p class="src"><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/port_security/g_how_to_configgure_port_security.html" target="_blank" rel="noopener">المصدر / الرابط الأصلي</a></p>
+<h2>مقالات ذات صلة</h2>
+<ul class="rel"><li><a href="../../cisco-16a15cd9/">الدرس 1: كيف تتكلم الأجهزة في الشبكة؟ شرح مبسّط لطبقات الشبكة</a></li>
+<li><a href="../../cisco-bdbd880d/">الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة</a></li>
+<li><a href="../../cisco-2f9c75ef/">الدرس 3: السويتش وشبكات VLAN: كيف تفصل الأقسام داخل شبكة واحدة؟</a></li>
+<li><a href="../../cisco-d2ce03da/">الدرس 4: الراوتر وجدول التوجيه: كيف تجد الرسالة طريقها بين الشبكات؟</a></li></ul>
+<footer>
+<span>ميديا أون لاين © 2026 — تصميم وتطوير: أشرف الطاهر</span>
+<a href="https://sites.google.com/view/media-online-eg" target="_blank" rel="noopener">نسخة احتياطية من الموقع</a>
+</footer>
+</div>
+</body>
+</html>
