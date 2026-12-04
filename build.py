@@ -216,6 +216,26 @@ def write_feed(arts):
                 '<description>مقالات عربية في التقنية والذكاء الاصطناعي والإعلام والرياضة والاقتصاد والثقافة وكورسات سيسكو.</description>'
                 '<language>ar</language>%s</channel></rss>\n' % (SITE, "".join(items)))
 
+def write_videos():
+    """Latest videos of the YouTube channel from its public RSS feed. Keeps the old file on failure."""
+    CH = "UCv-Js7rQ3we_5d3AQ37rKmg"
+    try:
+        req = urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + CH,
+                                     headers={"User-Agent": "media-online-build"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            xml = r.read().decode("utf-8", "replace")
+        out = []
+        for e in re.findall(r"<entry>.*?</entry>", xml, re.S)[:6]:
+            vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e).group(1)
+            ttl = html.unescape(re.search(r"<title>(.*?)</title>", e, re.S).group(1)).strip()
+            pub = re.search(r"<published>(.*?)</published>", e).group(1)[:10]
+            out.append({"id": vid, "t": ttl, "d": pub})
+        if out:
+            with open("videos.json", "w", encoding="utf-8") as f:
+                json.dump(out, f, ensure_ascii=False)
+    except Exception as ex:
+        print("videos.json not updated:", ex)
+
 def write_404():
     with open("404.html", "w", encoding="utf-8") as f:
         f.write("""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -281,6 +301,7 @@ a{color:#5ee7ff;text-decoration:none}h1{font-size:26px}li{margin:9px 0;font-size
     urls.append(SITE + "articles/")
     write_feed(arts)
     write_404()
+    write_videos()
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
