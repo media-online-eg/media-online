@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة | ميديا أون لاين</title>
+<meta name="description" content="التقسيم إلى شبكات فرعية (Subnetting) هو العقبة الأولى لأغلب المتعلمين، ليس لأنه صعب، بل لأن كثيرًا من الشروح تبدأ بالمعادلات قبل أن تشرح الفكرة. الفكرة بسي">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/articles/cisco-bdbd880d/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة">
+<meta property="og:description" content="التقسيم إلى شبكات فرعية (Subnetting) هو العقبة الأولى لأغلب المتعلمين، ليس لأنه صعب، بل لأن كثيرًا من الشروح تبدأ بالمعادلات قبل أن تشرح الفكرة. الفكرة بسي">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/articles/cisco-bdbd880d/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة", "description": "التقسيم إلى شبكات فرعية (Subnetting) هو العقبة الأولى لأغلب المتعلمين، ليس لأنه صعب، بل لأن كثيرًا من الشروح تبدأ بالمعادلات قبل أن تشرح الفكرة. الفكرة بسي", "inLanguage": "ar", "mainEntityOfPage": "https://media-online-eg.github.io/media-online/articles/cisco-bdbd880d/", "publisher": {"@type": "Organization", "name": "ميديا أون لاين"}, "author": {"@type": "Person", "name": "أشرف الطاهر"}, "articleSection": "كورسات سيسكو", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
+<style>
+:root{--bg:#070b18;--card:#0f1730;--txt:#e8ecf8;--muted:#9aa7c7;--c1:#5ee7ff;--c2:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.95}
+a{color:var(--c1)}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #1b2547;padding-bottom:14px;margin-bottom:26px}
+.brand{font-weight:900;font-size:19px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:999px;background:#132043;color:var(--c1);margin-bottom:14px}
+h1{font-size:30px;line-height:1.5;margin:6px 0 10px}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+.cover{width:100%;height:auto;border-radius:16px;margin:6px 0 24px;display:block}
+p{font-size:17px;margin:0 0 18px}
+.src{font-size:14px;color:var(--muted)}
+h2{font-size:20px;margin:34px 0 12px}
+ul.rel{padding-inline-start:18px}
+ul.rel li{margin:8px 0;font-size:15.5px}
+footer{margin-top:44px;border-top:1px solid #1b2547;padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted currentColor}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="https://media-online-eg.github.io/media-online/">ميديا أون لاين</a><a href="https://media-online-eg.github.io/media-online/">الموقع الرئيسي</a></div>
+<span class="badge">كورسات سيسكو</span>
+<h1>الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة</h1>
+<div class="meta">2026-12-04</div>
+<img class="cover" src="https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="الدرس 2: عناوين IP والتقسيم إلى شبكات فرعية بخطوات واضحة" loading="lazy">
+<p>التقسيم إلى شبكات فرعية (Subnetting) هو العقبة الأولى لأغلب المتعلمين، ليس لأنه صعب، بل لأن كثيرًا من الشروح تبدأ بالمعادلات قبل أن تشرح الفكرة. الفكرة بسيطة: لديك شبكة كبيرة، وتريد تقسيمها إلى شبكات أصغر منفصلة.</p>
+<p>كل عنوان IPv4 مكوّن من 32 بت، مقسمة إلى أربعة أجزاء يفصل بينها نقطة. القناع (Subnet Mask) يحدد أي جزء من العنوان يمثل الشبكة وأي جزء يمثل الجهاز. القناع 255.255.255.0 يعني أن أول ثلاثة أجزاء تحدد الشبكة، والجزء الأخير يحدد الجهاز، فيتسع لـ254 جهازًا بعد استثناء عنوان الشبكة وعنوان البث.</p>
+<p>الخطوة التي تجعل الحساب سهلًا هي تحويل الجزء الأخير إلى قوى الاثنين. عدد الأجهزة الممكنة يساوي 2 مرفوعة لعدد بتات الجهاز، ناقص اثنين. فإذا أخذت بتًا واحدًا للشبكة الفرعية، صار عندك شبكتان، كل واحدة تتسع لـ126 جهازًا. وإذا أخذت بتين، صار عندك أربع شبكات، كل واحدة 62 جهازًا.</p>
+<p>مثال كامل: الشبكة 192.168.1.0/24 تريد تقسيمها إلى أربع شبكات. نأخذ بتين من الجزء الأخير، فيصبح القناع 255.255.255.192، وقيمة الخطوة 64. إذًا الشبكات هي: 192.168.1.0، و192.168.1.64، و192.168.1.128، و192.168.1.192. لكل شبكة عنوان بث يسبق الشبكة التالية بمقدار واحد: 63 و127 و191 و255. والمدى القابل للاستخدام في الشبكة الأولى من 1 إلى 62.</p>
+<p>لماذا نستخدم هذا أصلًا؟ لأسباب عملية: فصل الأقسام عن بعضها (المحاسبة عن الموارد البشرية)، وتقليل حركة البث، وتحسين الأمان، وتنظيم العناوين بدل هدرها. في شبكة صغيرة قد لا تحتاجه، لكن في أي شبكة مؤسسية هو أساس التصميم.</p>
+<p>نصيحة توفّر عليك وقتًا في الاختبار والعمل: احفظ قيم الخطوة (2، 4، 8، 16، 32، 64، 128) واربطها بعدد البتات. ثم تدرب على قراءة العنوان بسرعة: ما الشبكة التي ينتمي إليها 192.168.1.130/26؟ الخطوة 64، إذًا هو في الشبكة 192.168.1.128، والمدى من 129 إلى 190، والبث 191.</p>
+<p>مصادر رسمية مجانية: دروس Cisco Skills for All في أساسيات الشبكات، ووثائق Cisco الرسمية عن التقسيم والعناوين. تدرب بعدها على أمثلة من عندك.</p>
+<p>أسئلة للتدريب<br>س1: لديك 10.0.0.0/24 وتريد شبكتين متساويتين. ما القناع وما مدى كل شبكة؟<br>س2: إلى أي شبكة ينتمي العنوان 172.16.5.200/26؟<br>س3: كم جهازًا صالحًا في شبكة /27؟</p>
+<p>الحلول<br>ج1: القناع 255.255.255.128 (خطوة 128). الشبكة الأولى 10.0.0.0 ومداها 1 إلى 126 وبثها 127. الثانية 10.0.0.128 ومداها 129 إلى 254 وبثها 255.<br>ج2: الخطوة 64، والمضاعفات 0 و64 و128 و192. العنوان 200 يقع بين 192 و255، إذًا شبكته 172.16.5.192، ومداها 193 إلى 254، وبثها 255.<br>ج3: /27 تعني 5 بتات للجهاز، أي 32 عنوانًا، ناقص عنوان الشبكة والبث = 30 جهازًا صالحًا.</p>
+<p>س4: تحتاج إلى خمس شبكات فرعية من الشبكة 192.168.10.0/24. كم بتًا تأخذ، وما القناع الجديد؟<br>ج4: بتان تعطيان أربع شبكات فقط وهذا لا يكفي، فنأخذ ثلاثة بتات فنحصل على ثماني شبكات. القناع الجديد /27 أي 255.255.255.224، والخطوة 32، وكل شبكة تتسع لثلاثين جهازًا صالحًا. القاعدة العامة: اختر أصغر عدد بتات يكفي حاجتك ثم تحقق من أن عدد الأجهزة في كل شبكة يلبي المطلوب.</p>
+
+<h2>مقالات ذات صلة</h2>
+<ul class="rel"><li><a href="../../cisco-16a15cd9/">الدرس 1: كيف تتكلم الأجهزة في الشبكة؟ شرح مبسّط لطبقات الشبكة</a></li></ul>
+<footer>
+<span>ميديا أون لاين © 2026 — تصميم وتطوير: أشرف الطاهر</span>
+<a href="https://sites.google.com/view/media-online-eg" target="_blank" rel="noopener">نسخة احتياطية من الموقع</a>
+</footer>
+</div>
+</body>
+</html>
