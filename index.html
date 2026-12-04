@@ -128,6 +128,7 @@ a{color:var(--c1);text-decoration:none}
 .art .imgs img:hover{transform:scale(1.03)}
 .art .lnk{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13.5px;font-weight:800;color:var(--c1)}
 .art .lnk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lnk.own{color:var(--c1);border-color:var(--line2)}
 .empty{background:var(--card);border:1px dashed var(--line2);border-radius:18px;padding:34px;text-align:center;color:var(--muted);font-size:14.5px}
 
 /* tools */
@@ -542,6 +543,7 @@ function fetchTab(tab,cb){
 
 /* ================= المقالات ================= */
 var ARTS=null;
+var SLUGS={};
 function artCard(a,clamp){
   var h='<div class="art rv in">';
   if(a.imgs.length)h+='<img class="cover" src="'+esc(a.imgs[0])+'" loading="lazy" alt="صورة المقال" onclick="window.open(\''+esc(a.imgs[0])+'\',\'_blank\')">';
@@ -553,6 +555,8 @@ function artCard(a,clamp){
   if(clamp&&a.body&&a.body.length>260)h+='<button class="more" onclick="this.previousElementSibling.classList.remove(\'clamp\');this.remove()">عرض المقال كاملًا</button>';
   if(a.imgs.length>1)h+='<div class="imgs">'+a.imgs.slice(1).map(function(u){return '<img src="'+esc(u)+'" loading="lazy" alt="صورة المقال" onclick="window.open(\''+esc(u)+'\',\'_blank\')">'}).join("")+'</div>';
   if(a.link)h+='<a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>رابط المقال</a>';
+  var _sl=SLUGS[a.title];
+  if(_sl)h+='<a class="lnk own" href="articles/'+_sl+'/"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>صفحة المقال</a>';
   h+='</div>';
   return h;
 }
@@ -569,6 +573,7 @@ function renderArts(){
   var six=list.slice(0,6);
   lat.innerHTML=six.length?six.map(function(a){return artCard(a,true)}).join(""):'<div class="empty">ستُضاف المقالات قريبًا بإذن الله.</div>';
 }
+function loadArts(){
 fetchTab('مقالات',function(rows){
   if(rows){
     var cats={تقنية:'أخبار التقنية',ذكاء:'الذكاء الاصطناعي',إعلام:'الإعلام',تصميم:'تصميم',أمن:'الأمن السيبراني',رياضة:'الرياضة',اقتصاد:'الاقتصاد',ثقافة:'الفن والثقافة',سيسكو:'كورسات سيسكو'};
@@ -580,6 +585,8 @@ fetchTab('مقالات',function(rows){
     document.querySelectorAll('.grid.arts,#latest').forEach(function(g){g.innerHTML='<div class="empty">تعذر تحميل المقالات الآن.</div>'});
   }
 });
+}
+fetch('articles.json').then(function(r){return r.json()}).then(function(l){l.forEach(function(x){SLUGS[x.t]=x.s})}).catch(function(){}).then(loadArts);
 
 /* ================= الشروحات (روابط) ================= */
 fetchTab('روابط',function(rows){
