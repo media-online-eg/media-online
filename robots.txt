@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://media-online-eg.github.io/media-online/sitemap.xml
