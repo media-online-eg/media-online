@@ -152,12 +152,12 @@ def main():
         f.write("""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كل المقالات | ميديا أون لاين</title>
-<meta name="description" content="فهرس كل مقالات موقع ميديا أون لاين: التقنية والذكاء الاصطناعي والرياضة والاقتصاد والفن والثقافة وكوسات سيسكو.">
+<meta name="description" content="فهرس كل مقالات موقع ميديا أون لاين: التقنية والذكاء الاصطناعي والرياضة والاقتصاد والفن والثقافة وكورسات سيسكو.">
 <link rel="canonical" href="%sarticles/">
-<style>body{margin:0;background:#070b18;color:#e8ecf8;font-family:Tahoma,system-ui,sans-serif;line-height:2;font-size:16px}
+<style>body{margin:0;background:#070b18;color:#e8ecf8;font-family:Tahoma,system-ui,sans-serif;line-height:2;padding:24px}
 a{color:#5ee7ff;text-decoration:none}h1{font-size:26px}li{margin:9px 0;font-size:16px}.d{color:#9aa7c7;font-size:13px}
 .wrap{max-width:820px;margin:0 auto}</style></head><body><div class="wrap">
-<h1>كل المقالات</h1><ul>%s</ul><p><a href="%s">العودة للموقظ</a></p></div></body></html>"""
+<h1>كل المقالات</h1><ul>%s</ul><p><a href="%s">العودة للموقع</a></p></div></body></html>"""
                 % (SITE, items, SITE))
     urls.append(SITE + "articles/")
     with open("sitemap.xml", "w", encoding="utf-8") as f:
@@ -165,8 +165,10 @@ a{color:#5ee7ff;text-decoration:none}h1{font-size:26px}li{margin:9px 0;font-size
         for u in urls:
             f.write("  <url><loc>%s</loc></url>\n" % esc(u))
         f.write("</urlset>\n")
+    with open("articles.json", "w", encoding="utf-8") as f:
+        json.dump([{"t": a["title"], "s": a["slug"]} for a in arts], f, ensure_ascii=False)
     with open("robots.txt", "w", encoding="utf-8") as f:
-        f.write("User-Agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: %ssitemap.xml\n" % SITE)
+        f.write("User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: %ssitemap.xml\n" % SITE)
     print("generated %d article pages" % len(arts))
 
 if __name__ == "__main__":
