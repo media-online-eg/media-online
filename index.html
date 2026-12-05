@@ -662,7 +662,7 @@ fetch('videos.json').then(function(r){return r.json()}).then(function(v){
 /* ================= روابط تيك توك (روابط فقط، من ملف tiktok.json) ================= */
 fetch('tiktok.json').then(function(r){return r.json()}).then(function(v){
   var b=document.getElementById('ttl');if(!b||!v||!v.length)return;
-  var ok=v.filter(function(x){return x&&/^https:\/\/(www|vm|vt)\.tiktok\.com\//.test(x.u||'')}).slice(0,5);
+  var ok=v.filter(function(x){return x&&/^https:\/\/(www|vm|vt)\.tiktok\.com\//.test(x.u||'')}).slice(0,6);
   if(!ok.length)return;
   b.insertAdjacentHTML('beforeend',ok.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener"><span>'+esc(x.t||'فيديو جديد على تيك توك')+'</span>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</a>'}).join(''));
   b.style.display='block';
