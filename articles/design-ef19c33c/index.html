@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب | ميديا أون لاين</title>
+<meta name="description" content="اختيار صيغة الصورة يبدو تفصيلة صغيرة، لكنه يغير سرعة صفحتك وجودة ما يراه الزائر. توثيق MDN من موزيلا يضع جدولًا واضحًا يمكن البناء عليه. SVG للرسوم الدقيقة">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/articles/design-ef19c33c/">
+<link rel="alternate" type="application/rss+xml" title="ميديا أون لاين" href="https://media-online-eg.github.io/media-online/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب">
+<meta property="og:description" content="اختيار صيغة الصورة يبدو تفصيلة صغيرة، لكنه يغير سرعة صفحتك وجودة ما يراه الزائر. توثيق MDN من موزيلا يضع جدولًا واضحًا يمكن البناء عليه. SVG للرسوم الدقيقة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/articles/design-ef19c33c/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب", "description": "اختيار صيغة الصورة يبدو تفصيلة صغيرة، لكنه يغير سرعة صفحتك وجودة ما يراه الزائر. توثيق MDN من موزيلا يضع جدولًا واضحًا يمكن البناء عليه. SVG للرسوم الدقيقة", "inLanguage": "ar", "mainEntityOfPage": "https://media-online-eg.github.io/media-online/articles/design-ef19c33c/", "publisher": {"@type": "Organization", "name": "ميديا أون لاين"}, "author": {"@type": "Person", "name": "أشرف الطاهر"}, "articleSection": "تصميم", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://images.pexels.com/photos/7128973/pexels-photo-7128973.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://media-online-eg.github.io/media-online/"}, {"@type": "ListItem", "position": 2, "name": "تصميم", "item": "https://media-online-eg.github.io/media-online/#design"}, {"@type": "ListItem", "position": 3, "name": "JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب", "item": "https://media-online-eg.github.io/media-online/articles/design-ef19c33c/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1d;--card:#121a3c;--card2:#161f47;--txt:#eef1ff;--muted:#a6b0d8;--c1:#22d3ee;--c2:#8b5cf6;--line:rgba(148,163,255,.14);--line2:rgba(148,163,255,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo',"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.95}
+a{color:var(--c1);text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.brand{font-weight:900;font-size:20px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.crumbs{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--c1)}.crumbs span.sep{margin:0 7px;opacity:.6}
+.badge{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid var(--line2);color:var(--c1);margin-bottom:12px}
+h1{font-size:30px;line-height:1.55;margin:6px 0 10px;font-weight:900}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.cover{width:100%;height:auto;border-radius:16px;margin:6px 0 24px;display:block}
+p{font-size:17px;margin:0 0 18px}
+.src{font-size:14px;color:var(--muted)}
+h2{font-size:21px;margin:36px 0 12px;font-weight:800}
+ul.rel{padding-inline-start:18px;margin:0}
+ul.rel li{margin:8px 0;font-size:15.5px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 6px}
+.share b{font-size:14px;color:var(--muted);font-weight:700}
+.share a{font-size:13.5px;font-weight:800;padding:7px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line2);color:var(--txt)}
+.share a:hover{background:var(--card2);color:var(--c1)}
+.author{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:30px 0 0}
+.author .av{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#081018;font-size:20px}
+.author b{display:block;font-size:16px}.author span{font-size:14px;color:var(--muted);line-height:1.8}
+#mostread{display:none}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--muted);border-bottom:1px dotted currentColor}
+@media(max-width:560px){h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="https://media-online-eg.github.io/media-online/">ميديا أون لاين</a><a href="https://media-online-eg.github.io/media-online/">الموقع الرئيسي</a></div>
+<nav class="crumbs" aria-label="مسار التنقل"><a href="https://media-online-eg.github.io/media-online/">الرئيسية</a><span class="sep">›</span><a href="https://media-online-eg.github.io/media-online/#design">تصميم</a><span class="sep">›</span><span>JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب</span></nav>
+<span class="badge">تصميم</span>
+<h1>JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب</h1>
+<div class="meta"><span>وقت القراءة: دقيقتان</span><span>آخر تحديث: 2026-12-05</span><span>بقلم أشرف الطاهر</span></div>
+<img class="cover" src="https://images.pexels.com/photos/7128973/pexels-photo-7128973.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="JPEG أم PNG أم WebP أم SVG؟ كيف تختار صيغة الصورة المناسبة للويب" loading="lazy">
+<p>اختيار صيغة الصورة يبدو تفصيلة صغيرة، لكنه يغير سرعة صفحتك وجودة ما يراه الزائر. توثيق MDN من موزيلا يضع جدولًا واضحًا يمكن البناء عليه.</p>
+<p>SVG للرسوم الدقيقة</p>
+<p>تصف MDN صيغة SVG بأنها صيغة متجهية، وتناسب عناصر الواجهة والأيقونات والرسوم البيانية التي يجب رسمها بدقة بأي حجم. فشعارك وأيقوناتك أفضل أن تكون SVG.</p>
+<p>JPEG للصور الفوتوغرافية</p>
+<p>تقول MDN إنها خيار جيد للضغط مع فقد بعض البيانات للصور الثابتة، وإنها الأكثر شيوعًا حاليًا، وتنصح بـ PNG حين تحتاج دقة أعلى في إعادة إنتاج الصورة، وبـ WebP أو AVIF إن أردت جودة وضغطًا أفضل.</p>
+<p>PNG للدقة والشفافية</p>
+<p>تفضّل MDN صيغة PNG على JPEG عندما تحتاج دقة في نسخ الصورة الأصلية أو شفافية. وهي مناسبة للقطات الشاشة وللرسوم ذات الحواف الحادة.</p>
+<p>WebP صيغة حديثة متوازنة</p>
+<p>تصفها MDN بأنها اختيار ممتاز للصور والصور المتحركة، وأنها تقدم ضغطًا أفضل بكثير من PNG وJPEG مع دعم الشفافية والإطارات المتحركة وعمق ألوان أعلى، وتدعمها متصفحات كروم وإيدج وفايرفوكس وأوبرا وسفاري.</p>
+<p>وماذا عن AVIF؟</p>
+<p>تذكر MDN أن AVIF يقدم ضغطًا أفضل قليلًا من WebP، لكن دعمه في المتصفحات أقل رسوخًا ولا يدعم العرض التدريجي. وتقول إن الوسيط المتوسط لضغط AVIF نحو 50% مقابل 30% لـ WebP على مجموعة اختبار من صور JPG. وتنصح بتوفير بديل بصيغة WebP أو JPEG أو PNG عبر عنصر picture.</p>
+<p>وGIF وAPNG؟</p>
+<p>GIF مقبول للرسوم البسيطة، لكن MDN تقترح PNG للصور الثابتة وWebP أو AVIF أو APNG للحركة.</p>
+<p>مثال تطبيقي</p>
+<p>لو بنيت صفحة لمتجر صغير: الشعار والأيقونات بصيغة SVG، وصور المنتجات بصيغة WebP مع بديل JPEG، ولقطة شاشة تشرح خطوة بصيغة PNG. هذا اقتراح منا مبني على الجدول، وليس قاعدة حرفية في المصدر.</p>
+<p>نصيحة أخيرة: لا تضع صورة بحجم 4000 بكسل في مكان يعرضها بعرض 400. الصيغة الجيدة لا تعوض الحجم الزائد. وهذه ملاحظة منا.</p>
+<p>وهناك سؤال شائع: هل أحوّل كل الصور إلى WebP الآن؟ جوابنا العملي أن تبدأ بالصور الأثقل في صفحاتك الأكثر زيارة، وتقارن الحجم والجودة قبل التعميم. وتذكّر أن بعض الأدوات القديمة قد لا تفتح WebP بسهولة، ولهذا يبقى الاحتفاظ بنسخة JPEG أو PNG احتياطية خيارًا جيدًا.</p>
+<p>وفي الرسوم المتجهة: ميزة SVG أنها تبقى حادة عند التكبير، وأنها نص يمكن تعديله وضغطه، وغالبًا تكون صغيرة الحجم للأيقونات. لكنها ليست مناسبة للصور الفوتوغرافية المعقدة، فهنا تعود المنافسة بين JPEG وWebP وAVIF. وهذه الخلاصة من فهمنا لوصف MDN.</p>
+<p>وأخيرًا، لا تنس وصفًا نصيًا للصورة (alt) ليستفيد منه قارئو الشاشة ومحركات البحث، فالصيغة لا تغني عنه.</p>
+<p>الخلاصة: SVG للأشكال والأيقونات، وJPEG أو WebP للصور، وPNG للدقة والشفافية، وAVIF عند الحاجة لأقصى ضغط مع بديل احتياطي.</p>
+<p>المصدر: صفحة «Image file type and format guide» على موقع MDN Web Docs، اطلعنا عليها بتاريخ 2026-12-05. الأمثلة التطبيقية منا.</p>
+<p class="src"><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" target="_blank" rel="noopener">المصدر / الرابط الأصلي</a></p>
+<div class="share"><b>شارك المقال:</b><a href="https://wa.me/?text=JPEG%20%D8%A3%D9%85%20PNG%20%D8%A3%D9%85%20WebP%20%D8%A3%D9%85%20SVG%D8%9F%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%B5%D9%8A%D8%BA%D8%A9%20%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%84%D9%88%D9%8A%D8%A8%20-%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7%20%D8%A3%D9%88%D9%86%20%D9%84%D8%A7%D9%8A%D9%86%20https%3A%2F%2Fmedia-online-eg.github.io%2Fmedia-online%2Farticles%2Fdesign-ef19c33c%2F" target="_blank" rel="noopener">واتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmedia-online-eg.github.io%2Fmedia-online%2Farticles%2Fdesign-ef19c33c%2F" target="_blank" rel="noopener">فيسبوك</a><a href="https://x.com/intent/post?text=JPEG%20%D8%A3%D9%85%20PNG%20%D8%A3%D9%85%20WebP%20%D8%A3%D9%85%20SVG%D8%9F%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%B5%D9%8A%D8%BA%D8%A9%20%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%84%D9%88%D9%8A%D8%A8%20-%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7%20%D8%A3%D9%88%D9%86%20%D9%84%D8%A7%D9%8A%D9%86&amp;url=https%3A%2F%2Fmedia-online-eg.github.io%2Fmedia-online%2Farticles%2Fdesign-ef19c33c%2F" target="_blank" rel="noopener">X</a></div>
+<div class="author"><div class="av">أ</div><div><b>أشرف الطاهر</b><span>صاحب «ميديا أون لاين». يكتب شروحات عربية مبسطة في التقنية والذكاء الاصطناعي والإعلام الرقمي، وله قناة على <a href="https://www.youtube.com/@AshrafEltaherOfficial" target="_blank" rel="noopener">يوتيوب</a>.</span></div></div>
+
+<h2>مقالات ذات صلة</h2>
+<ul class="rel"><li><a href="../design-f5e9881a/">المساحات البيضاء: سر التصميم الذي يرتاح له العين</a></li>
+<li><a href="../design-a8b1e107/">كيف تختار خطًا عربيًا مناسبًا لتصميمك؟</a></li>
+<li><a href="../design-a94febe9/">أساسيات التصميم: كيف تختار الألوان لتصميم متوازن</a></li>
+<li><a href="../design-6ab26a67/">هل نصك مقروء فعلًا؟ نسبة التباين في WCAG مع أمثلة محسوبة</a></li></ul>
+<footer>
+<span>ميديا أون لاين © 2026 — تصميم وتطوير: أشرف الطاهر</span>
+<span><a href="https://media-online-eg.github.io/media-online/articles/">كل المقالات</a> &nbsp; <a href="https://media-online-eg.github.io/media-online/feed.xml">RSS</a> &nbsp; <a href="https://sites.google.com/view/media-online-eg" target="_blank" rel="noopener">نسخة احتياطية من الموقع</a></span>
+</footer>
+</div>
+<script>try{var k="v_design-ef19c33c";if(!localStorage.getItem(k)){localStorage.setItem(k,"1");fetch("https://abacus.jasoncameron.dev/hit/media-online-eg-github-io/design-ef19c33c")}}catch(e){}</script>
+</body>
+</html>
