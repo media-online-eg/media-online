@@ -225,7 +225,7 @@ def write_videos():
         with urllib.request.urlopen(req, timeout=30) as r:
             xml = r.read().decode("utf-8", "replace")
         out = []
-        for e in re.findall(r"<entry>.*?</entry>", xml, re.S)[:6]:
+        for e in re.findall(r"<entry>.*?</entry>", xml, re.S)[:8]:
             vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e).group(1)
             ttl = html.unescape(re.search(r"<title>(.*?)</title>", e, re.S).group(1)).strip()
             pub = re.search(r"<published>(.*?)</published>", e).group(1)[:10]
