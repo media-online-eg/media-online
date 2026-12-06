@@ -263,6 +263,9 @@ def main():
         if not title:
             continue
         cover = next((u for u in imgs.split() if u.startswith("http")), "")
+        if "commons.wikimedia.org" in cover and "ويكيميديا" not in body:
+            _fn = cover.split("Special:FilePath/")[-1].split("?")[0].replace("_", " ")
+            body = body + "\n\nالصورة: ويكيميديا كومنز، ملف " + _fn + "، وتفاصيل رخصته على صفحة الملف."
         arts.append({"cat": cat, "title": title, "date": date, "body": body, "link": link,
                      "cover": cover, "fresh": "نعم" in fresh, "slug": slug_for(cat, title)})
     os.makedirs(OUT, exist_ok=True)
