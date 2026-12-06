@@ -725,7 +725,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var m=document.getEle
   b.disabled=true;say('جارٍ الإرسال...','');
   var body={name:n,message:msg,_subject:'رسالة جديدة من موقع ميديا أون لاين',_template:'table',_captcha:'false'};if(em){body.email=em;body._replyto=em}
   fetch('https://formsubmit.co/ajax/AshrafEltaherofficial@outlook.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-  .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){last=Date.now();f.reset();say('وصلتنا رسالتك، شكرًا لك.','ok')}else{say('تعذر الإرسال الآن. جرّب لاحقًا أو راسلنا على البريد.','er')}})
+  .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){last=Date.now();f.reset();say('وصلتنا رسالتك، شكرًا لك.','ok')}else if(j&&/activat/i.test(j.message||'')){say('الصندوق في انتظار التفعيل من صاحب الموقع. لم تصل رسالتك بعد، راسلنا على البريد مؤقتًا.','er')}else{say('تعذر الإرسال الآن. جرّب لاحقًا أو راسلنا على البريد.','er')}})
   .catch(function(){say('تعذر الإرسال الآن. جرّب لاحقًا أو راسلنا على البريد.','er')}).then(function(){b.disabled=false});
 });})();
 </script>
