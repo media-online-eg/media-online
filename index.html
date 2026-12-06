@@ -159,6 +159,7 @@ a{color:var(--c1);text-decoration:none}
 .vid .pl i::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #081018;margin-right:-3px}
 .vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 .vid .vt{padding:12px 14px;font-size:14px;font-weight:700;line-height:1.7}
+.vid .vs{display:inline-block;margin:12px 14px 0;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--grad);color:#081018}
 .vid .vd{padding:0 14px 12px;font-size:12px;color:var(--muted2)}
 
 /* tools */
@@ -649,10 +650,11 @@ fetchTab('مقالات',function(rows){
 fetch('articles.json').then(function(r){return r.json()}).then(function(l){l.forEach(function(x){SLUGS[x.t]=x.s})}).catch(function(){}).then(loadArts);
 
 /* ================= فيديوهات يوتيوب (تشغيل خفيف عند الضغط) ================= */
+function sr(s){s=s||'';var k=[['كانفا','كانفا'],['Canva','كانفا'],['ChatGPT','ChatGPT'],['جيميناي','جيميناي'],['Gemini','جيميناي'],['وورد','وورد'],['CapCut','CapCut'],['Perplexity','Perplexity'],['Copilot','Copilot'],['الذكاء الاصطناعى للمعلم','الذكاء الاصطناعي للمعلم']];for(var i=0;i<k.length;i++){if(s.indexOf(k[i][0])>-1)return k[i][1]}return ''}
 fetch('videos.json').then(function(r){return r.json()}).then(function(v){
   var g=document.getElementById('vids');if(!g||!v||!v.length)return;
-  g.innerHTML=v.slice(0,4).map(function(x){
-    return '<div class="vid"><button class="pl" data-id="'+esc(x.id)+'" aria-label="تشغيل: '+esc(x.t)+'"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(x.id)+'/hqdefault.jpg"><i></i></button><div class="vt">'+esc(x.t)+'</div>'+(x.d?'<div class="vd">'+esc(x.d)+'</div>':'')+'</div>';
+  g.innerHTML=v.slice(0,8).map(function(x){
+    return '<div class="vid">'+(sr(x.t)?'<div class="vs">'+sr(x.t)+'</div>':'')+'<button class="pl" data-id="'+esc(x.id)+'" aria-label="تشغيل: '+esc(x.t)+'"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(x.id)+'/hqdefault.jpg"><i></i></button><div class="vt">'+esc(x.t)+'</div>'+(x.d?'<div class="vd">'+esc(x.d)+'</div>':'')+'</div>';
   }).join('');
   g.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;
     var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';
