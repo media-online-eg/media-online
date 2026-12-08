@@ -326,6 +326,23 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
     clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove('on');},1900);
   }
 
+  function fullText(card){
+    var txt=card.querySelector('.dh-text').textContent.trim();
+    var ref=card.querySelector('.dh-ref').textContent.replace(/\s+/g,' ').trim();
+    return txt+'\n\n'+ref+'\n'+location.href;
+  }
+  function copyText(text,okMsg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(okMsg||'تم النسخ');},function(){legacyCopy(text,okMsg);});
+    } else { legacyCopy(text,okMsg); }
+  }
+  function legacyCopy(text,okMsg){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(okMsg||'تم النسخ'); }catch(e){ toast('تعذّر النسخ'); }
+    document.body.removeChild(ta);
+  }
+
   /* ---------- counters ---------- */
   var cards=[].slice.call(document.querySelectorAll('.dhikr'));
   var barFill=document.getElementById('barFill'), barTxt=document.getElementById('barTxt');
@@ -366,27 +383,19 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
       card.__cur=total; save(); render(); toast('تم تصفير العداد');
     });
     card.querySelector('[data-act=copy]').addEventListener('click',function(){
-      var txt=card.querySelector('.dh-text').textContent.trim();
-      var ref=card.querySelector('.dh-ref').textContent.replace(/\s+/g,' ').trim();
-      var full=txt+'\n\n'+ref+'\n'+location.href;
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(full).then(function(){toast('تم نسخ الذكر');},function(){toast('تعذّر النسخ');});
-      }else{
-        var ta=document.createElement('textarea'); ta.value=full; ta.setAttribute('readonly','');
-        ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
-        try{ document.execCommand('copy'); toast('تم نسخ الذكر'); }catch(e){ toast('تعذّر النسخ'); }
-        document.body.removeChild(ta);
-      }
+      copyText(fullText(card),'تم نسخ الذكر');
     });
     card.querySelector('[data-act=share]').addEventListener('click',function(){
       var txt=card.querySelector('.dh-text').textContent.trim();
-      var data={title:'أذكار الوضوء — نور على نور',text:txt+'\n\n'+location.href};
-      if(navigator.share){ navigator.share(data).catch(function(){}); }
-      else { toast('انسخ الذكر وشاركه'); }
+      var data={title:document.title,text:txt+'\n\n'+location.href};
+      if(navigator.share){
+        navigator.share(data).catch(function(){ copyText(fullText(card),'تم نسخ الذكر للمشاركة'); });
+      } else {
+        copyText(fullText(card),'تم نسخ الذكر للمشاركة');
+      }
     });
 
-    var tx=card.querySelector('.dh-text');
-    if(tx && tx.textContent.trim().length<=30) tx.classList.add('short');
+
     card.__render=render;
     render();
   });
