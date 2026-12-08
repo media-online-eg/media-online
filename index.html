@@ -242,6 +242,58 @@ footer .fl a:hover{color:var(--c1)}
   .grid{grid-template-columns:1fr}
   footer .shell{flex-direction:column;gap:20px}
 }
+
+/* ===== light theme (Dec 2026) ===== */
+
+:root{--ink:#e8f3ff;--ink2:#d6e9fc;--card:#ffffff;--card2:#f0f7ff;--line:#9db6d6;--line2:#4f78ad;--txt:#06182e;--muted:#1c3556;--muted2:#33496a;--c1:#0a54c8;--c2:#0b6e7f;--grad:linear-gradient(90deg,#0a54c8,#0b6e7f);--grad-soft:linear-gradient(135deg,#d6e9fc,#d6e9fc)}
+body{background:#e8f3ff!important;color:#06182e!important;font-size:17px}
+body *{text-shadow:none!important}
+.topbar,.nav{background:#ffffff!important;backdrop-filter:none!important;border-bottom:2px solid #9db6d6!important}
+.hero::before,.hero::after{opacity:.35}
+.nb.on{color:#0a54c8!important;font-weight:900} .nb:hover{color:#0a54c8}
+.nb{font-size:15.5px!important}
+.btn.p,.ticker .lbl,.badge.new,.vid .vs,.tool .free,.cf button{color:#fff!important}
+.ticker .lbl svg{stroke:#fff!important} .vid .pl i::after{border-left-color:#fff!important}
+.art .bd,.cat p,.tool p,.panel p,.hero p{font-size:16px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0b6e7f!important;outline-offset:2px}
+.cat,.art,.tool,.fcard,.vid,.panel,.cta-card,.feat{border:1.5px solid #9db6d6!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important}
+.btn.g{border:2px solid #0a54c8!important;color:#0a54c8!important}
+.sbox input,.cf input,.cf textarea{border:2px solid #4f78ad!important;background:#fff!important;color:#06182e!important}
+footer{background:#d6e9fc!important}
+.tool .hd img.ti{border:1px solid #9db6d6!important}
+#s-tech,.cat[onclick*="'tech'"],#b-tech{--c1:#0a54c8;--c2:#0844a4;--grad:linear-gradient(90deg,#0a54c8,#0844a4);--tint:#e4ecf9}
+#b-tech.on{color:#0a54c8!important}
+#s-ai,.cat[onclick*="'ai'"],#b-ai{--c1:#6d28d9;--c2:#5920b1;--grad:linear-gradient(90deg,#6d28d9,#5920b1);--tint:#efe7fb}
+#b-ai.on{color:#6d28d9!important}
+#s-cyber,.cat[onclick*="'cyber'"],#b-cyber{--c1:#b91c1c;--c2:#971616;--grad:linear-gradient(90deg,#b91c1c,#971616);--tint:#f7e6e6}
+#b-cyber.on{color:#b91c1c!important}
+#s-media,.cat[onclick*="'media'"],#b-media{--c1:#a21caf;--c2:#84168f;--grad:linear-gradient(90deg,#a21caf,#84168f);--tint:#f5e6f6}
+#b-media.on{color:#a21caf!important}
+#s-sport,.cat[onclick*="'sport'"],#b-sport{--c1:#b03a08;--c2:#902f06;--grad:linear-gradient(90deg,#b03a08,#902f06);--tint:#f6e9e4}
+#b-sport.on{color:#b03a08!important}
+#s-econ,.cat[onclick*="'econ'"],#b-econ{--c1:#8a5a00;--c2:#714900;--grad:linear-gradient(90deg,#8a5a00,#714900);--tint:#f2ede3}
+#b-econ.on{color:#8a5a00!important}
+#s-culture,.cat[onclick*="'culture'"],#b-culture{--c1:#0e7490;--c2:#0b5f76;--grad:linear-gradient(90deg,#0e7490,#0b5f76);--tint:#e4f0f3}
+#b-culture.on{color:#0e7490!important}
+#s-design,.cat[onclick*="'design'"],#b-design{--c1:#3f6212;--c2:#33500e;--grad:linear-gradient(90deg,#3f6212,#33500e);--tint:#eaeee5}
+#b-design.on{color:#3f6212!important}
+#s-cisco,.cat[onclick*="'cisco'"],#b-cisco{--c1:#3730a3;--c2:#2d2785;--grad:linear-gradient(90deg,#3730a3,#2d2785);--tint:#e9e8f5}
+#b-cisco.on{color:#3730a3!important}
+#s-noor,.cat[onclick*="'noor'"],#b-noor{--c1:#047857;--c2:#036247;--grad:linear-gradient(90deg,#047857,#036247);--tint:#e3f0ed}
+#b-noor.on{color:#047857!important}
+#s-tools,.cat[onclick*="'tools'"],#b-tools{--c1:#be185d;--c2:#9b134c;--grad:linear-gradient(90deg,#be185d,#9b134c);--tint:#f8e6ed}
+#b-tools.on{color:#be185d!important}
+
+.cat{border-top:5px solid var(--c1)!important}
+.cat h3{color:var(--c1)!important}
+.cat .ic,.sec .shd .ic{background:var(--tint)!important;border-color:var(--c1)!important}
+.sec:not(#s-home) .shd{border-bottom:4px solid var(--c1);padding-bottom:16px}
+.sec:not(#s-home) .shd .ln{display:none}
+.sec:not(#s-home) .shd h2{color:var(--c1)}
+.sec:not(#s-home) .art{border-top:4px solid var(--c1)!important}
+.sec .badge{color:var(--c1)!important;background:var(--tint)!important;border-color:var(--c1)!important}
+.sec .badge.new{background:var(--grad)!important;color:#fff!important}
+/* ===== end light theme ===== */
 </style>
 </head>
 <body>
