@@ -73,6 +73,31 @@ a{color:var(--c1);text-decoration:none}
 .rmd .ic2{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#047857;display:flex;align-items:center;justify-content:center}
 .rmd .ic2 svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rmd b{display:block;font-size:16.5px;font-weight:800;color:#0b3b31;line-height:1.5}
+.rmd-go-wrap{display:flex;justify-content:center;margin:0 0 16px}
+.rmd-go{display:inline-flex;align-items:center;gap:9px;background:#047857;color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(4,120,87,.22)}
+.rmd-go svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rmd-go:hover{background:#036247}
+@media(max-width:640px){.rmd-go{font-size:13.5px;padding:11px 15px}}
+
+.qsec{display:flex!important;align-items:center;gap:14px;background:linear-gradient(135deg,#e3f0ed,#f6fbf9);border:1.5px solid #9fd3c5;border-radius:18px;padding:15px 17px;text-decoration:none;box-shadow:0 6px 18px rgba(4,120,87,.08);flex-direction:row!important}
+.qsec .qic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#047857;display:flex;align-items:center;justify-content:center}
+.qsec .qic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qsec .qsb{flex:1 1 auto;min-width:0}
+.qsec .qsb b{display:block;font-size:16px;font-weight:800;color:#0b3b31}
+.qsec .qsb small{display:block;font-size:12.5px;color:#3f6f62;margin-top:3px;line-height:1.7}
+.qsec .qsg{background:#047857;color:#fff;font-size:12.5px;font-weight:800;padding:9px 13px;border-radius:11px;white-space:nowrap}
+@media(max-width:640px){.qsec{flex-wrap:wrap;gap:10px;padding:13px}.qsec .qsg{width:100%;text-align:center}}
+.nchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.nch{background:var(--card);border:1.5px solid #9db6d6;color:#123;font-family:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:99px;cursor:pointer;transition:.2s}
+.nch:hover{border-color:#047857;color:#047857}
+.nch.on{background:#047857;border-color:#047857;color:#fff}
+.qcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#e3f0ed,#f6fbf9);border:1.5px solid #9fd3c5;border-radius:18px;padding:16px 18px;margin:0 0 22px;box-shadow:0 6px 18px rgba(4,120,87,.08)}
+.qcard .qic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#047857;display:flex;align-items:center;justify-content:center}
+.qcard .qic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qcard b{display:block;font-size:16.5px;font-weight:800;color:#0b3b31}
+.qcard small{display:block;font-size:12.5px;color:#3f6f62;margin-top:3px}
+.qcard .qgo{margin-inline-start:auto;background:#047857;color:#fff;font-size:13px;font-weight:800;padding:9px 14px;border-radius:11px;white-space:nowrap}
+@media(max-width:640px){.qcard{flex-wrap:wrap;gap:10px;padding:14px}.qcard .qgo{margin:4px 0 0;width:100%;text-align:center}.nch{font-size:12.5px;padding:7px 12px}}
 .rmd small{display:block;font-size:12px;color:#3f6f62;line-height:1.7;margin-top:2px}
 @media(max-width:640px){.rmd{padding:10px 14px;gap:10px}.rmd b{font-size:15px}.rmd small{font-size:11px}}
 
@@ -361,6 +386,7 @@ footer{background:#d6e9fc!important}
           <small id="rmd-sub">١ رمضان ١٤٤٨ — متوقع فلكيًا ٨ فبراير ٢٠٢٧، والتأكيد الرسمي بعد استطلاع الهلال</small>
         </span>
       </div>
+      <div class="rmd-go-wrap rv"><a class="rmd-go" href="quran.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>اختم القرآن معنا، كل يوم صفحة</a></div>
       <div class="pill rv"><i></i>إعلام × تكنولوجيا</div>
       <h1 class="rv">ميديا أون لاين</h1>
       <div class="lat rv">MEDIA ONLINE</div>
@@ -576,8 +602,29 @@ footer{background:#d6e9fc!important}
 
 <section class="sec" id="s-noor">
   <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></div>
-    <div><h2>نور على نور</h2><div class="sub">أسئلة دينية وأجوبتها، مختصرة وموثقة بمصادرها من القرآن والسنة</div></div><div class="ln"></div></div>
-  <div class="grid arts" data-cat="نور"><div class="empty">جارٍ تحميل المقالات...</div></div>
+    <div><h2>نور على نور</h2><div class="sub">أسئلة دينية وأجوبة، وروحانيات رمضان، ودعوة، وفقه، وتفسير، وأحاديث نبوية، وختم القرآن في سنة — مختصرة وموثقة بمصادرها من القرآن والسنة</div></div><div class="ln"></div></div>
+
+  <div class="qcard" id="qcard">
+    <span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>
+    <span>
+      <b id="qday">صفحات اليوم: 1–2 من 604 — اليوم 1 من 365</b>
+      <small>ختم القرآن في سنة: 604 صفحة على 365 يومًا — صفحة أو صفحتان كل يوم، بالتشكيل، مع الاستماع بصوت الشيخ</small>
+    </span>
+    <a class="qgo" id="qlink" href="quran.html">افتح ختم القرآن</a>
+  </div>
+
+  <div class="nchips" id="nchips">
+    <button class="nch on" data-sub="all">الكل</button>
+    <button class="nch" data-sub="نور">أسئلة وأجوبة</button>
+    <button class="nch" data-sub="رمضان">روحانيات رمضان</button>
+    <button class="nch" data-sub="دعوة">الدعوة</button>
+    <button class="nch" data-sub="فقه">الفقه</button>
+    <button class="nch" data-sub="تفسير">التفسير</button>
+    <button class="nch" data-sub="أحاديث">الأحاديث النبوية</button>
+    <button class="nch" data-sub="quran">ختم القرآن</button>
+  </div>
+
+  <div class="grid arts" data-cat="نور" data-group="noor"><div class="empty">جارٍ تحميل المقالات...</div></div>
 </section>
 
 <section class="sec" id="s-about">
@@ -747,10 +794,21 @@ function renderArts(){
   if(!ARTS)return;
   var cats={تقنية:{sec:'tech',name:'أخبار التقنية'},ذكاء:{sec:'ai',name:'الذكاء الاصطناعي'},إعلام:{sec:'media',name:'الإعلام'},تصميم:{sec:'design',name:'تصميم'},أمن:{sec:'cyber',name:'الأمن السيبراني'},رياضة:{sec:'sport',name:'الرياضة'},اقتصاد:{sec:'econ',name:'الاقتصاد'},ثقافة:{sec:'culture',name:'الفن والثقافة'},سيسكو:{sec:'cisco',name:'كورسات سيسكو'},نور:{sec:'noor',name:'نور على نور'}};
   var list=ARTS.slice().reverse();
+  var NOOR=['نور','رمضان','دعوة','فقه','تفسير','أحاديث'];
   document.querySelectorAll('.grid.arts').forEach(function(g){
     var cat=g.getAttribute('data-cat');
-    var items=list.filter(function(a){return a.cat===cat});
+    var items;
+    if(g.getAttribute('data-group')==='noor'){
+      items=list.filter(function(a){return NOOR.indexOf(a.cat)>-1});
+    }else{
+      items=list.filter(function(a){return a.cat===cat});
+    }
     g.innerHTML=items.length?items.map(function(a){return artCard(a,false)}).join(""):'<div class="empty">ستُضاف مقالات هذا القسم قريبًا بإذن الله.</div>';
+    if(g.getAttribute('data-group')==='noor'){
+      Array.prototype.forEach.call(g.children,function(c,i){if(items[i])c.setAttribute('data-sub',items[i].cat)});
+      g.insertAdjacentHTML('afterbegin',qsecCard());
+      qsecDaySync();
+    }
   });
   renderLatest();
 }
@@ -775,6 +833,59 @@ function renderLatest(){
 }
 (function(){var qi=document.getElementById('q');if(qi){var t;qi.addEventListener('input',function(){clearTimeout(t);t=setTimeout(renderLatest,150)})}
   var h=(location.hash||'').replace('#','');if(h&&document.getElementById('s-'+h))go(h)})();
+function khatmaCum(d){return Math.round(604*(d+1)/365)}
+function khatmaDay(){var s=new Date(2026,11,8),n=new Date();var t0=new Date(s.getFullYear(),s.getMonth(),s.getDate()),t1=new Date(n.getFullYear(),n.getMonth(),n.getDate());var d=Math.round((t1-t0)/86400000);return Math.max(0,Math.min(d,364))}
+function khatmaPages(){var d=khatmaDay();var a=d===0?0:khatmaCum(d-1),b=khatmaCum(d);return {day:d+1,from:a+1,to:b,n:b-a}}
+function quranDay(){
+  var el=document.getElementById('qday'), lk=document.getElementById('qlink');
+  if(!el)return;
+  var p=khatmaPages();
+  el.textContent='صفحات اليوم: '+(p.n>1?(p.from+'–'+p.to):p.from)+' من 604 — اليوم '+p.day+' من 365';
+  if(lk)lk.href='quran.html';
+  qsecDaySync();
+}
+function qsecPage(){var p=khatmaPages();return (p.n>1?(p.from+'–'+p.to):p.from)+' من 604 — اليوم '+p.day+' من 365'}
+function qsecCard(){return '<a class="card qsec" href="quran.html" data-sub="quran" id="qsecCard"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span class="qsb"><b>ختم القرآن في سنة — صفحة أو صفحتان كل يوم</b><small>صفحات اليوم: <span class="qd">'+qsecPage()+'</span> — النص بالتشكيل، واستماع لصفحة اليوم آية آية أو للمصحف كاملًا بصوت الشيخ، وأرشيف أيام الختمة</small></span><span class="qsg">افتح القسم</span></a>'}
+function qsecDaySync(){var e=document.querySelector('#qsecCard .qd'); if(e)e.textContent=qsecPage()}
+
+quranDay();
+setInterval(quranDay,60000);
+(function(){
+  var box=document.getElementById('nchips'); if(!box)return;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('.nch'); if(!b)return;
+    box.querySelectorAll('.nch').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var sub=b.getAttribute('data-sub');
+    var g=document.querySelector('.grid.arts[data-group=noor]');
+    var qc=document.getElementById('qcard');
+    if(qc)qc.style.display='flex';
+    if(!g){return}
+    g.style.display='';
+    var shownQ=0;
+    Array.prototype.forEach.call(g.children,function(c){
+      var ok=(sub==='all')||c.getAttribute('data-sub')===sub;
+      c.style.display=ok?'':'none';
+      if(ok)shownQ++;
+    });
+    if(sub==='quran'&&qc)qc.scrollIntoView({block:'center'});
+    return;
+    if(qc)qc.style.display='flex';
+    if(!g){return}
+    g.style.display='';
+    var shown=0;
+    Array.prototype.forEach.call(g.children,function(c){
+      var ok=(sub==='all')||c.getAttribute('data-sub')===sub;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    var emp=document.getElementById('noorEmpty');
+    if(!shown&&!emp){
+      var d=document.createElement('div'); d.className='empty'; d.id='noorEmpty';
+      d.textContent='ستُضاف مقالات هذا القسم قريبًا بإذن الله.'; g.appendChild(d);
+    }else if(shown&&emp){emp.remove()}
+  });
+})();
 function loadArts(){
 fetchTab('مقالات',function(rows){
   if(rows){
