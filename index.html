@@ -91,6 +91,7 @@ a{color:var(--c1);text-decoration:none}
 .nch{background:var(--card);border:1.5px solid #9db6d6;color:#123;font-family:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:99px;cursor:pointer;transition:.2s}
 .nch:hover{border-color:#047857;color:#047857}
 .nch.on{background:#047857;border-color:#047857;color:#fff}
+#qcard{margin-bottom:12px!important}
 .qcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#e3f0ed,#f6fbf9);border:1.5px solid #9fd3c5;border-radius:18px;padding:16px 18px;margin:0 0 22px;box-shadow:0 6px 18px rgba(4,120,87,.08)}
 .qcard .qic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#047857;display:flex;align-items:center;justify-content:center}
 .qcard .qic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -608,9 +609,17 @@ footer{background:#d6e9fc!important}
     <span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>
     <span>
       <b id="qday">صفحات اليوم: 1–2 من 604 — اليوم 1 من 365</b>
-      <small>ختم القرآن في سنة: 604 صفحة على 365 يومًا — صفحة أو صفحتان كل يوم، بالتشكيل، مع الاستماع بصوت الشيخ</small>
+      <small>ختمة القرآن في سنة للقراءة اليومية: 604 صفحة على 365 يومًا — صفحة أو صفحتان كل يوم، بالتشكيل</small>
     </span>
-    <a class="qgo" id="qlink" href="quran.html">افتح ختم القرآن</a>
+    <a class="qgo" id="qlink" href="quran.html">افتح ختمة القرآن</a>
+  </div>
+  <div class="qcard" id="qcard2">
+    <span class="qic"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h4v6H4a1 1 0 0 1-1-1zM21 14h-4v6h3a1 1 0 0 0 1-1z"/></svg></span>
+    <span>
+      <b>القرآن كامل بصوت الشيخ</b>
+      <small>اختر السورة والشيخ، واسمع السورة والكلمة المقروءة متظللة مع الصوت</small>
+    </span>
+    <a class="qgo" href="mushaf.html">افتح القرآن كامل</a>
   </div>
 
   <div class="nchips" id="nchips">
@@ -806,7 +815,7 @@ function renderArts(){
     g.innerHTML=items.length?items.map(function(a){return artCard(a,false)}).join(""):'<div class="empty">ستُضاف مقالات هذا القسم قريبًا بإذن الله.</div>';
     if(g.getAttribute('data-group')==='noor'){
       Array.prototype.forEach.call(g.children,function(c,i){if(items[i])c.setAttribute('data-sub',items[i].cat)});
-      g.insertAdjacentHTML('afterbegin',qsecCard());
+      g.insertAdjacentHTML('afterbegin',qsec2Card());g.insertAdjacentHTML('afterbegin',qsecCard());
       qsecDaySync();
     }
   });
@@ -845,7 +854,8 @@ function quranDay(){
   qsecDaySync();
 }
 function qsecPage(){var p=khatmaPages();return (p.n>1?(p.from+'–'+p.to):p.from)+' من 604 — اليوم '+p.day+' من 365'}
-function qsecCard(){return '<a class="card qsec" href="quran.html" data-sub="quran" id="qsecCard"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span class="qsb"><b>ختم القرآن في سنة — صفحة أو صفحتان كل يوم</b><small>صفحات اليوم: <span class="qd">'+qsecPage()+'</span> — النص بالتشكيل، واستماع لصفحة اليوم آية آية أو للمصحف كاملًا بصوت الشيخ، وأرشيف أيام الختمة</small></span><span class="qsg">افتح القسم</span></a>'}
+function qsecCard(){return '<a class="card qsec" href="quran.html" data-sub="quran" id="qsecCard"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span class="qsb"><b>ختمة القرآن في سنة — صفحة أو صفحتان كل يوم</b><small>صفحات اليوم: <span class="qd">'+qsecPage()+'</span> — للقراءة اليومية بالتشكيل، مع أرشيف أيام الختمة</small></span><span class="qsg">افتح الختمة</span></a>'}
+function qsec2Card(){return '<a class="card qsec" href="mushaf.html" data-sub="quran" id="qsecCard2"><span class="qic"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h4v6H4a1 1 0 0 1-1-1zM21 14h-4v6h3a1 1 0 0 0 1-1z"/></svg></span><span class="qsb"><b>القرآن كامل بصوت الشيخ</b><small>اختر السورة والشيخ، واسمع السورة والكلمة المقروءة متظللة مع الصوت</small></span><span class="qsg">افتح القرآن كامل</span></a>'}
 function qsecDaySync(){var e=document.querySelector('#qsecCard .qd'); if(e)e.textContent=qsecPage()}
 
 quranDay();
