@@ -98,6 +98,9 @@ a{color:var(--c1);text-decoration:none}
 
 /* category cards */
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:44px}
+.cats.rv-cards{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.cats.rv-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cats.rv-cards{grid-template-columns:1fr}}
 .cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
 .cat::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--grad);opacity:0;transition:.3s}
 .cat:hover{transform:translateY(-5px);border-color:var(--line2);background:var(--card2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -357,7 +360,7 @@ footer{background:#d6e9fc!important}
 
   <div class="shd rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
     <div><h2>أقسام الموقع</h2><div class="sub">محاور متنوعة تجمع لك كل ما يهمك في الإعلام والتكنولوجيا والرياضة والاقتصاد</div></div><div class="ln"></div></div>
-  <div class="cats">
+  <div class="cats rv-cards">
     <div class="cat rv" onclick="go('tech')">
       <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
       <h3>أخبار التقنية</h3><p>متابعة مبسطة لأهم مستجدات عالم التقنية والبرامج والتطبيقات.</p>
@@ -381,6 +384,26 @@ footer{background:#d6e9fc!important}
     <div class="cat rv" onclick="go('design')">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 19l7-7a2.8 2.8 0 0 0-4-4l-7 7-2 6z"/><path d="M14 7l3 3"/></svg></div>
       <h3>تصميم</h3><p>فنون التصميم الجرافيكي خطوة بخطوة، من الفكرة إلى الإخراج.</p>
+      <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </div>
+    <div class="cat rv" onclick="go('sport')">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div>
+      <h3>الرياضة</h3><p>شرح قواعد اللعبات وحكاياتها، من غير نتائج ولا توقعات.</p>
+      <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </div>
+    <div class="cat rv" onclick="go('econ')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h3>الاقتصاد</h3><p>مفاهيم اقتصادية ومالية بسيطة تفهمها وتستخدمها في حياتك.</p>
+      <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </div>
+    <div class="cat rv" onclick="go('culture')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
+      <h3>الفن والثقافة</h3><p>قراءات في الفن والأدب والثقافة العربية.</p>
+      <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </div>
+    <div class="cat rv" onclick="go('noor')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></div>
+      <h3>نور على نور</h3><p>أسئلة دينية وأجوبتها المختصرة، موثقة من القرآن والسنة.</p>
       <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
     </div>
   </div>
