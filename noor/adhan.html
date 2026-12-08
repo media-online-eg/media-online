@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>أذكار الآذان · نور على نور | ميديا أون لاين</title>
+<meta name="description" content="أذكار الآذان من حصن المسلم: الذكر قبل الوضوء والذكر بعد الفراغ منه، نصوص مشكولة مع تخريجها وعدّاد لكل ذكر.">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/noor/adhan.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="أذكار الآذان · نور على نور">
+<meta property="og:description" content="أذكار الآذان من حصن المسلم، نصوص مشكولة مع تخريجها وعدّاد لكل ذكر.">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/noor/adhan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800;900&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#060a13; --bg2:#0b1324; --bg3:#0e1a30;
+  --ink:#eef2ff; --muted:#9aa8c9; --muted2:#7d8aab;
+  --card:#fffdf8; --card-ink:#16223a; --card-muted:#68758f;
+  --line:rgba(148,163,255,.14); --hair:rgba(212,175,106,.34);
+  --gold:#d9b26a; --gold-soft:rgba(217,178,106,.14);
+  --c1:#22d3ee; --c2:#8b5cf6; --ok:#0f9d76;
+  --grad:linear-gradient(135deg,var(--c1),var(--c2));
+  --shadow:0 18px 46px rgba(3,7,18,.55),0 2px 8px rgba(3,7,18,.35);
+  --r:22px;
+}
+html[data-theme="light"]{
+  --bg1:#f6f4ee; --bg2:#eef1f6; --bg3:#e8eef6;
+  --ink:#0f1a30; --muted:#5a6883; --muted2:#78859d;
+  --card:#ffffff; --card-ink:#131f36; --card-muted:#5f6c85;
+  --line:rgba(15,26,48,.10); --hair:rgba(180,140,60,.40);
+  --gold:#b98f43; --gold-soft:rgba(185,143,67,.10);
+  --shadow:0 16px 38px rgba(15,26,48,.10),0 2px 6px rgba(15,26,48,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg1);color:var(--ink);line-height:1.8;
+  background-image:
+    radial-gradient(900px 520px at 88% -140px, rgba(139,92,246,.22), transparent 62%),
+    radial-gradient(760px 460px at 6% -80px, rgba(34,211,238,.14), transparent 60%),
+    linear-gradient(180deg,var(--bg1),var(--bg2) 42%,var(--bg3));
+  background-attachment:fixed;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+
+/* reading progress */
+#rp{position:fixed;top:0;right:0;height:3px;width:0;background:var(--grad);z-index:60;transition:width .12s linear}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg1) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(139,92,246,.20));
+  border:1px solid var(--hair);box-shadow:0 6px 18px rgba(34,211,238,.14)}
+.mark b{font-family:'Amiri',serif;font-size:24px;line-height:1;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .bt{display:flex;flex-direction:column;min-width:0}
+.brand .bt b{font-family:'Amiri',serif;font-size:19px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand .bt small{font-size:11.5px;color:var(--muted2);font-weight:600;letter-spacing:.3px}
+.hact{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.hbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(148,163,255,.06);color:var(--muted);
+  font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.22s}
+.hbtn:hover{color:var(--ink);border-color:var(--hair);background:var(--gold-soft)}
+.hbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hbtn.icon{padding:0;width:38px;justify-content:center}
+@media(max-width:520px){.hbtn{padding:0 11px;font-size:12px}.hbtn svg{width:15px;height:15px}.brand .bt small{display:none}.brand .bt b{font-size:17px}}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:26px 0 14px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--gold);
+  border:1px solid var(--hair);background:var(--gold-soft);border-radius:99px;padding:6px 15px;margin-bottom:14px;letter-spacing:.4px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--grad)}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(32px,7.8vw,54px);font-weight:700;line-height:1.35;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(34,211,238,.16))}
+.hero .sub{margin-top:8px;color:var(--muted);font-size:15px;font-weight:600}
+.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:13px}
+.hero .meta span{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);
+  background:rgba(148,163,255,.05);border-radius:99px;padding:5px 13px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d9b26a' stroke-width='1'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 12l18 18-18 18-18-18z'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+.hero>*{position:relative;z-index:1}
+.hero .rule{width:110px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+
+/* overall progress */
+.pbar{display:flex;align-items:center;gap:12px;margin:6px auto 22px;color:var(--muted);font-size:12.5px;font-weight:700}
+.pbar .bar{flex:1;height:6px;border-radius:99px;background:rgba(148,163,255,.14);overflow:hidden}
+.pbar .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width .4s ease}
+.pbar b{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* cards */
+.list,.pbar{max-width:780px;margin-inline:auto}
+.list{display:flex;flex-direction:column;gap:20px}
+.dhikr{position:relative;background:var(--card);color:var(--card-ink);border-radius:var(--r);
+  padding:26px 24px 20px;box-shadow:var(--shadow);border:1px solid rgba(15,26,48,.06);
+  overflow:hidden}
+html.js .dhikr{transform:translateY(12px);transition:transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .dhikr.in{transform:none}
+.dhikr::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--gold));opacity:.75}
+.dhikr.done{box-shadow:0 0 0 1px rgba(15,157,118,.35),var(--shadow)}
+.dh-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dh-num{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:15px;color:#fff;background:var(--grad);
+  box-shadow:0 6px 16px rgba(139,92,246,.28)}
+.dh-rep{font-size:12px;font-weight:800;color:#8a6b2f;background:var(--gold-soft);
+  border:1px solid var(--hair);border-radius:99px;padding:3px 11px}
+.dhikr.done .dh-rep{color:var(--ok);border-color:rgba(15,157,118,.4);background:rgba(15,157,118,.10)}
+
+/* chapter label */
+.bab{display:flex;align-items:center;gap:12px;margin:26px 2px 0;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.2px}
+.bab:first-child{margin-top:4px}
+.bab i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+.bab span{white-space:nowrap}
+.dh-text.short{text-align:center;font-size:clamp(24px,6.6vw,34px);line-height:1.9}
+.dh-text{font-family:'Noto Naskh Arabic',serif;font-size:clamp(20px,4.9vw,27px);line-height:2.1;
+  color:var(--card-ink);letter-spacing:0;word-spacing:.04em}
+.orn{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+.orn svg{width:13px;height:13px;fill:var(--gold);opacity:.75;flex:0 0 13px}
+.dh-ref{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--card-muted);line-height:1.85}
+.dh-ref span:first-child{font-weight:700;color:#5a6785}
+.dh-ctr{display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(15,26,48,.08);flex-wrap:wrap}
+.ring{position:relative;width:100px;height:100px;flex:0 0 100px;border:0;padding:0;background:none;
+  cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:rgba(15,26,48,.10);stroke-width:6}
+.ring .prog{fill:none;stroke:url(#g1);stroke-width:6;stroke-linecap:round;
+  stroke-dasharray:270.2;stroke-dashoffset:0;transition:stroke-dashoffset .35s ease}
+.ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.ring-in .cnum{font-family:'Cairo',sans-serif;font-size:33px;font-weight:900;line-height:1;color:#0e7490;
+  font-variant-numeric:tabular-nums}
+.ring-in .clbl{font-size:10.5px;font-weight:800;color:var(--card-muted);margin-top:4px;letter-spacing:.2px}
+.ring:active{transform:scale(.96)}
+.dhikr.done .ring-in .cnum{color:var(--ok)}
+.dhikr.done .ring .prog{stroke:var(--ok)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:12px;
+  border:1px solid rgba(15,26,48,.12);background:#f7f9fd;color:#33415c;font:inherit;font-size:12.5px;
+  font-weight:800;cursor:pointer;transition:.2s}
+.act:hover{border-color:var(--hair);background:#fff8ea;color:#8a6b2f}
+.act svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.act:active{transform:translateY(1px)}
+@media(max-width:420px){.act span{display:none}.act{width:42px;justify-content:center;padding:0}}
+
+/* end + footer */
+.end{text-align:center;margin:34px 0 10px}
+.end a{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:14px;
+  padding:12px 20px;font-size:14px;font-weight:800;color:var(--muted);transition:.22s}
+.end a:hover{color:var(--ink);border-color:var(--hair);background:var(--gold-soft)}
+.end a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{padding:34px 18px 46px;text-align:center;color:var(--muted2);font-size:12.5px;line-height:2}
+footer b{color:var(--muted);font-weight:800}
+footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
+  background:#0f1a30;color:#fff;border:1px solid var(--hair);border-radius:14px;padding:11px 20px;
+  font-size:13.5px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.3s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .dhikr{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<div id="rp" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="ميديا أون لاين">
+      <span class="mark"><b>ن</b></span>
+      <span class="bt"><b>نور على نور</b><small>ميديا أون لاين</small></span>
+    </a>
+    <div class="hact">
+      <a class="hbtn" href="index.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>كل الأذكار</span></a>
+      <button class="hbtn icon" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+        <svg id="icoMoon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <svg id="icoSun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i>قسم نور على نور</span>
+    <h1>أذكار الآذان</h1>
+    <p class="sub">ما يقال عند سماع الأذان وبعده</p>
+    <div class="meta"><span>٣ أذكار</span><span>عداد لكل ذكر</span><span>نصوص مشكولة</span></div>
+    <div class="rule"></div>
+  </section>
+
+  <div class="pbar"><span>تقدّمك</span><div class="bar"><i id="barFill"></i></div><b id="barTxt">٠ من ٣</b></div>
+
+  <div class="list">
+<div class="bab"><i></i><span>عند سماع الأذان</span><i></i></div>
+<article class="dhikr" data-key="adhan-1" data-count="1" style="--d:0.05s">
+  <div class="dh-top"><span class="dh-num">١</span><span class="dh-rep">مرة واحدة</span></div>
+  <p class="dh-text">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.</p>
+  <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
+  <p class="dh-ref"><span>المصدر: حصن المسلم · عند سماع الأذان</span></p>
+  <div class="dh-ctr">
+    <button class="ring" data-act="tap" aria-label="عدّاد الذكر ١">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
+      <span class="ring-in"><b class="cnum" aria-live="polite">1</b><small class="clbl">اضغط للعدّ</small></span>
+    </button>
+    <div class="acts">
+      <button class="act" data-act="copy" aria-label="نسخ الذكر"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg><span>نسخ</span></button>
+      <button class="act" data-act="share" aria-label="مشاركة الذكر"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></svg><span>مشاركة</span></button>
+      <button class="act" data-act="reset" aria-label="تصفير العداد"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>تصفير</span></button>
+    </div>
+  </div>
+</article>
+<article class="dhikr" data-key="adhan-2" data-count="1" style="--d:0.1s">
+  <div class="dh-top"><span class="dh-num">٢</span><span class="dh-rep">مرة واحدة</span></div>
+  <p class="dh-text">وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا.</p>
+  <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
+  <p class="dh-ref"><span>المصدر: حصن المسلم · عند سماع الأذان</span><span>التخريج: مسلم ٣٨٦</span></p>
+  <div class="dh-ctr">
+    <button class="ring" data-act="tap" aria-label="عدّاد الذكر ٢">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
+      <span class="ring-in"><b class="cnum" aria-live="polite">1</b><small class="clbl">اضغط للعدّ</small></span>
+    </button>
+    <div class="acts">
+      <button class="act" data-act="copy" aria-label="نسخ الذكر"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg><span>نسخ</span></button>
+      <button class="act" data-act="share" aria-label="مشاركة الذكر"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></svg><span>مشاركة</span></button>
+      <button class="act" data-act="reset" aria-label="تصفير العداد"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>تصفير</span></button>
+    </div>
+  </div>
+</article>
+<div class="bab"><i></i><span>بعد الفراغ من الأذان</span><i></i></div>
+<article class="dhikr" data-key="adhan-3" data-count="1" style="--d:0.15s">
+  <div class="dh-top"><span class="dh-num">٣</span><span class="dh-rep">مرة واحدة</span></div>
+  <p class="dh-text">اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ.</p>
+  <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
+  <p class="dh-ref"><span>المصدر: حصن المسلم · بعد الفراغ من الأذان</span><span>التخريج: البخاري ٦١٤</span></p>
+  <div class="dh-ctr">
+    <button class="ring" data-act="tap" aria-label="عدّاد الذكر ٣">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
+      <span class="ring-in"><b class="cnum" aria-live="polite">1</b><small class="clbl">اضغط للعدّ</small></span>
+    </button>
+    <div class="acts">
+      <button class="act" data-act="copy" aria-label="نسخ الذكر"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg><span>نسخ</span></button>
+      <button class="act" data-act="share" aria-label="مشاركة الذكر"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></svg><span>مشاركة</span></button>
+      <button class="act" data-act="reset" aria-label="تصفير العداد"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>تصفير</span></button>
+    </div>
+  </div>
+</article>
+  </div>
+
+  <div class="end">
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>رجوع إلى قسم نور على نور</a>
+  </div>
+</main>
+
+<footer>
+  <div class="fr"></div>
+  <b>ميديا أون لاين</b> · نور على نور<br>
+  النصوص من «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني.
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+
+  /* ---------- theme ---------- */
+  var root=document.documentElement, tBtn=document.getElementById('themeBtn'),
+      iMoon=document.getElementById('icoMoon'), iSun=document.getElementById('icoSun');
+  function paintTheme(t){
+    root.setAttribute('data-theme',t);
+    var dark=t==='dark';
+    iMoon.style.display=dark?'block':'none';
+    iSun.style.display=dark?'none':'block';
+    var m=document.querySelector('meta[name=theme-color]');
+    if(m) m.setAttribute('content', dark?'#070b14':'#f6f4ee');
+  }
+  var saved='dark';
+  try{ saved=localStorage.getItem('noor2-theme')||'dark'; }catch(e){}
+  paintTheme(saved);
+  tBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    paintTheme(next);
+    try{ localStorage.setItem('noor2-theme',next); }catch(e){}
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl=document.getElementById('toast'), toastT=null;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add('on');
+    clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove('on');},1900);
+  }
+
+  function fullText(card){
+    var txt=card.querySelector('.dh-text').textContent.trim();
+    var ref=card.querySelector('.dh-ref').textContent.replace(/\s+/g,' ').trim();
+    return txt+'\n\n'+ref+'\n'+location.href;
+  }
+  function copyText(text,okMsg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(okMsg||'تم النسخ');},function(){legacyCopy(text,okMsg);});
+    } else { legacyCopy(text,okMsg); }
+  }
+  function legacyCopy(text,okMsg){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(okMsg||'تم النسخ'); }catch(e){ toast('تعذّر النسخ'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- counters ---------- */
+  var cards=[].slice.call(document.querySelectorAll('.dhikr'));
+  var barFill=document.getElementById('barFill'), barTxt=document.getElementById('barTxt');
+
+  function renderProgress(){
+    var done=cards.filter(function(c){return c.__cur<=0;}).length;
+    barFill.style.width=(done/cards.length*100)+'%';
+    barTxt.textContent=ar(done)+' من '+ar(cards.length);
+  }
+
+  cards.forEach(function(card){
+    var key='noor2:'+card.dataset.key;
+    var total=parseInt(card.dataset.count,10)||1;
+    var num=card.querySelector('.cnum'), prog=card.querySelector('.prog'), lbl=card.querySelector('.clbl');
+    var C=2*Math.PI*43;
+    prog.style.strokeDasharray=C;
+    card.__cur=total;
+    try{
+      var v=localStorage.getItem(key);
+      if(v!==null){ var p=parseInt(v,10); if(!isNaN(p)&&p>=0&&p<=total) card.__cur=p; }
+    }catch(e){}
+
+    function render(){
+      var cur=card.__cur, done=cur<=0;
+      num.textContent=done?'✓':ar(cur);
+      lbl.textContent=done?'تم':'اضغط للعدّ';
+      card.classList.toggle('done',done);
+      prog.style.strokeDashoffset=done?0:(C*(cur/total));
+      renderProgress();
+    }
+    function save(){ try{ localStorage.setItem(key,String(card.__cur)); }catch(e){} }
+
+    card.querySelector('[data-act=tap]').addEventListener('click',function(){
+      if(card.__cur>0){ card.__cur--; save(); render(); }
+      if(card.__cur===0) toast('تم بحمد الله');
+    });
+    card.querySelector('[data-act=reset]').addEventListener('click',function(){
+      card.__cur=total; save(); render(); toast('تم تصفير العداد');
+    });
+    card.querySelector('[data-act=copy]').addEventListener('click',function(){
+      copyText(fullText(card),'تم نسخ الذكر');
+    });
+    card.querySelector('[data-act=share]').addEventListener('click',function(){
+      var txt=card.querySelector('.dh-text').textContent.trim();
+      var data={title:document.title,text:txt+'\n\n'+location.href};
+      if(navigator.share){
+        navigator.share(data).catch(function(){ copyText(fullText(card),'تم نسخ الذكر للمشاركة'); });
+      } else {
+        copyText(fullText(card),'تم نسخ الذكر للمشاركة');
+      }
+    });
+
+
+    var tx=card.querySelector('.dh-text');
+    if(tx && tx.textContent.trim().length<=30) tx.classList.add('short');
+    card.__render=render;
+    render();
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    cards.forEach(function(c){ io.observe(c); });
+    /* safety net: never leave content hidden if the observer never fires */
+    setTimeout(function(){ cards.forEach(function(c){ c.classList.add('in'); }); },2500);
+  } else {
+    cards.forEach(function(c){ c.classList.add('in'); });
+  }
+
+  /* ---------- reading progress ---------- */
+  var rp=document.getElementById('rp');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    rp.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
