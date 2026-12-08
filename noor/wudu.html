@@ -396,6 +396,8 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
     });
 
 
+    var tx=card.querySelector('.dh-text');
+    if(tx && tx.textContent.trim().length<=30) tx.classList.add('short');
     card.__render=render;
     render();
   });
