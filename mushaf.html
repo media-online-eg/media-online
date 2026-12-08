@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>القرآن كامل بصوت الشيخ — نور على نور | ميديا أون لاين</title>
-<meta name="description" content="القرآن الكريم كاملًا بالتشكيل: اختر السورة واختر الشيخ واستمع لها آية آية.">
+<title>القرآن الكريم بصوت مشايخنا الأجلاء — نور على نور | ميديا أون لاين</title>
+<meta name="description" content="القرآن الكريم بصوت مشايخنا الأجلاء.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
@@ -65,14 +65,13 @@ button{font-family:inherit;cursor:pointer}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="index.html">ميديا أون لاين</a>
-    <a class="back" href="quran.html">ختمة القرآن في سنة ←</a>
+    <a class="back" href="quran.html">اختم القرآن معنا كل يوم ←</a>
   </div>
-  <div class="crumb"><a href="index.html">الرئيسية</a> ← <a href="index.html#s-noor">نور على نور</a> ← القرآن كامل بصوت الشيخ</div>
+  <div class="crumb"><a href="index.html">الرئيسية</a> ← <a href="index.html#s-noor">نور على نور</a> ← القرآن الكريم بصوت مشايخنا الأجلاء</div>
 
   <div class="hero">
-    <h1>القرآن كامل بصوت الشيخ</h1>
-    <p>اختر السورة والشيخ، واقرأ النص بالتشكيل، وهتشوف الكلمة اللي بتتقرا متظللة مع صوت الشيخ. اضغط على أي آية تسمعها من عندها.</p>
-    <div class="badges"><a class="badge alt" href="quran.html">ختمة القرآن في سنة ←</a></div>
+    <h1>القرآن الكريم بصوت مشايخنا الأجلاء</h1>
+    <div class="badges"><a class="badge alt" href="quran.html">اختم القرآن معنا كل يوم ←</a></div>
   </div>
 
   <div class="bar">
@@ -197,7 +196,7 @@ function showLegacy(n,autoplay){
     d.data.ayahs.forEach(function(a){h+='<p class="aya" data-i="'+a.number+'">'+a.text+' <span class="num">'+a.numberInSurah+'</span></p>'});
     mf.innerHTML=h; window.__ayahs=d.data.ayahs.map(function(x){return x.number}); window.__nm=nm;
     mf.querySelectorAll('.aya').forEach(function(el){el.addEventListener('click',function(){playOne(el.getAttribute('data-i'),el)})});
-    setState('جاهز (تظليل بالآية)');
+    setState('جاهز');
     if(autoplay)startQueue(window.__ayahs,'سورة '+nm);
   }).catch(function(){mf.innerHTML='<div class="state">تعذّر تحميل السورة الآن. تحقق من الاتصال ثم أعد المحاولة.</div>'});
 }
