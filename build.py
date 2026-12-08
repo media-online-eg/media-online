@@ -100,6 +100,31 @@ ul.rel li{margin:8px 0;font-size:15.5px}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 footer a{color:var(--muted);border-bottom:1px dotted currentColor}
 @media(max-width:560px){h1{font-size:25px}}
+
+/* light theme (Dec 2026) */
+:root{--bg:#e8f3ff;--card:#ffffff;--card2:#f0f7ff;--txt:#06182e;--muted:#1c3556;--c1:#0a54c8;--c2:#0b6e7f;--line:#9db6d6;--line2:#4f78ad}
+body{font-size:18px}
+.brand{--c1:#0a54c8;--c2:#0b6e7f}
+.badge{background:var(--tint,#e8f3ff)!important;border:1.5px solid var(--c1)!important;color:var(--c1)!important;font-weight:800}
+.author .av{color:#fff!important}
+.share a{border:1.5px solid var(--c1)!important;color:var(--c1)!important}
+.cover{border:1.5px solid var(--line)}
+.top,footer{border-color:var(--line)}
+.crumbs a{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+body{border-top:6px solid var(--c1)}
+body.c-tech{--c1:#0a54c8;--c2:#0844a4;--tint:#e4ecf9}
+body.c-ai{--c1:#6d28d9;--c2:#5920b1;--tint:#efe7fb}
+body.c-cyber{--c1:#b91c1c;--c2:#971616;--tint:#f7e6e6}
+body.c-media{--c1:#a21caf;--c2:#84168f;--tint:#f5e6f6}
+body.c-sport{--c1:#b03a08;--c2:#902f06;--tint:#f6e9e4}
+body.c-econ{--c1:#8a5a00;--c2:#714900;--tint:#f2ede3}
+body.c-culture{--c1:#0e7490;--c2:#0b5f76;--tint:#e4f0f3}
+body.c-design{--c1:#3f6212;--c2:#33500e;--tint:#eaeee5}
+body.c-cisco{--c1:#3730a3;--c2:#2d2785;--tint:#e9e8f5}
+body.c-noor{--c1:#047857;--c2:#036247;--tint:#e3f0ed}
+body.c-tools{--c1:#be185d;--c2:#9b134c;--tint:#f8e6ed}
+h1{color:var(--c1)}
 """
 
 HEAD_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -169,7 +194,7 @@ def page(title, desc, cat_name, date, body, cover, link, related, canonical, slu
 {font}
 <style>{css}</style>
 </head>
-<body>
+<body class="c-{ck}">
 <div class="wrap">
 <div class="top"><a class="brand" href="{site}">ميديا أون لاين</a><a href="{site}">الموقع الرئيسي</a></div>
 <nav class="crumbs" aria-label="مسار التنقل"><a href="{site}">الرئيسية</a><span class="sep">›</span><a href="{cat_url}">{cat_name}</a><span class="sep">›</span><span>{title}</span></nav>
@@ -196,7 +221,7 @@ def page(title, desc, cat_name, date, body, cover, link, related, canonical, slu
            bc=json.dumps(bc, ensure_ascii=False), site=SITE, cat_name=esc(cat_name), cat_url=esc(cat_url),
            date_html=date_html, mins=ar_minutes(mins), author=AUTHOR, cover_html=cover_html,
            body_html=paragraphs(body), src_html=src_html, share=share, mr=mr, rel=rel, backup=BACKUP,
-           font=HEAD_FONT, css=CSS, counter=counter)
+           font=HEAD_FONT, css=CSS, counter=counter, ck=cat_key or 'tech')
 
 def write_feed(arts):
     import datetime, email.utils
@@ -244,7 +269,7 @@ def write_404():
 <title>الصفحة غير موجودة | ميديا أون لاين</title>%s<style>%s
 .box{text-align:center;padding:70px 0 30px}.box .n{font-size:90px;font-weight:900;line-height:1.1;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{display:inline-block;margin:6px;padding:12px 26px;border-radius:14px;font-weight:800;background:var(--card);border:1px solid var(--line2);color:var(--txt)}
-.btn.p{background:linear-gradient(90deg,var(--c1),var(--c2));color:#081018;border:0}</style></head><body><div class="wrap">
+.btn.p{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;border:0}</style></head><body><div class="wrap">
 <div class="top"><a class="brand" href="%s">ميديا أون لاين</a></div>
 <div class="box"><div class="n">404</div><h1>الصفحة غير موجودة</h1>
 <p>ربما تغيّر الرابط أو لم تعد الصفحة متاحة. يمكنك العودة للرئيسية أو تصفح كل المقالات.</p>
@@ -297,8 +322,8 @@ def main():
 <title>كل المقالات | ميديا أون لاين</title>
 <meta name="description" content="فهرس كل مقالات موقع ميديا أون لاين: التقنية والذكاء الاصطناعي والرياضة والاقتصاد والفن والثقافة وكورسات سيسكو.">
 <link rel="canonical" href="%sarticles/">
-<style>body{margin:0;background:#070b18;color:#e8ecf8;font-family:Tahoma,system-ui,sans-serif;line-height:2;padding:24px}
-a{color:#5ee7ff;text-decoration:none}h1{font-size:26px}li{margin:9px 0;font-size:16px}.d{color:#9aa7c7;font-size:13px}
+<style>body{margin:0;background:#e8f3ff;color:#06182e;font-family:Tahoma,system-ui,sans-serif;line-height:2;padding:24px}
+a{color:#0a54c8;text-decoration:underline}h1{font-size:26px}li{margin:9px 0;font-size:16px}.d{color:#33496a;font-size:13px}
 .wrap{max-width:820px;margin:0 auto}</style></head><body><div class="wrap">
 <h1>كل المقالات</h1><ul>%s</ul><p><a href="%s">العودة للموقع</a></p></div></body></html>"""
                 % (SITE, items, SITE))
