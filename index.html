@@ -273,6 +273,7 @@ footer .fl a:hover{color:var(--c1)}
   <button class="nb" id="b-sport" onclick="go('sport')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>الرياضة</button>
   <button class="nb" id="b-econ" onclick="go('econ')"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>الاقتصاد</button>
   <button class="nb" id="b-culture" onclick="go('culture')"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>الفن والثقافة</button>
+  <button class="nb" id="b-noor" onclick="go('noor')"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>نور على نور</button>
   <button class="nb" id="b-design" onclick="go('design')"><svg viewBox="0 0 24 24"><path d="M12 19l7-7a2.8 2.8 0 0 0-4-4l-7 7-2 6z"/><path d="M14 7l3 3"/></svg>تصميم</button>
   <button class="nb" id="b-tools" onclick="go('tools')"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg>شروحات وأدوات مجانية</button>
   <button class="nb" id="b-cisco" onclick="go('cisco')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 10h10"/></svg>كورسات سيسكو</button>
@@ -481,6 +482,12 @@ footer .fl a:hover{color:var(--c1)}
   <div class="grid arts" data-cat="سيسكو"><div class="empty">جارٍ تحميل المقالات...</div></div>
 </section>
 
+<section class="sec" id="s-noor">
+  <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></div>
+    <div><h2>نور على نور</h2><div class="sub">أسئلة دينية وأجوبتها، مختصرة وموثقة بمصادرها من القرآن والسنة</div></div><div class="ln"></div></div>
+  <div class="grid arts" data-cat="نور"><div class="empty">جارٍ تحميل المقالات...</div></div>
+</section>
+
 <section class="sec" id="s-about">
   <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg></div>
     <div><h2>عن الموقع</h2><div class="sub">تعرف على ميديا أون لاين ورسالتنا</div></div><div class="ln"></div></div>
@@ -549,6 +556,7 @@ footer .fl a:hover{color:var(--c1)}
       <a onclick="go('sport')">الرياضة</a>
       <a onclick="go('econ')">الاقتصاد</a>
       <a onclick="go('culture')">الفن والثقافة</a>
+      <a onclick="go('noor')">نور على نور</a>
       <a onclick="go('tools')">شروحات وأدوات مجانية</a>
       <a onclick="go('cisco')">كورسات سيسكو</a>
     </div>
@@ -626,7 +634,7 @@ function artCard(a,clamp){
 }
 function renderArts(){
   if(!ARTS)return;
-  var cats={تقنية:{sec:'tech',name:'أخبار التقنية'},ذكاء:{sec:'ai',name:'الذكاء الاصطناعي'},إعلام:{sec:'media',name:'الإعلام'},تصميم:{sec:'design',name:'تصميم'},أمن:{sec:'cyber',name:'الأمن السيبراني'},رياضة:{sec:'sport',name:'الرياضة'},اقتصاد:{sec:'econ',name:'الاقتصاد'},ثقافة:{sec:'culture',name:'الفن والثقافة'},سيسكو:{sec:'cisco',name:'كورسات سيسكو'}};
+  var cats={تقنية:{sec:'tech',name:'أخبار التقنية'},ذكاء:{sec:'ai',name:'الذكاء الاصطناعي'},إعلام:{sec:'media',name:'الإعلام'},تصميم:{sec:'design',name:'تصميم'},أمن:{sec:'cyber',name:'الأمن السيبراني'},رياضة:{sec:'sport',name:'الرياضة'},اقتصاد:{sec:'econ',name:'الاقتصاد'},ثقافة:{sec:'culture',name:'الفن والثقافة'},سيسكو:{sec:'cisco',name:'كورسات سيسكو'},نور:{sec:'noor',name:'نور على نور'}};
   var list=ARTS.slice().reverse();
   document.querySelectorAll('.grid.arts').forEach(function(g){
     var cat=g.getAttribute('data-cat');
