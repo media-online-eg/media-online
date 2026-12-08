@@ -667,7 +667,7 @@ function renderLatest(){
 function loadArts(){
 fetchTab('مقالات',function(rows){
   if(rows){
-    var cats={تقنية:'أخبار التقنية',ذكاء:'الذكاء الاصطناعي',إعلام:'الإعلام',تصميم:'تصميم',أمن:'الأمن السيبراني',رياضة:'الرياضة',اقتصاد:'الاقتصاد',ثقافة:'الفن والثقافة',سيسكو:'كورسات سيسكو'};
+    var cats={تقنية:'أخبار التقنية',ذكاء:'الذكاء الاصطناعي',إعلام:'الإعلام',تصميم:'تصميم',أمن:'الأمن السيبراني',رياضة:'الرياضة',اقتصاد:'الاقتصاد',ثقافة:'الفن والثقافة',سيسكو:'كورسات سيسكو',نور:'نور على نور'};
     ARTS=rows.map(function(r){
       return {cat:(r[0]||'').trim(),catName:cats[(r[0]||'').trim()]||(r[0]||'').trim(),title:(r[1]||'').trim(),date:(r[2]||'').trim(),body:(r[3]||'').trim(),link:(r[4]||'').trim(),imgs:(r[5]||'').trim().split(/\s+/).filter(function(u){return /^https?:/.test(u)}),fresh:/نعم/.test(r[6]||'')};
     }).filter(function(a){return a.title});
