@@ -16,6 +16,8 @@ CATS = {
     "رياضة": ("sport", "الرياضة"),
     "اقتصاد": ("econ", "الاقتصاد"),
     "ثقافة": ("culture", "الفن والثقافة"),
+    "صحة": ("mind", "الصحة النفسية ودعم الأسرة"),
+    "تنمية": ("mind", "التنمية البشرية والعلوم الإنسانية"),
     "سيسكو": ("cisco", "كورسات سيسكو"),
     "نور": ("noor", "نور على نور"),
     "رمضان": ("noor", "نور على نور"),
@@ -46,7 +48,7 @@ def paragraphs(body):
     return "\n".join("<p>%s</p>" % esc(p).replace("\n", "<br>") for p in parts)
 
 VIEWS_NS = "media-online-eg-github-io"
-AUTHOR = "أشرف الطاهر"
+AUTHOR = "مهندس/ أشرف الطاهر"
 
 def ar_minutes(n):
     if n <= 1:
@@ -125,6 +127,7 @@ body.c-media{--c1:#a21caf;--c2:#84168f;--tint:#f5e6f6}
 body.c-sport{--c1:#b03a08;--c2:#902f06;--tint:#f6e9e4}
 body.c-econ{--c1:#8a5a00;--c2:#714900;--tint:#f2ede3}
 body.c-culture{--c1:#0e7490;--c2:#0b5f76;--tint:#e4f0f3}
+body.c-mind{--c1:#0369a1;--c2:#02577f;--tint:#e1eff6}
 body.c-design{--c1:#3f6212;--c2:#33500e;--tint:#eaeee5}
 body.c-cisco{--c1:#3730a3;--c2:#2d2785;--tint:#e9e8f5}
 body.c-noor{--c1:#047857;--c2:#036247;--tint:#e3f0ed}
@@ -244,7 +247,7 @@ def write_feed(arts):
                      % (esc(a["title"]), esc(u), esc(u), pub, esc(CATS.get(a["cat"], ("", a["cat"]))[1]), esc(desc)))
     with open("feed.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>ميديا أون لاين</title><link>%s</link>'
-                '<description>مقالات عربية في التقنية والذكاء الاصطناعي والإعلام والرياضة والاقتصاد والثقافة وكورسات سيسكو.</description>'
+                '<description>مقالات عربية في التقنية والذكاء الاصطناعي والإعلام والرياضة والاقتصاد والثقافة والصحة النفسية وكورسات سيسكو.</description>'
                 '<language>ar</language>%s</channel></rss>\n' % (SITE, "".join(items)))
 
 def write_videos():
@@ -325,7 +328,7 @@ def main():
         f.write("""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كل المقالات | ميديا أون لاين</title>
-<meta name="description" content="فهرس كل مقالات موقع ميديا أون لاين: التقنية والذكاء الاصطناعي والرياضة والاقتصاد والفن والثقافة وكورسات سيسكو.">
+<meta name="description" content="فهرس كل مقالات موقع ميديا أون لاين: التقنية والذكاء الاصطناعي والرياضة والاقتصاد والفن والثقافة والصحة النفسية وكورسات سيسكو.">
 <link rel="canonical" href="%sarticles/">
 <style>body{margin:0;background:#e8f3ff;color:#06182e;font-family:Tahoma,system-ui,sans-serif;line-height:2;padding:24px}
 a{color:#0a54c8;text-decoration:underline}h1{font-size:26px}li{margin:9px 0;font-size:16px}.d{color:#33496a;font-size:13px}
