@@ -27,5 +27,6 @@ jobs:
             echo "no changes"
           else
             git commit -m "chore: rebuild article pages from sheet"
+            git pull --rebase
             git push
           fi
