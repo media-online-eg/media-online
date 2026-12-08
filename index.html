@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ميديا أون لاين | بوابة الإعلام والتكنولوجيا</title>
+<meta name="description" content="ميديا أون لاين: منصة عربية للأخبار والمعرفة، تقنية وذكاء اصطناعي وأمن سيبراني وإعلام ورياضة واقتصاد وفنون وتنمية بشرية وصحة نفسية، ومعها «نور على نور» للأسئلة الدينية والقرآن الكريم، مع شروحات عملية وأدوات مجانية.">
 <link rel="alternate" type="application/rss+xml" title="ميديا أون لاين" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -311,6 +312,11 @@ footer{background:#d6e9fc!important}
 #b-econ.on{color:#8a5a00!important}
 #s-culture,.cat[onclick*="'culture'"],#b-culture{--c1:#0e7490;--c2:#0b5f76;--grad:linear-gradient(90deg,#0e7490,#0b5f76);--tint:#e4f0f3}
 #b-culture.on{color:#0e7490!important}
+#s-mind,.cat[onclick*="'mind'"],#b-mind{--c1:#0369a1;--c2:#02577f;--grad:linear-gradient(90deg,#0369a1,#02577f);--tint:#e1eff6}
+#b-mind.on{color:#0369a1!important}
+#s-mind .nch:hover{border-color:#0369a1;color:#0369a1}
+#s-mind .nch.on{background:#0369a1;border-color:#0369a1;color:#fff}
+.disc{background:#fff7e6;border:1.5px solid #f0c987;color:#5c3d00;border-radius:14px;padding:11px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.9}
 #s-design,.cat[onclick*="'design'"],#b-design{--c1:#3f6212;--c2:#33500e;--grad:linear-gradient(90deg,#3f6212,#33500e);--tint:#eaeee5}
 #b-design.on{color:#3f6212!important}
 #s-cisco,.cat[onclick*="'cisco'"],#b-cisco{--c1:#3730a3;--c2:#2d2785;--grad:linear-gradient(90deg,#3730a3,#2d2785);--tint:#e9e8f5}
@@ -354,15 +360,16 @@ footer{background:#d6e9fc!important}
 
 <nav class="nav"><div class="shell" id="nav">
   <button class="nb on" id="b-home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
-  <button class="nb" id="b-tech" onclick="go('tech')"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>أخبار التقنية</button>
+  <button class="nb" id="b-noor" onclick="go('noor')"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>نور على نور</button>
+<button class="nb" id="b-tech" onclick="go('tech')"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>أخبار التقنية</button>
   <button class="nb" id="b-ai" onclick="go('ai')"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4 4 4 0 0 1 3 6.6A4 4 0 0 1 16 22a4 4 0 0 1-8 0 4 4 0 0 1-3-9.4A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"/><path d="M12 8v8M8.5 10.5l7 5M15.5 10.5l-7 5"/></svg>الذكاء الاصطناعي</button>
   <button class="nb" id="b-cyber" onclick="go('cyber')"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>الأمن السيبراني</button>
   <button class="nb" id="b-media" onclick="go('media')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5l2.5 5M14 5l2.5 5"/></svg>الإعلام</button>
   <button class="nb" id="b-sport" onclick="go('sport')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>الرياضة</button>
   <button class="nb" id="b-econ" onclick="go('econ')"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>الاقتصاد</button>
   <button class="nb" id="b-culture" onclick="go('culture')"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>الفن والثقافة</button>
-  <button class="nb" id="b-noor" onclick="go('noor')"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>نور على نور</button>
-  <button class="nb" id="b-design" onclick="go('design')"><svg viewBox="0 0 24 24"><path d="M12 19l7-7a2.8 2.8 0 0 0-4-4l-7 7-2 6z"/><path d="M14 7l3 3"/></svg>تصميم</button>
+  <button class="nb" id="b-mind" onclick="go('mind')"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>التنمية والصحة النفسية</button>
+    <button class="nb" id="b-design" onclick="go('design')"><svg viewBox="0 0 24 24"><path d="M12 19l7-7a2.8 2.8 0 0 0-4-4l-7 7-2 6z"/><path d="M14 7l3 3"/></svg>تصميم</button>
   <button class="nb" id="b-tools" onclick="go('tools')"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg>شروحات وأدوات مجانية</button>
   <button class="nb" id="b-cisco" onclick="go('cisco')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 10h10"/></svg>كورسات سيسكو</button>
   <button class="nb" id="b-about" onclick="go('about')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>عن الموقع</button>
@@ -387,11 +394,11 @@ footer{background:#d6e9fc!important}
           <small id="rmd-sub">١ رمضان ١٤٤٨ — متوقع فلكيًا ٨ فبراير ٢٠٢٧، والتأكيد الرسمي بعد استطلاع الهلال</small>
         </span>
       </div>
-      <div class="rmd-go-wrap rv"><a class="rmd-go" href="quran.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>اختم القرآن معنا، كل يوم صفحة</a></div>
+      <div class="rmd-go-wrap rv"><a class="rmd-go" href="quran.html"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>اختم القرآن معنا كل يوم</a></div>
       <div class="pill rv"><i></i>إعلام × تكنولوجيا</div>
       <h1 class="rv">ميديا أون لاين</h1>
       <div class="lat rv">MEDIA ONLINE</div>
-      <p class="rv">منصة عربية تجمع لك أخبار التكنولوجيا والذكاء الاصطناعي والإعلام الرقمي وفنون التصميم، مع شروحات عملية وأدوات مجانية تختصر عليك الطريق.</p>
+      <p class="rv">منصة عربية للأخبار والمعرفة: تقنية وذكاء اصطناعي وأمن سيبراني وإعلام ورياضة واقتصاد وفنون وتنمية بشرية وصحة نفسية، ومعها «نور على نور» للأسئلة الدينية والقرآن الكريم، مع شروحات عملية وأدوات مجانية.</p>
       <div class="cta rv">
         <button class="btn p" onclick="go('tech')"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/></svg>تصفح الأقسام</button>
         <a class="btn g" href="https://www.youtube.com/@AshrafEltaherOfficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>قناة يوتيوب</a>
@@ -402,6 +409,11 @@ footer{background:#d6e9fc!important}
   <div class="shd rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
     <div><h2>أقسام الموقع</h2><div class="sub">محاور متنوعة تجمع لك كل ما يهمك في الإعلام والتكنولوجيا والرياضة والاقتصاد</div></div><div class="ln"></div></div>
   <div class="cats rv-cards">
+    <div class="cat rv" onclick="go('noor')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></div>
+      <h3>نور على نور</h3><p>أسئلة دينية وأجوبتها المختصرة، موثقة من القرآن والسنة.</p>
+      <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </div>
     <div class="cat rv" onclick="go('tech')">
       <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
       <h3>أخبار التقنية</h3><p>متابعة مبسطة لأهم مستجدات عالم التقنية والبرامج والتطبيقات.</p>
@@ -442,9 +454,9 @@ footer{background:#d6e9fc!important}
       <h3>الفن والثقافة</h3><p>قراءات في الفن والأدب والثقافة العربية.</p>
       <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
     </div>
-    <div class="cat rv" onclick="go('noor')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></div>
-      <h3>نور على نور</h3><p>أسئلة دينية وأجوبتها المختصرة، موثقة من القرآن والسنة.</p>
+    <div class="cat rv" onclick="go('mind')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+      <h3>التنمية البشرية والصحة النفسية</h3><p>وعي بالصحة النفسية وتنمية الذات، من مصادر رسمية مثل منظمة الصحة العالمية.</p>
       <span class="go">اقرأ المزيد<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
     </div>
   </div>
@@ -509,6 +521,18 @@ footer{background:#d6e9fc!important}
   <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
     <div><h2>الفن والثقافة</h2><div class="sub">فنون بصرية وأدب ومحتوى ثقافي عربي</div></div><div class="ln"></div></div>
   <div class="grid arts" data-cat="ثقافة"><div class="empty">جارٍ تحميل المقالات...</div></div>
+</section>
+
+<section class="sec" id="s-mind">
+  <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+    <div><h2>التنمية البشرية والصحة النفسية</h2><div class="sub">وعي بالصحة النفسية وتنمية الذات، بمصادر رسمية</div></div><div class="ln"></div></div>
+  <div class="disc"><b>تنبيه:</b> المحتوى هنا توعوي ولا يغني عن استشارة الطبيب أو المختص، ولا يقدّم تشخيصًا ولا علاجًا. إن كنت تمر بضائقة نفسية شديدة أو تفكر في إيذاء نفسك، فتواصل فورًا مع طبيب أو مختص أو جهة الطوارئ في بلدك.</div>
+  <div class="nchips" id="mchips">
+    <button class="nch on" data-sub="all">الكل</button>
+    <button class="nch" data-sub="تنمية">التنمية البشرية والعلوم الإنسانية</button>
+    <button class="nch" data-sub="صحة">الصحة النفسية ودعم الأسرة</button>
+  </div>
+  <div class="grid arts" data-cat="صحة" data-group="mind"><div class="empty">جارٍ تحميل المقالات...</div></div>
 </section>
 
 <section class="sec" id="s-design">
@@ -603,23 +627,22 @@ footer{background:#d6e9fc!important}
 
 <section class="sec" id="s-noor">
   <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></div>
-    <div><h2>نور على نور</h2><div class="sub">أسئلة دينية وأجوبة، وروحانيات رمضان، ودعوة، وفقه، وتفسير، وأحاديث نبوية، وختم القرآن في سنة — مختصرة وموثقة بمصادرها من القرآن والسنة</div></div><div class="ln"></div></div>
+    <div><h2>نور على نور</h2><div class="sub">أسئلة دينية وأجوبة، وروحانيات رمضان، ودعوة، وفقه، وتفسير، وأحاديث نبوية، واختم القرآن معنا كل يوم — مختصرة وموثقة بمصادرها من القرآن والسنة</div></div><div class="ln"></div></div>
 
   <div class="qcard" id="qcard">
     <span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>
     <span>
       <b id="qday">صفحات اليوم: 1–2 من 604 — اليوم 1 من 365</b>
-      <small>ختمة القرآن في سنة للقراءة اليومية: 604 صفحة على 365 يومًا — صفحة أو صفحتان كل يوم، بالتشكيل</small>
+      <small>للقراءة اليومية: 604 صفحة على 365 يومًا — صفحة أو صفحتان كل يوم، بالتشكيل</small>
     </span>
-    <a class="qgo" id="qlink" href="quran.html">افتح ختمة القرآن</a>
+    <a class="qgo" id="qlink" href="quran.html">اختم القرآن معنا كل يوم</a>
   </div>
   <div class="qcard" id="qcard2">
     <span class="qic"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h4v6H4a1 1 0 0 1-1-1zM21 14h-4v6h3a1 1 0 0 0 1-1z"/></svg></span>
     <span>
-      <b>القرآن كامل بصوت الشيخ</b>
-      <small>اختر السورة والشيخ، واسمع السورة والكلمة المقروءة متظللة مع الصوت</small>
+      <b>القرآن الكريم بصوت مشايخنا الأجلاء</b>
     </span>
-    <a class="qgo" href="mushaf.html">افتح القرآن كامل</a>
+    <a class="qgo" href="mushaf.html">افتح الصفحة</a>
   </div>
 
   <div class="nchips" id="nchips">
@@ -630,7 +653,7 @@ footer{background:#d6e9fc!important}
     <button class="nch" data-sub="فقه">الفقه</button>
     <button class="nch" data-sub="تفسير">التفسير</button>
     <button class="nch" data-sub="أحاديث">الأحاديث النبوية</button>
-    <button class="nch" data-sub="quran">ختم القرآن</button>
+    <button class="nch" data-sub="quran">اختم القرآن معنا كل يوم</button>
   </div>
 
   <div class="grid arts" data-cat="نور" data-group="noor"><div class="empty">جارٍ تحميل المقالات...</div></div>
@@ -640,9 +663,9 @@ footer{background:#d6e9fc!important}
   <div class="shd"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg></div>
     <div><h2>عن الموقع</h2><div class="sub">تعرف على ميديا أون لاين ورسالتنا</div></div><div class="ln"></div></div>
   <div class="panel rv">
-    <p><b>ميديا أون لاين</b> منصة عربية تجمع بين الإعلام والتكنولوجيا: نتابع الجديد في عالم التقنية والذكاء الاصطناعي، ونقدم شروحات عملية مبسطة بالفيديو والمقال، ونشاركك خبرات في التصميم وصناعة المحتوى — بمحتوى عربي واضح، ومجاني بالكامل.</p>
+    <p><b>ميديا أون لاين</b> منصة عربية تجمع بين الإعلام والتكنولوجيا والمعرفة: نتابع الجديد في التقنية والذكاء الاصطناعي والأمن السيبراني والاقتصاد، ونشرح قواعد الرياضة، ونوعّي بالصحة النفسية من مصادر رسمية، ونقدم شروحات عملية مبسطة بالفيديو والمقال، ونشاركك خبرات في التصميم وصناعة المحتوى. و«نور على نور» أسئلة دينية موثقة بمصادرها، وروحانيات رمضان، والقرآن الكريم للقراءة اليومية وبصوت مشايخنا الأجلاء — بمحتوى عربي واضح، ومجاني بالكامل.</p>
     <p>نؤمن أن التكنولوجيا ليست حكرًا على أحد: هدفنا أن نبسّط الأدوات الحديثة لكل مستخدم عربي، خطوة بخطوة وبلغة مفهومة، حتى يستفيد منها في تعليمه وعمله وحياته اليومية.</p>
-    <p>يشرف على المحتوى: <b>أشرف الطاهر</b> — Media Online، مهتم بالذكاء الاصطناعي والإعلام الرقمي وتبسيط العلوم التقنية.</p>
+    <p>مدير الموقع: <b>مهندس/ أشرف الطاهر</b> — Media Online، مهتم بالتقنيات الرقمية والذكاء الاصطناعي وتبسيط العلوم الإنسانية والثقافية ودعم الأسرة والمجتمع.</p>
     <div class="feats">
       <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/></svg></div><h4>محتوى عربي مبسط</h4><p>بلغة واضحة بعيدًا عن التعقيد</p></div>
       <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/></svg></div><h4>شروحات عملية</h4><p>بالفيديو خطوة بخطوة</p></div>
@@ -696,6 +719,7 @@ footer{background:#d6e9fc!important}
     </div>
     <div class="fl">
       <h5>أقسام الموقع</h5>
+      <a onclick="go('noor')">نور على نور</a>
       <a onclick="go('tech')">أخبار التقنية</a>
       <a onclick="go('ai')">الذكاء الاصطناعي</a>
       <a onclick="go('media')">الإعلام</a>
@@ -704,7 +728,7 @@ footer{background:#d6e9fc!important}
       <a onclick="go('sport')">الرياضة</a>
       <a onclick="go('econ')">الاقتصاد</a>
       <a onclick="go('culture')">الفن والثقافة</a>
-      <a onclick="go('noor')">نور على نور</a>
+      <a onclick="go('mind')">التنمية البشرية والصحة النفسية</a>
       <a onclick="go('tools')">شروحات وأدوات مجانية</a>
       <a onclick="go('cisco')">كورسات سيسكو</a>
     </div>
@@ -715,7 +739,7 @@ footer{background:#d6e9fc!important}
       <a href="https://www.youtube.com/@AshrafEltaherOfficial" target="_blank" rel="noopener">قناة يوتيوب</a>
     </div>
   </div>
-  <div class="copy">ميديا أون لاين © 2026 — جميع الحقوق محفوظة &nbsp;|&nbsp; تصميم وتطوير: <b>أشرف الطاهر</b></div>
+  <div class="copy">ميديا أون لاين © 2026 — جميع الحقوق محفوظة &nbsp;|&nbsp; تصميم وتطوير: <b>مهندس/ أشرف الطاهر</b></div>
   <div class="copy alt"><a href="https://media-online-eg.github.io/media-online/" target="_blank" rel="noopener">النسخة الكاملة من الموقع</a></div>
 </footer>
 
@@ -801,14 +825,17 @@ function artCard(a,clamp){
 }
 function renderArts(){
   if(!ARTS)return;
-  var cats={تقنية:{sec:'tech',name:'أخبار التقنية'},ذكاء:{sec:'ai',name:'الذكاء الاصطناعي'},إعلام:{sec:'media',name:'الإعلام'},تصميم:{sec:'design',name:'تصميم'},أمن:{sec:'cyber',name:'الأمن السيبراني'},رياضة:{sec:'sport',name:'الرياضة'},اقتصاد:{sec:'econ',name:'الاقتصاد'},ثقافة:{sec:'culture',name:'الفن والثقافة'},سيسكو:{sec:'cisco',name:'كورسات سيسكو'},نور:{sec:'noor',name:'نور على نور'}};
+  var cats={تقنية:{sec:'tech',name:'أخبار التقنية'},ذكاء:{sec:'ai',name:'الذكاء الاصطناعي'},إعلام:{sec:'media',name:'الإعلام'},تصميم:{sec:'design',name:'تصميم'},أمن:{sec:'cyber',name:'الأمن السيبراني'},رياضة:{sec:'sport',name:'الرياضة'},اقتصاد:{sec:'econ',name:'الاقتصاد'},ثقافة:{sec:'culture',name:'الفن والثقافة'},صحة:{sec:'mind',name:'الصحة النفسية ودعم الأسرة'},تنمية:{sec:'mind',name:'التنمية البشرية والعلوم الإنسانية'},سيسكو:{sec:'cisco',name:'كورسات سيسكو'},نور:{sec:'noor',name:'نور على نور'}};
   var list=ARTS.slice().reverse();
   var NOOR=['نور','رمضان','دعوة','فقه','تفسير','أحاديث'];
+  var MIND=['تنمية','صحة'];
   document.querySelectorAll('.grid.arts').forEach(function(g){
     var cat=g.getAttribute('data-cat');
     var items;
     if(g.getAttribute('data-group')==='noor'){
       items=list.filter(function(a){return NOOR.indexOf(a.cat)>-1});
+    }else if(g.getAttribute('data-group')==='mind'){
+      items=list.filter(function(a){return MIND.indexOf(a.cat)>-1});
     }else{
       items=list.filter(function(a){return a.cat===cat});
     }
@@ -817,6 +844,9 @@ function renderArts(){
       Array.prototype.forEach.call(g.children,function(c,i){if(items[i])c.setAttribute('data-sub',items[i].cat)});
       g.insertAdjacentHTML('afterbegin',qsec2Card());g.insertAdjacentHTML('afterbegin',qsecCard());
       qsecDaySync();
+    }
+    if(g.getAttribute('data-group')==='mind'){
+      Array.prototype.forEach.call(g.children,function(c,i){if(items[i])c.setAttribute('data-sub',items[i].cat)});
     }
   });
   renderLatest();
@@ -854,12 +884,25 @@ function quranDay(){
   qsecDaySync();
 }
 function qsecPage(){var p=khatmaPages();return (p.n>1?(p.from+'–'+p.to):p.from)+' من 604 — اليوم '+p.day+' من 365'}
-function qsecCard(){return '<a class="card qsec" href="quran.html" data-sub="quran" id="qsecCard"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span class="qsb"><b>ختمة القرآن في سنة — صفحة أو صفحتان كل يوم</b><small>صفحات اليوم: <span class="qd">'+qsecPage()+'</span> — للقراءة اليومية بالتشكيل، مع أرشيف أيام الختمة</small></span><span class="qsg">افتح الختمة</span></a>'}
-function qsec2Card(){return '<a class="card qsec" href="mushaf.html" data-sub="quran" id="qsecCard2"><span class="qic"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h4v6H4a1 1 0 0 1-1-1zM21 14h-4v6h3a1 1 0 0 0 1-1z"/></svg></span><span class="qsb"><b>القرآن كامل بصوت الشيخ</b><small>اختر السورة والشيخ، واسمع السورة والكلمة المقروءة متظللة مع الصوت</small></span><span class="qsg">افتح القرآن كامل</span></a>'}
+function qsecCard(){return '<a class="card qsec" href="quran.html" data-sub="quran" id="qsecCard"><span class="qic"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span class="qsb"><b>اختم القرآن معنا كل يوم</b><small>صفحات اليوم: <span class="qd">'+qsecPage()+'</span> — للقراءة اليومية بالتشكيل، مع أرشيف أيام الختمة</small></span><span class="qsg">افتح الصفحة</span></a>'}
+function qsec2Card(){return '<a class="card qsec" href="mushaf.html" data-sub="quran" id="qsecCard2"><span class="qic"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h4v6H4a1 1 0 0 1-1-1zM21 14h-4v6h3a1 1 0 0 0 1-1z"/></svg></span><span class="qsb"><b>القرآن الكريم بصوت مشايخنا الأجلاء</b></span><span class="qsg">افتح الصفحة</span></a>'}
 function qsecDaySync(){var e=document.querySelector('#qsecCard .qd'); if(e)e.textContent=qsecPage()}
 
 quranDay();
 setInterval(quranDay,60000);
+(function(){
+  var mb=document.getElementById('mchips'); if(!mb)return;
+  mb.addEventListener('click',function(e){
+    var b=e.target.closest('.nch'); if(!b)return;
+    mb.querySelectorAll('.nch').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var sub=b.getAttribute('data-sub'), g=document.querySelector('.grid.arts[data-group=mind]');
+    if(!g)return;
+    Array.prototype.forEach.call(g.children,function(c){
+      c.style.display=(sub==='all'||c.getAttribute('data-sub')===sub)?'':'none';
+    });
+  });
+})();
 (function(){
   var box=document.getElementById('nchips'); if(!box)return;
   box.addEventListener('click',function(e){
@@ -899,7 +942,7 @@ setInterval(quranDay,60000);
 function loadArts(){
 fetchTab('مقالات',function(rows){
   if(rows){
-    var cats={تقنية:'أخبار التقنية',ذكاء:'الذكاء الاصطناعي',إعلام:'الإعلام',تصميم:'تصميم',أمن:'الأمن السيبراني',رياضة:'الرياضة',اقتصاد:'الاقتصاد',ثقافة:'الفن والثقافة',سيسكو:'كورسات سيسكو',نور:'نور على نور'};
+    var cats={تقنية:'أخبار التقنية',ذكاء:'الذكاء الاصطناعي',إعلام:'الإعلام',تصميم:'تصميم',أمن:'الأمن السيبراني',رياضة:'الرياضة',اقتصاد:'الاقتصاد',ثقافة:'الفن والثقافة',صحة:'الصحة النفسية ودعم الأسرة',تنمية:'التنمية البشرية والعلوم الإنسانية',سيسكو:'كورسات سيسكو',نور:'نور على نور'};
     ARTS=rows.map(function(r){
       return {cat:(r[0]||'').trim(),catName:cats[(r[0]||'').trim()]||(r[0]||'').trim(),title:(r[1]||'').trim(),date:(r[2]||'').trim(),body:(r[3]||'').trim(),link:(r[4]||'').trim(),imgs:(r[5]||'').trim().split(/\s+/).filter(function(u){return /^https?:/.test(u)}),fresh:/نعم/.test(r[6]||'')};
     }).filter(function(a){return a.title});
