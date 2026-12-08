@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ختم القرآن في سنة — نور على نور | ميديا أون لاين</title>
-<meta name="description" content="ختم القرآن في سنة: 604 صفحة على 365 يومًا، صفحة أو صفحتان كل يوم، بالتشكيل مع الاستماع بصوت الشيخ — صفحة اليوم آية آية، والمصحف كاملًا بسورة تختارها.">
+<title>ختمة القرآن في سنة — نور على نور | ميديا أون لاين</title>
+<meta name="description" content="ختم القرآن في سنة: 604 صفحة على 365 يومًا، صفحة أو صفحتان كل يوم، للقراءة اليومية بالتشكيل مع أرشيف الأيام.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
@@ -40,8 +40,7 @@ button{font-family:inherit;cursor:pointer}
 .mushaf{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 16px 22px;box-shadow:0 8px 24px rgba(13,27,42,.06)}
 .phead{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);font-weight:700;border-bottom:1px solid #e3ecf7;padding:0 0 8px;margin:6px 0 8px}
 .sura{margin:14px 0 10px;text-align:center;font-weight:800;font-size:17px;color:var(--g2);border-top:1px solid #e3ecf7;border-bottom:1px solid #e3ecf7;padding:8px 0}
-.aya{font-family:'Noto Naskh Arabic',serif;font-size:27px;line-height:2.25;text-align:justify;margin:0 0 10px;padding:6px 8px;border-radius:12px;cursor:pointer}
-.aya:hover{background:#f3faf8}
+.aya{font-family:'Noto Naskh Arabic',serif;font-size:27px;line-height:2.25;text-align:justify;margin:0 0 10px;padding:6px 8px;border-radius:12px}
 .aya.on{background:#e3f0ed;box-shadow:inset 0 0 0 1.5px #9fd3c5}
 .aya .num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;margin:0 4px;font-family:Tajawal,sans-serif;font-size:12px;font-weight:800;color:#fff;background:var(--g);border-radius:50%;vertical-align:middle}
 .foot{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap}
@@ -63,46 +62,19 @@ button{font-family:inherit;cursor:pointer}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="index.html">ميديا أون لاين</a>
-    <a class="back" href="index.html#s-noor">رجوع إلى نور على نور</a>
+    <a class="back" href="mushaf.html">القرآن كامل بصوت الشيخ ←</a>
   </div>
-  <div class="crumb"><a href="index.html">الرئيسية</a> ← <a href="index.html#s-noor">نور على نور</a> ← ختم القرآن</div>
+  <div class="crumb"><a href="index.html">الرئيسية</a> ← <a href="index.html#s-noor">نور على نور</a> ← ختمة القرآن</div>
 
   <div class="hero">
     <h1>ختم القرآن معنا في سنة</h1>
-    <p>604 صفحة موزّعة على 365 يومًا: صفحة أو صفحتان كل يوم، وتختم في سنة بالضبط. النص بالتشكيل زي المصحف، وتقدر تسمع صفحة اليوم آية آية، أو تسمع المصحف كاملًا بصوت الشيخ اللي تختاره.</p>
+    <p>604 صفحة موزّعة على 365 يومًا: صفحة أو صفحتان كل يوم، وتختم في سنة بالضبط. النص بالتشكيل زي المصحف.</p>
     <div class="badges">
       <span class="badge" id="dayLabel">اليوم 1 من 365</span>
       <span class="badge alt" id="pagesLabel">صفحات اليوم: 1–2 من 604</span>
       <span class="badge alt" id="dateLabel">الثلاثاء 8 ديسمبر 2026</span>
     </div>
     <div class="prog"><i id="progBar"></i></div>
-  </div>
-
-  <div class="bar">
-    <span class="ttl">الاستماع — اختر الشيخ أولًا (يمشي على الوضعين)</span>
-    <label for="rec">الشيخ:</label>
-    <select id="rec">
-      <option value="ar.alafasy" selected>مشاري راشد العفاسي</option>
-      <option value="ar.husary">محمود خليل الحصري</option>
-      <option value="ar.abdulsamad">عبدالباسط عبدالصمد</option>
-      <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
-      <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
-      <option value="ar.minshawi">محمد صديق المنشاوي</option>
-    </select>
-    <button class="btn ghost" id="stopBtn">إيقاف</button>
-  </div>
-
-  <div class="bar">
-    <span class="ttl">1) صفحة اليوم آية آية</span>
-    <button class="btn" id="playDay">▶ تشغيل صفحات اليوم</button>
-    <span class="state" id="playState">جاهز</span>
-  </div>
-
-  <div class="bar">
-    <span class="ttl">2) المصحف كاملًا — اختر السورة</span>
-    <label for="suraSel">السورة:</label>
-    <select id="suraSel"><option value="">جارٍ تحميل السور…</option></select>
-    <button class="btn" id="playSura">▶ تشغيل السورة</button>
   </div>
 
   <div class="layout">
@@ -130,10 +102,8 @@ button{font-family:inherit;cursor:pointer}
 var START=new Date(2026,11,8);          /* أول يوم للختمة = 8 ديسمبر 2026 */
 var TOTAL_PAGES=604, TOTAL_DAYS=365;
 var API='https://api.alquran.cloud/v1/';
-var CDN='https://cdn.islamic.network/quran/audio/128/';
 var todayOff=Math.max(0,Math.min(dayIndex(new Date()),TOTAL_DAYS-1));
 var offset=readOffset();
-var audio=null, playing=false, queue=[], qi=0, mode='';
 
 function dayIndex(d){
   var t0=new Date(START.getFullYear(),START.getMonth(),START.getDate());
@@ -171,12 +141,12 @@ function paintHeads(){
   }
   ul.innerHTML=h;
   Array.prototype.forEach.call(ul.querySelectorAll('a'),function(a){
-    a.addEventListener('click',function(e){e.preventDefault();stopAll();offset=+a.getAttribute('data-off');loadDay();});
+    a.addEventListener('click',function(e){e.preventDefault();offset=+a.getAttribute('data-off');loadDay();});
   });
   syncUrl();
 }
 function loadDay(){
-  paintHeads(); stopAll();
+  paintHeads();
   var pg=pagesOf(offset), mf=document.getElementById('mushaf');
   mf.innerHTML='<div class="state">جارٍ تحميل الصفحة '+(pg.n>1?(pg.from+'–'+pg.to):pg.from)+'…</div>';
   var reqs=[];
@@ -194,66 +164,12 @@ function loadDay(){
       });
     });
     window.__dayAyahs=all;
-    mf.innerHTML=h; bindAyahs();
+    mf.innerHTML=h;
   }).catch(function(){mf.innerHTML='<div class="state">تعذّر تحميل الصفحة الآن. تحقق من الاتصال ثم أعد المحاولة.</div>'});
 }
-function bindAyahs(){
-  document.querySelectorAll('.aya').forEach(function(el){
-    el.addEventListener('click',function(){playOne(el.getAttribute('data-i'),el)});
-  });
-}
-function src(n){return CDN+document.getElementById('rec').value+'/'+n+'.mp3'}
-function setState(t){document.getElementById('playState').textContent=t}
-function stopAll(){
-  playing=false; queue=[]; qi=0;
-  if(audio){audio.pause();audio.currentTime=0}
-  document.querySelectorAll('.aya.on').forEach(function(e){e.classList.remove('on')});
-  setState('متوقف');
-}
-function playOne(n,el){
-  stopAll(); audio=new Audio(src(n)); audio.play().catch(function(){});
-  if(el)el.classList.add('on'); playing=true; mode='single'; setState('بيشتغل: آية');
-}
-function startQueue(list,label){
-  stopAll();
-  if(!list.length)return;
-  queue=list.slice(); qi=0; playing=true; mode=label; setState('بيشتغل: '+label); next();
-}
-function next(){
-  if(!playing||qi>=queue.length){stopAll();return}
-  var n=queue[qi++], el=document.querySelector('.aya[data-i="'+n+'"]');
-  document.querySelectorAll('.aya.on').forEach(function(e){e.classList.remove('on')});
-  if(el){el.classList.add('on'); el.scrollIntoView({block:'center',behavior:'smooth'})}
-  audio=new Audio(src(n)); audio.onended=next;
-  audio.play().catch(function(){stopAll()});
-  setState('بيشتغل: '+mode+' — آية '+(qi)+' من '+queue.length);
-}
-function loadSuras(){
-  fetch(API+'surah').then(function(r){return r.json()}).then(function(d){
-    if(!d||!d.data)throw new Error('bad');
-    var s=document.getElementById('suraSel'),h='<option value="">اختر السورة…</option>';
-    d.data.forEach(function(x){h+='<option value="'+x.number+'">'+x.number+'. '+x.name.replace('سُورَةُ ','')+' ('+x.numberOfAyahs+' آية)</option>'});
-    s.innerHTML=h;
-  }).catch(function(){document.getElementById('suraSel').innerHTML='<option value="">تعذّر تحميل السور</option>'});
-}
-document.getElementById('playDay').addEventListener('click',function(){
-  var a=window.__dayAyahs||[];
-  startQueue(a.map(function(x){return x.number}),'صفحة اليوم');
-});
-document.getElementById('playSura').addEventListener('click',function(){
-  var n=document.getElementById('suraSel').value;
-  if(!n){setState('اختر سورة الأول');return}
-  setState('جارٍ تحميل السورة…');
-  fetch(API+'surah/'+n+'/quran-uthmani').then(function(r){return r.json()}).then(function(d){
-    if(!d||!d.data||!d.data.ayahs)throw new Error('bad');
-    startQueue(d.data.ayahs.map(function(x){return x.number}),'سورة '+d.data.name.replace('سُورَةُ ',''));
-  }).catch(function(){setState('تعذّر تحميل السورة')});
-});
-document.getElementById('stopBtn').addEventListener('click',stopAll);
 document.getElementById('older').addEventListener('click',function(){if(offset>0){offset--;loadDay()}});
 document.getElementById('newer').addEventListener('click',function(){if(offset<TOTAL_DAYS-1){offset++;loadDay()}});
-document.getElementById('rec').addEventListener('change',stopAll);
-loadSuras(); loadDay();
+loadDay();
 </script>
 </body>
 </html>
