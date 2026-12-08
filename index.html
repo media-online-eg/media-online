@@ -69,6 +69,13 @@ a{color:var(--c1);text-decoration:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:66px 0 54px;overflow:hidden}
+.rmd{display:flex;width:fit-content;max-width:100%;align-items:center;gap:12px;background:linear-gradient(135deg,#e3f0ed,#f4fbf9);border:1.5px solid #9fd3c5;border-radius:16px;padding:11px 18px;margin:0 auto 18px;text-align:right;box-shadow:0 6px 18px rgba(4,120,87,.08)}
+.rmd .ic2{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#047857;display:flex;align-items:center;justify-content:center}
+.rmd .ic2 svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rmd b{display:block;font-size:16.5px;font-weight:800;color:#0b3b31;line-height:1.5}
+.rmd small{display:block;font-size:12px;color:#3f6f62;line-height:1.7;margin-top:2px}
+@media(max-width:640px){.rmd{padding:10px 14px;gap:10px}.rmd b{font-size:15px}.rmd small{font-size:11px}}
+
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(560px 300px at 78% 22%, rgba(139,92,246,.22), transparent 65%),
   radial-gradient(480px 260px at 18% 70%, rgba(34,211,238,.15), transparent 65%);pointer-events:none}
@@ -347,6 +354,13 @@ footer{background:#d6e9fc!important}
 <section class="sec on" id="s-home">
   <div class="hero">
     <div class="shell" style="padding:0">
+      <div class="rmd rv" id="rmd">
+        <span class="ic2"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/></svg></span>
+        <span>
+          <b id="rmd-main">باقي 62 يوم على شهر رمضان المبارك</b>
+          <small id="rmd-sub">١ رمضان ١٤٤٨ — متوقع فلكيًا ٨ فبراير ٢٠٢٧، والتأكيد الرسمي بعد استطلاع الهلال</small>
+        </span>
+      </div>
       <div class="pill rv"><i></i>إعلام × تكنولوجيا</div>
       <h1 class="rv">ميديا أون لاين</h1>
       <div class="lat rv">MEDIA ONLINE</div>
@@ -670,6 +684,25 @@ function observe(){
   document.querySelectorAll('.rv:not(.in)').forEach(function(e){io.observe(e)});
 }
 observe();
+
+/* ================= عداد رمضان ================= */
+(function(){
+  var start=new Date(2027,1,8,0,0,0);
+  function upd(){
+    var m=document.getElementById('rmd-main'), s=document.getElementById('rmd-sub');
+    if(!m) return;
+    var n=new Date();
+    var today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    var d=Math.round((start-today)/86400000);
+    if(d>=3&&d<=10){ m.textContent='باقي '+d+' أيام على شهر رمضان المبارك'; }
+    else if(d>10){ m.textContent='باقي '+d+' يوم على شهر رمضان المبارك'; }
+    else if(d===2){ m.textContent='باقي يومين على شهر رمضان المبارك'; }
+    else if(d===1){ m.textContent='باقي يوم واحد على شهر رمضان المبارك'; }
+    else { m.textContent='رمضان كريم'; if(s) s.textContent='١ رمضان ١٤٤٨ — ٨ فبراير ٢٠٢٧'; }
+  }
+  upd();
+  setInterval(upd,60000);
+})();
 
 /* ================= قراءة جدول البيانات ================= */
 var SID="1FIeQmcXnZHM0dZcL2sc5ISGjGKKhwF9Tc1ZZOQ7UJ-0";
