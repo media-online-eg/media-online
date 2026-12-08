@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<title>أذكار الوضوء — نور على نور | ميديا أون لاين</title>
+<title>أذكار الوضوء · نور على نور | ميديا أون لاين</title>
 <meta name="description" content="أذكار الوضوء من حصن المسلم: الذكر قبل الوضوء والذكر بعد الفراغ منه، نصوص مشكولة مع تخريجها وعدّاد لكل ذكر.">
 <link rel="canonical" href="https://media-online-eg.github.io/media-online/noor/wudu.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="أذكار الوضوء — نور على نور">
+<meta property="og:title" content="أذكار الوضوء · نور على نور">
 <meta property="og:description" content="أذكار الوضوء من حصن المسلم، نصوص مشكولة مع تخريجها وعدّاد لكل ذكر.">
 <meta property="og:url" content="https://media-online-eg.github.io/media-online/noor/wudu.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@ body{
 }
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
 
 /* reading progress */
 #rp{position:fixed;top:0;right:0;height:3px;width:0;background:var(--grad);z-index:60;transition:width .12s linear}
@@ -73,37 +73,40 @@ img,svg{display:block;max-width:100%}
 .hbtn:hover{color:var(--ink);border-color:var(--hair);background:var(--gold-soft)}
 .hbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hbtn.icon{padding:0;width:38px;justify-content:center}
-@media(max-width:520px){.hbtn span{display:none}.hbtn.icon{width:36px;height:36px}}
+@media(max-width:520px){.hbtn{padding:0 11px;font-size:12px}.hbtn svg{width:15px;height:15px}.brand .bt small{display:none}.brand .bt b{font-size:17px}}
 
 /* hero */
-.hero{position:relative;text-align:center;padding:46px 0 26px}
+.hero{position:relative;text-align:center;padding:26px 0 14px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--gold);
-  border:1px solid var(--hair);background:var(--gold-soft);border-radius:99px;padding:6px 15px;margin-bottom:18px;letter-spacing:.4px}
+  border:1px solid var(--hair);background:var(--gold-soft);border-radius:99px;padding:6px 15px;margin-bottom:14px;letter-spacing:.4px}
 .kicker i{width:6px;height:6px;border-radius:50%;background:var(--grad)}
-.hero h1{font-family:'Amiri',serif;font-size:clamp(34px,8.4vw,58px);font-weight:700;line-height:1.35;
+.hero h1{font-family:'Amiri',serif;font-size:clamp(32px,7.8vw,54px);font-weight:700;line-height:1.35;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 24px rgba(34,211,238,.16))}
-.hero .sub{margin-top:10px;color:var(--muted);font-size:15px;font-weight:600}
-.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .sub{margin-top:8px;color:var(--muted);font-size:15px;font-weight:600}
+.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:13px}
 .hero .meta span{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);
   background:rgba(148,163,255,.05);border-radius:99px;padding:5px 13px}
-.hero .rule{width:120px;height:1px;margin:24px auto 0;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d9b26a' stroke-width='1'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 12l18 18-18 18-18-18z'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+.hero>*{position:relative;z-index:1}
+.hero .rule{width:110px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
 
 /* overall progress */
-.pbar{display:flex;align-items:center;gap:12px;margin:6px 0 20px;color:var(--muted);font-size:12.5px;font-weight:700}
+.pbar{display:flex;align-items:center;gap:12px;margin:6px auto 22px;color:var(--muted);font-size:12.5px;font-weight:700}
 .pbar .bar{flex:1;height:6px;border-radius:99px;background:rgba(148,163,255,.14);overflow:hidden}
 .pbar .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width .4s ease}
 .pbar b{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* cards */
-.list{display:flex;flex-direction:column;gap:18px}
+.list,.pbar{max-width:780px;margin-inline:auto}
+.list{display:flex;flex-direction:column;gap:20px}
 .dhikr{position:relative;background:var(--card);color:var(--card-ink);border-radius:var(--r);
-  padding:24px 22px 18px;box-shadow:var(--shadow);border:1px solid rgba(15,26,48,.06);
-  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;
-  transition-delay:var(--d,0s);overflow:hidden}
+  padding:26px 24px 20px;box-shadow:var(--shadow);border:1px solid rgba(15,26,48,.06);
+  overflow:hidden}
+html.js .dhikr{transform:translateY(12px);transition:transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .dhikr.in{transform:none}
 .dhikr::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
   background:linear-gradient(90deg,var(--c1),var(--c2),var(--gold));opacity:.75}
-.dhikr.in{opacity:1;transform:none}
 .dhikr.done{box-shadow:0 0 0 1px rgba(15,157,118,.35),var(--shadow)}
 .dh-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .dh-num{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;
@@ -112,7 +115,14 @@ img,svg{display:block;max-width:100%}
 .dh-rep{font-size:12px;font-weight:800;color:#8a6b2f;background:var(--gold-soft);
   border:1px solid var(--hair);border-radius:99px;padding:3px 11px}
 .dhikr.done .dh-rep{color:var(--ok);border-color:rgba(15,157,118,.4);background:rgba(15,157,118,.10)}
-.dh-text{font-family:'Noto Naskh Arabic',serif;font-size:clamp(19px,4.9vw,25px);line-height:2.15;
+
+/* chapter label */
+.bab{display:flex;align-items:center;gap:12px;margin:26px 2px 0;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.2px}
+.bab:first-child{margin-top:4px}
+.bab i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+.bab span{white-space:nowrap}
+.dh-text.short{text-align:center;font-size:clamp(24px,6.6vw,34px);line-height:1.9}
+.dh-text{font-family:'Noto Naskh Arabic',serif;font-size:clamp(20px,4.9vw,27px);line-height:2.1;
   color:var(--card-ink);letter-spacing:0;word-spacing:.04em}
 .orn{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
 .orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
@@ -121,16 +131,16 @@ img,svg{display:block;max-width:100%}
 .dh-ref span:first-child{font-weight:700;color:#5a6785}
 .dh-ctr{display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:14px;
   border-top:1px solid rgba(15,26,48,.08);flex-wrap:wrap}
-.ring{position:relative;width:92px;height:92px;flex:0 0 92px;border:0;padding:0;background:none;
+.ring{position:relative;width:100px;height:100px;flex:0 0 100px;border:0;padding:0;background:none;
   cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .track{fill:none;stroke:rgba(15,26,48,.10);stroke-width:6}
 .ring .prog{fill:none;stroke:url(#g1);stroke-width:6;stroke-linecap:round;
   stroke-dasharray:270.2;stroke-dashoffset:0;transition:stroke-dashoffset .35s ease}
 .ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
-.ring-in .cnum{font-family:'Cairo',sans-serif;font-size:30px;font-weight:900;line-height:1;color:#0e7490;
+.ring-in .cnum{font-family:'Cairo',sans-serif;font-size:33px;font-weight:900;line-height:1;color:#0e7490;
   font-variant-numeric:tabular-nums}
-.ring-in .clbl{font-size:9.5px;font-weight:800;color:var(--card-muted);margin-top:4px;letter-spacing:.2px}
+.ring-in .clbl{font-size:10.5px;font-weight:800;color:var(--card-muted);margin-top:4px;letter-spacing:.2px}
 .ring:active{transform:scale(.96)}
 .dhikr.done .ring-in .cnum{color:var(--ok)}
 .dhikr.done .ring .prog{stroke:var(--ok)}
@@ -164,6 +174,7 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js");</script>
 <div id="rp" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
@@ -189,7 +200,7 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
   <section class="hero">
     <span class="kicker"><i></i>قسم نور على نور</span>
     <h1>أذكار الوضوء</h1>
-    <p class="sub">من حصن المسلم — أذكار الصحيحين والسنن</p>
+    <p class="sub">من حصن المسلم · أذكار الصحيحين والسنن</p>
     <div class="meta"><span>٤ أذكار</span><span>عداد لكل ذكر</span><span>نصوص مشكولة</span></div>
     <div class="rule"></div>
   </section>
@@ -197,11 +208,12 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
   <div class="pbar"><span>تقدّمك</span><div class="bar"><i id="barFill"></i></div><b id="barTxt">٠ من ٤</b></div>
 
   <div class="list">
-<article class="dhikr" data-key="wudu-1" data-count="1" style="--d:0.24s">
+<div class="bab"><i></i><span>الذكر قبل الوضوء</span><i></i></div>
+<article class="dhikr" data-key="wudu-1" data-count="1" style="--d:0.06s">
   <div class="dh-top"><span class="dh-num">١</span><span class="dh-rep">مرة واحدة</span></div>
   <p class="dh-text">بِسْمِ اللَّهِ</p>
   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
-  <p class="dh-ref"><span>المصدر: حصن المسلم — الذكر قبل الوضوء</span><span>التخريج: أخرجه أبو داود (١٠١) وابن ماجه (٣٩٧)، وصحّحه الألباني</span></p>
+  <p class="dh-ref"><span>المصدر: حصن المسلم</span><span>التخريج: أخرجه أبو داود (١٠١) وابن ماجه (٣٩٧)، وصحّحه الألباني</span></p>
   <div class="dh-ctr">
     <button class="ring" data-act="tap" aria-label="عدّاد الذكر ١">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
@@ -214,11 +226,12 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
     </div>
   </div>
 </article>
-<article class="dhikr" data-key="wudu-2" data-count="1" style="--d:0.24s">
+<div class="bab"><i></i><span>الذكر بعد الفراغ من الوضوء</span><i></i></div>
+<article class="dhikr" data-key="wudu-2" data-count="1" style="--d:0.12s">
   <div class="dh-top"><span class="dh-num">٢</span><span class="dh-rep">مرة واحدة</span></div>
   <p class="dh-text">أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ</p>
   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
-  <p class="dh-ref"><span>المصدر: حصن المسلم — الذكر بعد الفراغ من الوضوء</span><span>التخريج: رواه مسلم (٢٣٤)</span></p>
+  <p class="dh-ref"><span>المصدر: حصن المسلم</span><span>التخريج: رواه مسلم (٢٣٤)</span></p>
   <div class="dh-ctr">
     <button class="ring" data-act="tap" aria-label="عدّاد الذكر ٢">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
@@ -231,11 +244,11 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
     </div>
   </div>
 </article>
-<article class="dhikr" data-key="wudu-3" data-count="1" style="--d:0.24s">
+<article class="dhikr" data-key="wudu-3" data-count="1" style="--d:0.18s">
   <div class="dh-top"><span class="dh-num">٣</span><span class="dh-rep">مرة واحدة</span></div>
   <p class="dh-text">اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ</p>
   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
-  <p class="dh-ref"><span>المصدر: حصن المسلم — الذكر بعد الفراغ من الوضوء</span><span>التخريج: رواه الترمذي (٥٥)، وحسّنه الألباني</span></p>
+  <p class="dh-ref"><span>المصدر: حصن المسلم</span><span>التخريج: رواه الترمذي (٥٥)، وحسّنه الألباني</span></p>
   <div class="dh-ctr">
     <button class="ring" data-act="tap" aria-label="عدّاد الذكر ٣">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
@@ -252,7 +265,7 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
   <div class="dh-top"><span class="dh-num">٤</span><span class="dh-rep">مرة واحدة</span></div>
   <p class="dh-text">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</p>
   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div>
-  <p class="dh-ref"><span>المصدر: حصن المسلم — الذكر بعد الفراغ من الوضوء</span><span>التخريج: رواه النسائي في «عمل اليوم والليلة» (١٧٣)</span></p>
+  <p class="dh-ref"><span>المصدر: حصن المسلم</span><span>التخريج: رواه النسائي في «عمل اليوم والليلة» (١٧٣)</span></p>
   <div class="dh-ctr">
     <button class="ring" data-act="tap" aria-label="عدّاد الذكر ٤">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="43"/><circle class="prog" cx="50" cy="50" r="43"/></svg>
@@ -274,7 +287,7 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
 
 <footer>
   <div class="fr"></div>
-  <b>ميديا أون لاين</b> — نور على نور<br>
+  <b>ميديا أون لاين</b> · نور على نور<br>
   النصوص من «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني.
 </footer>
 
@@ -372,6 +385,8 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
       else { toast('انسخ الذكر وشاركه'); }
     });
 
+    var tx=card.querySelector('.dh-text');
+    if(tx && tx.textContent.trim().length<=30) tx.classList.add('short');
     card.__render=render;
     render();
   });
@@ -380,8 +395,10 @@ footer .fr{width:90px;height:1px;margin:0 auto 16px;background:linear-gradient(9
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    },{rootMargin:'0px 0px -6% 0px',threshold:.05});
     cards.forEach(function(c){ io.observe(c); });
+    /* safety net: never leave content hidden if the observer never fires */
+    setTimeout(function(){ cards.forEach(function(c){ c.classList.add('in'); }); },2500);
   } else {
     cards.forEach(function(c){ c.classList.add('in'); });
   }
