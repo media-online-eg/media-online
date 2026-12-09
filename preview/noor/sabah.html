@@ -401,6 +401,8 @@ button:focus,a:focus,input:focus,textarea:focus,[tabindex]:focus,
 .ay{display:block;margin:0 0 .55em}
 .qgrp>.ay:last-child{margin-bottom:0}
 .qpost{margin-top:1em;margin-bottom:0}
+/* على الشاشات الواسعة: الآيات في وسط البطاقة بدل ما تتلزق في اليمين */
+@media(min-width:900px){.ay,.qbasm,.sname{text-align:center}}
 /* اسم السورة قبل آياتها — اختياري: للتفعيل ضيف class="sn" على وسم body */
 .sname{display:none}
 body.sn .sname{display:block;font-size:11.5px;color:#9aa3b8;font-weight:600;margin:0 0 .25em;letter-spacing:.2px}
