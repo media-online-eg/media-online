@@ -323,6 +323,43 @@ article.step.hasph{display:block}
 article.step.noart{grid-template-columns:1fr}
 @media(max-width:640px){.ph img{border-radius:12px}}
 </style>
+
+<style>
+/* ===== THEME C on content pages: تباين عالٍ ===== */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--card2:#F4F4F4;--txt:#0A0A0A;--muted:#1F1F1F;--muted2:#333333;
+ --line:#8C8C8C;--line2:#4A4A4A;--c1:#0B3D91;--c2:#8A2B00;--ink:#FFFFFF;--ink2:#EFEFEF;
+ --tint:#EEF3FC;--grad:linear-gradient(90deg,#0B3D91,#0B3D91);--grad-soft:linear-gradient(135deg,#F4F4F4,#F4F4F4)}
+html,body{background:#FFFFFF!important;color:#0A0A0A!important}
+body{font-size:18px!important;line-height:1.85!important}
+body *{text-shadow:none!important}
+.topbar,.nav,.top{background:#FFFFFF!important;backdrop-filter:none!important;border-bottom:2px solid #4A4A4A!important}
+.brand,.hero h1,.copy b,footer b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#0B3D91!important;color:#0B3D91!important}
+h1,h2,h3,h4,.nname,.qcard b,.rmd b,.qsec .qsb b,.panel h3{color:#0B3D91!important}
+a{color:#0B3D91!important;text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.crumbs,.meta,.src,.note,.dref,.ctgt,.nnum,footer,footer a,footer span{color:#1F1F1F!important}
+p,li,.dtext,.art .bd{font-size:18px!important}
+.author,.dcard,.ncard,.qcard,.qsec,.art,.panel,.tool,.cat,.feat,.fcard,.vid,.cta-card{background:#FFFFFF!important;border:2px solid #4A4A4A!important;box-shadow:none!important}
+.disc{background:#F4F4F4!important;border:2px solid #4A4A4A!important;color:#0A0A0A!important}
+.badge,.badge.new,.chip.on,.btn,.btn.p,.ctap,.nch.on,.qgo,.qsg,.rmd-go,.cf button,.tool .free,.vid .vs{background:#0B3D91!important;color:#FFFFFF!important;border:2px solid #0B3D91!important;text-decoration:none!important}
+.chip,.btn.g,.nch,.share a{background:#FFFFFF!important;color:#0B3D91!important;border:2px solid #4A4A4A!important;text-decoration:none!important}
+.share a{font-weight:800}
+.cnum{background:#EEF3FC!important;border:2px solid #0B3D91!important;color:#0B3D91!important}
+.crst{background:#F4F4F4!important;color:#0A0A0A!important;border:2px solid #4A4A4A!important}
+.sbox input,.cf input,.cf textarea{border:2px solid #4A4A4A!important;background:#FFFFFF!important;color:#0A0A0A!important}
+a:focus-visible:focus-visible,button:focus-visible:focus-visible,input:focus-visible:focus-visible{outline:3px solid #0B3D91!important;outline-offset:2px!important}
+
+a:focus:focus,button:focus:focus,input:focus:focus,textarea:focus:focus,[tabindex]:focus:focus{outline-style:solid!important;outline-width:3px!important;outline-color:#0B3D91!important;outline-offset:3px!important;box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #0B3D91!important}
+
+html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+
+/* focus ring that survives page-level !important rules */
+button:focus,a:focus,input:focus,textarea:focus,[tabindex]:focus,
+.cbtn:focus,.btn:focus,.qgo:focus,.qsg:focus,.ctap:focus,.nch:focus,.chip:focus,.share a:focus,
+.art .bd a:focus,.crumbs a:focus,footer a:focus{
+ outline:3px solid #0B3D91!important;outline-offset:3px!important;
+ box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #0B3D91!important}
+
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js");</script>
