@@ -44,7 +44,7 @@ def esc(s):
     return html.escape(s or "", quote=True)
 
 def paragraphs(body):
-    parts = [p.strip() for p in re.split(r"\n\s*\n|\r\n\r\n|\u00a0", body or "") if p.strip()]
+    parts = [p.strip() for p in re.split(r"\n\s*\n|\r\n\r\n|\u00a0|\u25aa", body or "") if p.strip()]
     return "\n".join("<p>%s</p>" % esc(p).replace("\n", "<br>") for p in parts)
 
 VIEWS_NS = "media-online-eg-github-io"
