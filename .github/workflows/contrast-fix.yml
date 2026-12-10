@@ -1,29 +1,29 @@
 name: one-off contrast fix
 on:
   workflow_dispatch:
-  permissions:
-    contents: write
-    jobs:
-      fix:
-          runs-on: ubuntu-latest
-              steps:
-                    - uses: actions/checkout@v4
-                          - name: Darken gold and surah-name grey in noor/taleem pages
-                                  run: |
-                                            python3 -c "
-                                                      import pathlib
-                                                                subs=[('#d9b26a','#82631e'),('#D9B26A','#82631E'),('#b98f43','#82631e'),('#B98F43','#82631E'),('#9aa3b8','#5f6779'),('#9AA3B8','#5F6779')]
-                                                                          changed=[]
-                                                                                    for p in sorted(list(pathlib.Path('noor').glob('*.html'))+list(pathlib.Path('taleem').glob('*.html'))):
-                                                                                                  t=p.read_text(encoding='utf-8'); o=t
-                                                                                                                for a,b in subs: t=t.replace(a,b)
-                                                                                                                              if t!=o:
-                                                                                                                                                p.write_text(t,encoding='utf-8'); changed.append(str(p))
-                                                                                                                                                          print('changed',len(changed),changed)
-                                                                                                                                                                    "
-                                                                                                                                                                          - name: Commit
-                                                                                                                                                                                  run: |
-                                                                                                                                                                                            git config user.name "media-online-bot"
-                                                                                                                                                                                                      git config user.email "actions@users.noreply.github.com"
-                                                                                                                                                                                                                git add noor taleem
-                                                                                                                                                                                                                          if git diff --cached --quiet; then echo "no changes"; else git commit -m "a11y: darker gold + surah-name grey in noor/taleem pages (>=4.5:1)" && git push; fi
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Darken gold and surah-name grey in noor/taleem pages
+        run: |
+          python3 -c "
+          import pathlib
+          subs=[('#d9b26a','#82631e'),('#D9B26A','#82631E'),('#b98f43','#82631e'),('#B98F43','#82631E'),('#9aa3b8','#5f6779'),('#9AA3B8','#5F6779')]
+          changed=[]
+          for p in sorted(list(pathlib.Path('noor').glob('*.html'))+list(pathlib.Path('taleem').glob('*.html'))):
+              t=p.read_text(encoding='utf-8'); o=t
+              for a,b in subs: t=t.replace(a,b)
+              if t!=o:
+                  p.write_text(t,encoding='utf-8'); changed.append(str(p))
+          print('changed',len(changed),changed)
+          "
+      - name: Commit
+        run: |
+          git config user.name "media-online-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add noor taleem
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "a11y: darker gold + surah-name grey in noor/taleem pages (>=4.5:1)" && git push; fi
