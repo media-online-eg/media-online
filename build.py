@@ -6,7 +6,6 @@ import csv, hashlib, html, io, json, os, re, sys, urllib.parse, urllib.request
 
 SID = "1FIeQmcXnZHM0dZcL2sc5ISGjGKKhwF9Tc1ZZOQ7UJ-0"
 SITE = "https://media-online-eg.github.io/media-online/"
-BACKUP = "https://sites.google.com/view/media-online-eg"
 CATS = {
     "تقنية": ("tech", "أخبار التقنية"),
     "ذكاء": ("ai", "الذكاء الاصطناعي"),
@@ -255,7 +254,7 @@ def page(title, desc, cat_name, date, body, cover, link, related, canonical, slu
 <ul class="rel">{rel}</ul>
 <footer>
 <span>ميديا أون لاين © 2026 — تصميم وتطوير: {author}</span>
-<span><a href="{site}articles/">كل المقالات</a> &nbsp; <a href="{site}feed.xml">RSS</a> &nbsp; <a href="{backup}" target="_blank" rel="noopener">نسخة احتياطية من الموقع</a></span>
+<span><a href="{site}articles/">كل المقالات</a> &nbsp; <a href="{site}feed.xml">RSS</a></span>
 </footer>
 </div>
 {counter}
@@ -264,7 +263,7 @@ def page(title, desc, cat_name, date, body, cover, link, related, canonical, slu
 """.format(title=esc(title), desc=esc(desc), canonical=esc(canonical), ld=json.dumps(ld, ensure_ascii=False),
            bc=json.dumps(bc, ensure_ascii=False), site=SITE, cat_name=esc(cat_name), cat_url=esc(cat_url),
            date_html=date_html, mins=ar_minutes(mins), author=AUTHOR, cover_html=cover_html,
-           body_html=paragraphs(body), src_html=src_html, share=share, mr=mr, rel=rel, backup=BACKUP,
+           body_html=paragraphs(body), src_html=src_html, share=share, mr=mr, rel=rel,
            font=HEAD_FONT, css=CSS + THEME_C, counter=counter, ck=cat_key or 'tech')
 
 def write_feed(arts):
