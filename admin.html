@@ -112,6 +112,17 @@ textarea{min-height:110px;resize:vertical}
       <div class="msg" id="t-m"></div>
     </div>
 
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24"><path d="M12 15v2"/><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>تغيير كلمة السر</h2>
+      <p class="sub">اختر كلمة سر جديدة من 8 حروف أو أرقام على الأقل، واستخدمها في الدخول من المرة القادمة.</p>
+      <label for="c-new">كلمة السر الجديدة</label>
+      <input type="password" id="c-new" autocomplete="new-password">
+      <label for="c-rep">تأكيد كلمة السر الجديدة</label>
+      <input type="password" id="c-rep" autocomplete="new-password">
+      <button class="btn" id="c-go">حفظ كلمة السر</button>
+      <div class="msg" id="c-m"></div>
+    </div>
+
     <div class="note">تظهر التحديثات على الموقع خلال دقيقة تقريبًا دون إعادة نشر. للتعديل الكامل أو حذف محتوى قديم:
       <a href="https://docs.google.com/spreadsheets/d/1FIeQmcXnZHM0dZcL2sc5ISGjGKKhwF9Tc1ZZOQ7UJ-0/edit" target="_blank" rel="noopener">فتح جدول البيانات</a> (يتطلب تسجيل الدخول بحسابك).</div>
 
@@ -129,6 +140,7 @@ function busy(b,on){b.disabled=on}
 function failMsg(v){
   if(v&&v.error==='badcode')return "كلمة السر غير صحيحة.";
   if(v&&v.error==='locked')return "توقف مؤقت بعد محاولات كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى.";
+  if(v&&v.error==='weak')return "كلمة السر الجديدة قصيرة. اختر 8 حروف أو أرقام على الأقل.";
   return "تعذر الحفظ. تأكد من البيانات وحاول مرة أخرى.";
 }
 function post(payload,cb){
@@ -207,6 +219,24 @@ $("t-go").onclick=function(){
     busy(btn,false);
     if(v&&v.ok){msg("t-m","تم نشر الخبر في الشريط. سيظهر خلال دقيقة.","ok");$("t-text").value="";$("t-url").value=""}
     else msg("t-m",failMsg(v),"er");
+  });
+};
+
+/* تغيير كلمة السر */
+$("c-go").onclick=function(){
+  var n=$("c-new").value.trim(), r=$("c-rep").value.trim();
+  if(n.length<8){msg("c-m","كلمة السر الجديدة لازم تكون 8 حروف أو أرقام على الأقل.","er");return}
+  if(n!==r){msg("c-m","الكلمتان غير متطابقتين. اكتبها في الخانتين بنفس الشكل.","er");return}
+  var btn=this;busy(btn,true);msg("c-m","جارٍ الحفظ...","wt");
+  post({code:CODE,action:"chpass",next:n},function(v){
+    busy(btn,false);
+    if(v&&v.ok){
+      CODE=n;
+      try{sessionStorage.setItem("mo_code",n)}catch(e){}
+      msg("c-m","تم تغيير كلمة السر. استخدم الكلمة الجديدة في الدخول من الآن.","ok");
+      $("c-new").value="";$("c-rep").value="";
+    }
+    else msg("c-m",failMsg(v),"er");
   });
 };
 })();
