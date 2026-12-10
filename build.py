@@ -273,7 +273,7 @@ def write_feed(arts):
     for a in reversed(arts[-30:] if len(arts) > 30 else arts):
         pub = ""
         try:
-            dt = datetime.datetime.strptime(a["date"], "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+            dt = datetime.datetime.strptime(a["date"], "%Y-%m-%d").replace(tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
             pub = "<pubDate>%s</pubDate>" % email.utils.format_datetime(dt)
         except Exception:
             pass
