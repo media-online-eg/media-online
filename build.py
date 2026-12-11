@@ -54,7 +54,7 @@ def paragraphs(body):
                 try:
                     _raw = open(_fn, encoding="utf-8").read().strip()
                     _mime = "image/png" if _fn.lower().endswith(".png.b64") else "image/jpeg"
-                    out.append('<figure class="shot"><img src="data:%s;base64,%s" alt="%s" loading="lazy" style="width:100%%;border-radius:12px;border:1px solid #e3e3e3"><figcaption style="font-size:13px;color:#666;text-align:center;margin-top:6px">%s</figcaption></figure>' % (_mime, _raw, esc(_cap), esc(_cap)))
+                    out.append('<figure class="shot"><img src="data:%s;base64,%s" alt="%s" style="width:100%%;border-radius:12px;border:1px solid #e3e3e3"><figcaption style="font-size:13px;color:#666;text-align:center;margin-top:6px">%s</figcaption></figure>' % (_mime, _raw, esc(_cap), esc(_cap)))
                 except Exception:
                     out.append("<p>%s</p>" % esc(p))
                 continue
