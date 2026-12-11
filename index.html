@@ -1107,7 +1107,9 @@ fetchTab('روابط',function(rows){
       var ti=n[i].getElementsByTagName('title')[0], li=n[i].getElementsByTagName('link')[0];
       if(!ti)continue;
       var tt=(ti.textContent||'').trim(); if(!tt)continue;
-      var hh=((li&&li.textContent)||'').trim().replace(/^https?:\/\/[^\/]+\//,'');
+      var hh=((li&&li.textContent)||'').trim();
+      var bo=location.origin+location.pathname.replace(/[^\/]*$/,'');
+      hh=hh.split(bo).join('').replace(/^https?:\/\/[^\/]+\//,'');
       items.push({t:tt,u:hh});
     }
     if(items.length) render(items); else fallback();
