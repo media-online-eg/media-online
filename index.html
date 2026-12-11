@@ -419,7 +419,6 @@ button:focus,a:focus,input:focus,textarea:focus,[tabindex]:focus,
 <div class="ticker">
   <div class="lbl"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 13h6"/></svg>آخر الأخبار</div>
   <div class="vp"><div class="trk" id="tk"></div></div>
-<script>(function(){var t=document.getElementById("tk");if(!t)return;function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}function r(a){var h="";for(var i=0;i<a.length;i++){h+='<span class="it"><a href="'+e(a[i].h)+'">'+e(a[i].t)+'</a></span><span class="dot">◆</span>';}t.innerHTML=h+h;}var f=[{t:"أهلًا بكم في ميديا أون لاين — بوابتكم لأخبار التقنية والذكاء الاصطناعي والإعلام الرقمي",h:"#"}];fetch("feed.xml?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.text();}).then(function(x){var d=new DOMParser().parseFromString(x,"application/xml"),n=d.getElementsByTagName("item"),a=[];for(var i=0;i<n.length&&a.length<12;i++){var ti=n[i].getElementsByTagName("title")[0],li=n[i].getElementsByTagName("link")[0];if(!ti)continue;var tt=ti.textContent||"",hh=(li&&li.textContent||"").replace(/^https?://[^/]+//,"");a.push({t:tt,h:hh});}r(a.length?a:f);}).catch(function(){r(f);});})();</script>
 </div>
 
 <main class="shell">
@@ -1092,15 +1091,28 @@ fetchTab('روابط',function(rows){
 });
 
 /* ================= شريط الأخبار ================= */
-fetchTab('الشريط',function(rows){
-  if(!rows||!rows.length)return;
-  var items=rows.map(function(r){return {t:(r[0]||'').trim(),u:(r[1]||'').trim()}}).filter(function(x){return x.t}).slice(-14);
-  if(!items.length)return;
-  var half=items.map(function(x){return '<span class="it">'+(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>':esc(x.t))+'</span><span class="dot">◆</span>'}).join("");
-  var tk=document.getElementById('tk');
-  tk.innerHTML=half+half;
-  tk.style.animationDuration=Math.max(22,items.length*9)+'s';
-});
+(function(){
+  var tk=document.getElementById('tk'); if(!tk)return;
+  function render(items){
+    if(!items.length)return;
+    var half=items.map(function(x){return '<span class="it">'+(x.u?'<a href="'+esc(x.u)+'">'+esc(x.t)+'</a>':esc(x.t))+'</span><span class="dot">◆</span>'}).join("");
+    tk.innerHTML=half+half;
+    tk.style.animationDuration=Math.max(22,items.length*9)+'s';
+  }
+  function fallback(){render([{t:'أهلًا بكم في ميديا أون لاين — بوابتكم لأخبار التقنية والذكاء الاصطناعي والإعلام الرقمي',u:''}]);}
+  fetch('feed.xml?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
+    var d=new DOMParser().parseFromString(x,'application/xml');
+    var n=d.getElementsByTagName('item'), items=[];
+    for(var i=0;i<n.length&&items.length<14;i++){
+      var ti=n[i].getElementsByTagName('title')[0], li=n[i].getElementsByTagName('link')[0];
+      if(!ti)continue;
+      var tt=(ti.textContent||'').trim(); if(!tt)continue;
+      var hh=((li&&li.textContent)||'').trim().replace(/^https?:\/\/[^\/]+\//,'');
+      items.push({t:tt,u:hh});
+    }
+    if(items.length) render(items); else fallback();
+  }).catch(fallback);
+})();
 
 /* ================= نموذج التواصل (FormSubmit، مجاني، يصل إلى بريد أشرف) ================= */
 (function(){var f=document.getElementById('cform');if(!f)return;var last=0;
