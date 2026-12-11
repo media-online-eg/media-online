@@ -418,7 +418,8 @@ button:focus,a:focus,input:focus,textarea:focus,[tabindex]:focus,
 
 <div class="ticker">
   <div class="lbl"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 13h6"/></svg>آخر الأخبار</div>
-  <div class="vp"><div class="trk" id="tk"><span class="it"><a href="articles/econ-cb775f67/">زيادة أسعار البنزين والسولار من منتصف ليل 9 ديسمبر: بنزين 95 بـ26.50 جنيهًا للتر</a></span><span class="dot">◆</span><span class="it">أهلًا بكم في ميديا أون لاين — بوابتكم لأخبار التقنية والذكاء الاصطناعي والإعلام الرقمي</span><span class="dot">◆</span></div></div>
+  <div class="vp"><div class="trk" id="tk"></div></div>
+<script>(function(){var t=document.getElementById("tk");if(!t)return;function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}function r(a){var h="";for(var i=0;i<a.length;i++){h+='<span class="it"><a href="'+e(a[i].h)+'">'+e(a[i].t)+'</a></span><span class="dot">◆</span>';}t.innerHTML=h+h;}var f=[{t:"أهلًا بكم في ميديا أون لاين — بوابتكم لأخبار التقنية والذكاء الاصطناعي والإعلام الرقمي",h:"#"}];fetch("feed.xml?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.text();}).then(function(x){var d=new DOMParser().parseFromString(x,"application/xml"),n=d.getElementsByTagName("item"),a=[];for(var i=0;i<n.length&&a.length<12;i++){var ti=n[i].getElementsByTagName("title")[0],li=n[i].getElementsByTagName("link")[0];if(!ti)continue;var tt=ti.textContent||"",hh=(li&&li.textContent||"").replace(/^https?://[^/]+//,"");a.push({t:tt,h:hh});}r(a.length?a:f);}).catch(function(){r(f);});})();</script>
 </div>
 
 <main class="shell">
