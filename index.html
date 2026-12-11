@@ -148,6 +148,9 @@ a{color:var(--c1);text-decoration:none}
 
 /* article cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.grid.arts>*{min-width:0}
+.art .bd,.art h3,.art .meta,.disc{overflow-wrap:anywhere;word-break:break-word}
+.art .imgs img{width:100%;height:120px;object-fit:cover}
 .art{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.3s;display:flex;flex-direction:column}
 .art:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 16px 38px rgba(0,0,0,.35)}
 .art .meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
@@ -444,6 +447,29 @@ button:focus,a:focus,input:focus,textarea:focus,[tabindex]:focus,
   </div>
 
   
+<style>
+.app-band{margin:24px 0 8px;border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;background:var(--card);border:1.5px solid var(--line2)}
+.app-band .ab-in{display:flex;align-items:center;gap:14px;min-width:0}
+.app-band .ab-ic{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center}
+.app-band .ab-ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app-band b{display:block;font-size:17px;font-weight:900;line-height:1.6}
+.app-band small{display:block;font-size:13px;color:var(--muted);line-height:1.7}
+.app-band .ab-btn{display:inline-flex;align-items:center;gap:9px;background:var(--grad);color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important;font-weight:900;font-size:15px;padding:13px 26px;border-radius:14px;white-space:nowrap;transition:.25s}
+.app-band .ab-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.app-band .ab-btn:hover{transform:translateY(-3px)}
+@media(max-width:560px){.app-band{padding:16px}.app-band .ab-in{gap:12px}.app-band .ab-btn{width:100%;justify-content:center}}
+</style>
+<div class="app-band">
+  <div class="ab-in">
+    <span class="ab-ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+    <span>
+      <b>تطبيق ميديا أون لاين لأندرويد</b>
+      <small>نسخة 1.0 · ملف APK · 354 كيلوبايت</small>
+    </span>
+  </div>
+  <a class="ab-btn" href="https://github.com/media-online-eg/media-online/releases/download/v1.0/MediaOnline-1.0.apk" download="MediaOnline-1.0.apk" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>حمّل التطبيق</a>
+</div>
+
 <style>
 .noor-band{margin:26px 0 6px;border-radius:22px;padding:22px 24px;position:relative;overflow:hidden;
   background:linear-gradient(120deg,#0e7490,#5b21b6);border:0;box-shadow:0 18px 40px rgba(91,33,182,.25)}
