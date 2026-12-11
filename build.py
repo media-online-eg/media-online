@@ -44,7 +44,26 @@ def esc(s):
 
 def paragraphs(body):
     parts = [p.strip() for p in re.split(r"\n\s*\n|\r\n\r\n|\u00a0|\u25aa", body or "") if p.strip()]
-    return "\n".join("<p>%s</p>" % esc(p).replace("\n", "<br>") for p in parts)
+    out = []
+    for p in parts:
+        m = re.match(r"^\[\[img:([^|\]]+)\|([^\]]*)\]\]$", p)
+        if not m:
+            m64 = re.match(r"^\[\[imgb64:([^|\]]+)\|([^\]]*)\]\]$", p)
+            if m64:
+                _fn, _cap = m64.group(1).strip(), m64.group(2).strip()
+                try:
+                    _raw = open(_fn, encoding="utf-8").read().strip()
+                    _mime = "image/png" if _fn.lower().endswith(".png.b64") else "image/jpeg"
+                    out.append('<figure class="shot"><img src="data:%s;base64,%s" alt="%s" loading="lazy" style="width:100%%;border-radius:12px;border:1px solid #e3e3e3"><figcaption style="font-size:13px;color:#666;text-align:center;margin-top:6px">%s</figcaption></figure>' % (_mime, _raw, esc(_cap), esc(_cap)))
+                except Exception:
+                    out.append("<p>%s</p>" % esc(p))
+                continue
+        if m:
+            src_u, cap = m.group(1).strip(), m.group(2).strip()
+            out.append('<figure class="shot"><img src="%s" alt="%s" loading="lazy" style="width:100%%;border-radius:12px;border:1px solid #e3e3e3"><figcaption style="font-size:13px;color:#666;text-align:center;margin-top:6px">%s</figcaption></figure>' % (esc(src_u), esc(cap), esc(cap)))
+        else:
+            out.append("<p>%s</p>" % esc(p).replace("\n", "<br>"))
+    return "\n".join(out)
 
 VIEWS_NS = "media-online-eg-github-io"
 AUTHOR = "مهندس/ أشرف الطاهر"
