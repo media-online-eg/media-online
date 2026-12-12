@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواقيت الصلاة في عواصم الدول العربية — ميديا أون لاين</title>
+<meta name="description" content="مواقيت الصلاة اليوم في 22 عاصمة عربية: الفجر والشروق والظهر والعصر والمغرب والعشاء، محسوبة لكل مدينة بتوقيتها المحلي، مع التاريخ الهجري والميلادي وطريقة الحساب المعتمدة لكل بلد.">
+<link rel="canonical" href="https://media-online-eg.github.io/media-online/prayer-times.html">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مواقيت الصلاة في عواصم الدول العربية">
+<meta property="og:description" content="مواقيت الصلاة في 22 عاصمة عربية، بتوقيت كل مدينة، مع التاريخ الهجري وطريقة الحساب.">
+<meta property="og:url" content="https://media-online-eg.github.io/media-online/prayer-times.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8f3ff; --card:#ffffff; --line:#9db6d6; --line2:#4f78ad;
+  --ink:#06182e; --muted:#33496a; --accent:#0a54c8; --accent2:#0b6e7f;
+  --tint:#eef6ff; --tint2:#e3f0ed; --tint-line:#9fd3c5;
+  --ok:#0f7a5c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Cairo,system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.85;
+}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+a:hover{color:#083f96}
+:focus-visible{outline:3px solid #0B3D91;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 15px 56px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.brand{font-weight:900;font-size:21px;color:var(--accent);text-decoration:none}
+.back{margin-inline-start:auto;font-size:14px;font-weight:800;background:#fff;border:2px solid var(--line);
+  padding:8px 14px;border-radius:12px;color:var(--ink);text-decoration:none}
+.crumb{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.hero{background:linear-gradient(135deg,#ffffff,#eef6ff);border:2px solid var(--line);border-radius:22px;
+  padding:20px 20px 18px;margin-bottom:16px;box-shadow:0 4px 14px rgba(6,24,46,.07)}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.4;color:#08306b}
+.hero p{margin:0;font-size:16px;color:var(--muted);max-width:62ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13.5px;padding:5px 13px;border-radius:99px}
+.badge.alt{background:#fff;color:var(--accent2);border:2px solid #bcd6ef}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 16px 18px;
+  box-shadow:0 4px 14px rgba(6,24,46,.06);margin-bottom:16px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick label{font-weight:800;font-size:15px}
+select{font-family:inherit;font-size:17px;font-weight:700;padding:10px 12px;border-radius:12px;
+  border:2px solid var(--line2);background:#fff;color:var(--ink);min-width:230px;max-width:100%}
+.datebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.btn{font-family:inherit;font-size:15px;font-weight:800;padding:9px 14px;border-radius:12px;cursor:pointer;
+  background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn:hover{background:#eef6ff}
+.btn.solid{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.solid:hover{background:#083f96}
+.btn:disabled{opacity:.45;cursor:default}
+.datelabel{margin-inline-start:auto;text-align:left;font-size:14px;color:var(--muted);font-weight:700}
+#allwrap{text-align:right}
+.cityhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:14px 0 2px}
+.cityhead h2{margin:0;font-size:23px;color:#08306b}
+.cityhead .country{font-size:15px;font-weight:800;color:var(--accent2)}
+.dates{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--muted);font-weight:700;margin:2px 0 12px}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px}
+.tile{background:var(--tint);border:2px solid #cfe0f5;border-radius:16px;padding:12px 10px;text-align:center}
+.tile .lab{font-size:15px;font-weight:800;color:var(--accent2)}
+.tile .val{font-size:25px;font-weight:900;color:#08306b;line-height:1.3;margin-top:2px}
+.tile .val small{font-size:14px;font-weight:800;color:var(--muted);margin-inline-start:3px}
+.tile.now{background:#fff7e6;border-color:#c8912a;box-shadow:inset 0 0 0 2px #f0d9a8}
+.tile.now .lab{color:#7a4b00}
+.next{margin-top:12px;background:var(--tint2);border:2px solid var(--tint-line);border-radius:16px;
+  padding:11px 14px;font-size:16px;font-weight:800;color:#0b3b31}
+.next b{color:#08306b}
+.method{margin-top:12px;font-size:14.5px;color:var(--muted);border-top:1px solid #dfeaf7;padding-top:10px}
+.method b{color:var(--ink)}
+.method .m-en{display:block;direction:ltr;text-align:right;font-size:13px;color:var(--muted);margin-top:2px}
+.state{padding:16px 4px;font-size:16px;color:var(--muted)}
+.err{background:#fff1f1;border:2px solid #d98b8b;color:#7a1414;border-radius:14px;padding:12px 14px;font-weight:700}
+h2.sec{font-size:21px;color:#08306b;margin:26px 0 4px}
+.sec-p{font-size:15px;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px}
+.gcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:13px 14px;text-align:right;
+  cursor:pointer;font-family:inherit;width:100%;display:block;color:var(--ink)}
+.gcard:hover{background:#f6fbff;border-color:var(--accent)}
+.gcard .gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.gcard .gn{font-size:18px;font-weight:900;color:#08306b}
+.gcard .gc{font-size:13.5px;font-weight:800;color:var(--accent2)}
+.gcard .gt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 8px}
+.gcard .gt div{font-size:14px;color:var(--muted);font-weight:700}
+.gcard .gt span{display:block;font-size:16px;font-weight:900;color:var(--ink)}
+.note{background:#fff;border:2px dashed var(--line);border-radius:18px;padding:14px 16px;margin-top:22px;
+  font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note ul{margin:8px 0 0;padding-inline-start:20px}
+.note li{margin-bottom:6px}
+@media(max-width:380px){
+  .times{grid-template-columns:repeat(2,1fr);gap:8px}
+  .tile{padding:10px 6px}
+  .tile .val{font-size:20px}
+  .datebar .btn{padding:8px 9px;font-size:13.5px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:22px}
+  .cityhead h2{font-size:20px}
+  .tile .val{font-size:22px}
+  .datelabel{margin-inline-start:0;text-align:right;width:100%;order:-1}
+  .datebar{gap:6px}
+  .datebar .btn{padding:9px 11px;font-size:14px}
+  select{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html">ميديا أون لاين</a>
+    <a class="back" href="index.html">→ الرئيسية</a>
+  </div>
+  <div class="crumb"><a href="index.html">الرئيسية</a> ← <a href="noor/">نور على نور</a> ← مواقيت الصلاة</div>
+
+  <div class="hero">
+    <h1>مواقيت الصلاة في عواصم الدول العربية</h1>
+    <p>اختر العاصمة، وتظهر مواقيت اليوم كاملة بتوقيت تلك المدينة نفسها: الفجر والشروق والظهر والعصر والمغرب والعشاء، مع التاريخ الهجري والميلادي وطريقة الحساب المعتمدة لكل بلد.</p>
+    <div class="badges"><span class="badge">22 عاصمة عربية</span><span class="badge alt">بتوقيت كل مدينة</span><span class="badge alt">تاريخ هجري وميلادي</span></div>
+  </div>
+
+  <div class="card">
+    <div class="pick">
+      <label for="city">العاصمة</label>
+      <select id="city"></select>
+      <button class="btn" id="locate" type="button" hidden>حدّد مدينتي</button>
+    </div>
+
+    <div class="datebar">
+      <button class="btn" id="prev" type="button">← اليوم السابق</button>
+      <button class="btn" id="today" type="button">اليوم</button>
+      <button class="btn" id="nextday" type="button">اليوم التالي →</button>
+      <span class="datelabel" id="datelabel"></span>
+    </div>
+
+    <div id="main">
+      <div class="state" id="state">جارٍ تحميل المواقيت…</div>
+    </div>
+  </div>
+
+  <h2 class="sec">مواقيت كل العواصم</h2>
+  <p class="sec-p">جدول مختصر للعواصم الـ22 في نفس اليوم المختار أعلاه. اضغط على أي عاصمة لعرض تفاصيلها كاملة.</p>
+  <div id="allwrap">
+    <button class="btn solid" id="loadall" type="button">عرض مواقيت كل العواصم</button>
+    <div class="grid" id="allgrid"></div>
+    <div class="state" id="allstate"></div>
+  </div>
+
+  <div class="note">
+    <b>عن المواقيت:</b>
+    <ul>
+      <li>الحساب من واجهة <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">Aladhan</a> المجانية (Islamic Network)، محسوبة على إحداثيات كل عاصمة وبتوقيتها المحلي.</li>
+      <li>طريقة الحساب تُختار تلقائيًا من المصدر حسب البلد (مثلًا: الهيئة المصرية العامة للمساحة لمصر، وأم القرى للسعودية)، واسمها مكتوب أسفل المواقيت.</li>
+      <li>العصر على المذهب الشافعي (الظل مثل الشيء). المواقيت حساب فلكي، وقد تختلف دقيقة أو دقيقتين عن مسجد حيّك، والتاريخ الهجري من المصدر وقد يسبق أو يتأخر يومًا عن الرؤية المحلية.</li>
+    </ul>
+  </div>
+</div>
+
+<noscript><div class="wrap"><div class="err">هذه الصفحة تحتاج تشغيل الجافاسكريبت في المتصفح لعرض المواقيت.</div></div></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* العواصم: الإحداثيات مُتحقَّق منها، والتوقيت الزمني كما يعيده المصدر لكل مدينة */
+  var CITIES = [
+    {n:"القاهرة",   c:"مصر",              lat:30.0444196, lon:31.2357116, tz:"Africa/Cairo"},
+    {n:"الرياض",    c:"السعودية",          lat:24.7135517, lon:46.6752957, tz:"Asia/Riyadh"},
+    {n:"أبو ظبي",   c:"الإمارات",          lat:24.453884,  lon:54.3773438, tz:"Asia/Dubai"},
+    {n:"مدينة الكويت", c:"الكويت",          lat:29.3780268, lon:47.9751178, tz:"Asia/Kuwait"},
+    {n:"الدوحة",    c:"قطر",              lat:25.2854473, lon:51.5310398, tz:"Asia/Qatar"},
+    {n:"المنامة",   c:"البحرين",           lat:26.2235305, lon:50.5875935, tz:"Asia/Bahrain"},
+    {n:"مسقط",      c:"عُمان",             lat:23.5880307, lon:58.3828717, tz:"Asia/Muscat"},
+    {n:"صنعاء",     c:"اليمن",             lat:15.3545381, lon:44.2064003, tz:"Asia/Aden"},
+    {n:"عمّان",     c:"الأردن",            lat:31.9543786, lon:35.9105776, tz:"Asia/Amman"},
+    {n:"بيروت",     c:"لبنان",             lat:33.8921068, lon:35.5011338, tz:"Asia/Beirut"},
+    {n:"دمشق",      c:"سوريا",             lat:33.5132192, lon:36.2768193, tz:"Asia/Damascus"},
+    {n:"بغداد",     c:"العراق",            lat:33.315241,  lon:44.3660671, tz:"Asia/Baghdad"},
+    {n:"القدس",     c:"فلسطين",            lat:31.7768831, lon:35.2224346, tz:"Asia/Jerusalem"},
+    {n:"الخرطوم",   c:"السودان",           lat:15.597431,  lon:32.535587,  tz:"Africa/Khartoum"},
+    {n:"طرابلس",    c:"ليبيا",             lat:32.8877109, lon:13.187186,  tz:"Africa/Tripoli"},
+    {n:"مدينة تونس", c:"تونس",             lat:36.8064948, lon:10.1815316, tz:"Africa/Tunis"},
+    {n:"مدينة الجزائر", c:"الجزائر",        lat:36.753768,  lon:3.0587561, tz:"Africa/Algiers"},
+    {n:"الرباط",    c:"المغرب",            lat:34.0083637, lon:-6.8538748, tz:"Africa/Casablanca"},
+    {n:"نواكشوط",   c:"موريتانيا",          lat:18.0735299, lon:-15.9582372, tz:"Africa/Nouakchott"},
+    {n:"مقديشو",    c:"الصومال",           lat:2.0372133,  lon:45.3379172, tz:"Africa/Mogadishu"},
+    {n:"مدينة جيبوتي", c:"جيبوتي",          lat:11.825138,  lon:42.590275,  tz:"Africa/Djibouti"},
+    {n:"موروني",    c:"جزر القمر",          lat:-11.7061223, lon:43.2517012, tz:"Indian/Comoro"}
+  ];
+
+  var PRAYERS = [
+    {k:"Fajr", ar:"الفجر"}, {k:"Sunrise", ar:"الشروق"}, {k:"Dhuhr", ar:"الظهر"},
+    {k:"Asr", ar:"العصر"}, {k:"Maghrib", ar:"المغرب"}, {k:"Isha", ar:"العشاء"}
+  ];
+  /* أسماء طرق الحساب كما يعيدها المصدر بالإنجليزية، ومعها الاسم العربي */
+  var METHOD_AR = {
+    0:"الجعفرية، معهد ليفا بقم", 1:"جامعة العلوم الإسلامية بكراتشي", 2:"الجمعية الإسلامية لأمريكا الشمالية",
+    3:"رابطة العالم الإسلامي", 4:"جامعة أم القرى بمكة المكرمة", 5:"الهيئة المصرية العامة للمساحة",
+    7:"معهد الجيوفيزياء بجامعة طهران", 8:"منطقة الخليج", 9:"الكويت", 10:"قطر", 11:"سنغافورة",
+    12:"اتحاد المنظمات الإسلامية بفرنسا", 13:"رئاسة الشؤون الدينية التركية", 14:"الإدارة الدينية لمسلمي روسيا",
+    15:"لجنة رؤية الهلال العالمية", 16:"دبي (تجريبية)", 17:"ماليزيا (جاكيم)", 18:"تونس", 19:"الجزائر",
+    20:"وزارة الشؤون الدينية بإندونيسيا", 21:"المغرب", 22:"البرتغال",
+    23:"وزارة الأوقاف والمقدسات الإسلامية بالأردن", 99:"طريقة مخصّصة"
+  };
+  var GREG_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var WEEKDAY_AR = {Sunday:"الأحد",Monday:"الاثنين",Tuesday:"الثلاثاء",Wednesday:"الأربعاء",Thursday:"الخميس",Friday:"الجمعة",Saturday:"السبت"};
+
+  var cache = {};
+  var sel = 0;
+  var userDate = false;      /* لو الزائر اختار يوم بنفسه من أزرار التاريخ */
+  var viewDate = null;      /* YYYY-MM-DD بالتاريخ المحلي للمدينة المختارة */
+  var tickTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return (n<10?"0":"")+n; }
+
+  function ymdIn(tz, d){
+    d = d || new Date();
+    try{
+      var p = new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);
+      var o = {};
+      p.forEach(function(x){ o[x.type]=x.value; });
+      return o.year+"-"+o.month+"-"+o.day;
+    }catch(e){
+      return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    }
+  }
+  function apiDate(ymd){ var a = ymd.split("-"); return a[2]+"-"+a[1]+"-"+a[0]; }
+  function shiftDate(ymd, days){
+    var a = ymd.split("-"), dt = new Date(Date.UTC(+a[0], +a[1]-1, +a[2]));
+    dt.setUTCDate(dt.getUTCDate()+days);
+    return dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate());
+  }
+  function hm(str){
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(str||""));
+    if(!m) return {h:0,m:0,txt:"—",p:""};
+    var h = +m[1], mi = +m[2];
+    var h12 = h%12; if(h12===0) h12=12;
+    return {h:h, m:mi, txt:h12+":"+pad(mi), p:(h<12?"ص":"م")};
+  }
+  function mins(t){ var x = hm(t); return x.h*60+x.m; }
+  function nowMins(tz){
+    try{
+      var p = new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour12:false,hour:"2-digit",minute:"2-digit"}).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type]=x.value; });
+      return (+o.hour%24)*60 + (+o.minute);
+    }catch(e){ var d=new Date(); return d.getHours()*60+d.getMinutes(); }
+  }
+  function durTxt(m){
+    if(m<1) return "أقل من دقيقة";
+    var h = Math.floor(m/60), mm = m%60, out = [];
+    if(h===1) out.push("ساعة");
+    else if(h===2) out.push("ساعتين");
+    else if(h>=3 && h<=10) out.push(h+" ساعات");
+    else if(h>10) out.push(h+" ساعة");
+    if(mm===1) out.push("دقيقة");
+    else if(mm===2) out.push("دقيقتين");
+    else if(mm>=3 && mm<=10) out.push(mm+" دقائق");
+    else if(mm>10) out.push(mm+" دقيقة");
+    return out.join(" و");
+  }
+
+  function url(city, ymd){
+    return "https://api.aladhan.com/v1/timings/"+apiDate(ymd)+
+      "?latitude="+city.lat+"&longitude="+city.lon;
+  }
+  function getDay(city, ymd){
+    var key = city.n+"|"+ymd;
+    if(cache[key]) return cache[key];
+    var p = fetch(url(city,ymd), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || j.code!==200 || !j.data || !j.data.timings) throw new Error("رد غير متوقع من المصدر");
+      return j.data;
+    });
+    cache[key] = p;
+    p.catch(function(){ delete cache[key]; });
+    return p;
+  }
+
+  function fillCities(){
+    var s = $("city");
+    CITIES.forEach(function(c,i){
+      var o = document.createElement("option");
+      o.value = i;
+      o.textContent = c.n + " — " + c.c;
+      s.appendChild(o);
+    });
+    s.value = String(sel);
+    s.addEventListener("change", function(){
+      sel = +s.value;
+      viewDate = ymdIn(CITIES[sel].tz);
+      userDate = false;
+      resetAll();
+      render();
+    });
+  }
+
+  function render(){
+    var city = CITIES[sel];
+    if(!viewDate) viewDate = ymdIn(city.tz);
+    var todayCity = ymdIn(city.tz);
+    $("today").disabled = (viewDate === todayCity);
+
+    if(tickTimer){ clearInterval(tickTimer); tickTimer = null; }
+    var main = $("main");
+    main.innerHTML = '<div class="state" id="state">جارٍ تحميل المواقيت…</div>';
+
+    getDay(city, viewDate).then(function(d){
+      var t = d.timings, meta = d.meta || {}, h = d.date.hijri, g = d.date.gregorian;
+      var tz = meta.timezone || city.tz;
+      var hijriTxt = h.weekday.ar+" "+parseInt(h.day,10)+" "+h.month.ar+" "+h.year+"هـ";
+      var gregTxt = (WEEKDAY_AR[g.weekday.en]||"")+" "+parseInt(g.day,10)+" "+GREG_MONTHS[g.month.number-1]+" "+g.year+"م";
+      var mid = meta.method && meta.method.id;
+      var mName = (meta.method && meta.method.name) || "—";
+      var mAr = METHOD_AR[mid] || "";
+
+      var isToday = (viewDate === ymdIn(tz));
+      var nowm = nowMins(tz);
+      var nextKey = null;
+      if(isToday){
+        var seq = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+        for(var i=0;i<seq.length;i++){ if(mins(t[seq[i]]) > nowm){ nextKey = seq[i]; break; } }
+      }
+
+      var tiles = PRAYERS.map(function(p){
+        var v = hm(t[p.k]);
+        var cls = "tile" + (nextKey === p.k ? " now" : "");
+        return '<div class="'+cls+'"><div class="lab">'+p.ar+'</div><div class="val">'+v.txt+'<small>'+v.p+'</small></div></div>';
+      }).join("");
+
+      var nextHtml = "";
+      if(isToday){
+        if(nextKey){
+          var nm = mins(t[nextKey]);
+          var arName = PRAYERS.filter(function(p){return p.k===nextKey;})[0].ar;
+          nextHtml = '<div class="next" id="nextbox" data-k="'+nextKey+'" data-m="'+nm+'">الصلاة القادمة: <b>'+arName+'</b> — بعد <span id="nextdur">'+durTxt(nm-nowm)+'</span></div>';
+        }else{
+          nextHtml = '<div class="next" id="nextbox" data-k="Fajr" data-m="-1">انتهت مواقيت اليوم، والفجر القادم فجر الغد بإذن الله.</div>';
+        }
+      }
+
+      main.innerHTML =
+        '<div class="cityhead"><h2>'+city.n+'</h2><span class="country">'+city.c+'</span></div>'+
+        '<div class="dates"><span>'+hijriTxt+'</span><span>'+gregTxt+'</span><span>بتوقيت المدينة: '+tz+'</span></div>'+
+        '<div class="times">'+tiles+'</div>'+
+        nextHtml+
+        '<div class="method">طريقة الحساب: <b>'+(mAr||mName)+'</b>'+
+        (mAr?'<span class="m-en">'+mName+'</span>':'')+'</div>';
+
+      $("datelabel").textContent = (isToday ? "اليوم" : "") + " " + gregTxt;
+      startTick(city, t, tz, isToday, nextKey);
+    }).catch(function(e){
+      main.innerHTML = '<div class="err">تعذّر تحميل المواقيت من المصدر الآن ('+String(e.message||e)+'). '+
+        '<button class="btn" type="button" id="retry" style="margin-top:8px">إعادة المحاولة</button></div>';
+      var r = $("retry");
+      if(r) r.addEventListener("click", render);
+    });
+  }
+
+  function startTick(city, t, tz, isToday, nextKey){
+    if(tickTimer){ clearInterval(tickTimer); tickTimer = null; }
+    if(!isToday || !nextKey) return;
+    tickTimer = setInterval(function(){
+      var box = $("nextbox"), dur = $("nextdur");
+      if(!box || !dur) return;
+      var target = +box.getAttribute("data-m");
+      var left = target - nowMins(tz);
+      if(left <= 0){ render(); return; }
+      dur.textContent = durTxt(left);
+    }, 30000);
+  }
+
+  function resetAll(){
+    $("allgrid").innerHTML = "";
+    $("allstate").textContent = "";
+    var b = $("loadall");
+    b.textContent = "عرض مواقيت كل العواصم";
+    b.disabled = false;
+  }
+
+  function step(days){
+    viewDate = shiftDate(viewDate || ymdIn(CITIES[sel].tz), days);
+    userDate = true;
+    resetAll();
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function loadAll(){
+    var btn = $("loadall"), grid = $("allgrid"), st = $("allstate");
+    btn.disabled = true;
+    btn.textContent = "جارٍ التحميل…";
+    grid.innerHTML = "";
+    var ymd = viewDate || ymdIn(CITIES[sel].tz);
+    var done = 0, fail = 0;
+    var queue = CITIES.map(function(c,i){ return {c:c,i:i}; });
+    var active = 0, LIMIT = 3;
+
+    function next(){
+      if(!queue.length && active===0){
+        btn.textContent = "تحديث الجدول";
+        btn.disabled = false;
+        st.textContent = fail ? ("تعذّر تحميل "+fail+" عاصمة. اضغط تحديث الجدول للمحاولة مرة أخرى.") : "";
+        return;
+      }
+      while(active < LIMIT && queue.length){
+        var job = queue.shift(); active++;
+        (function(job){
+          getDay(job.c, ymd).then(function(d){
+            var t = d.timings;
+            var cells = PRAYERS.map(function(p){
+              var v = hm(t[p.k]);
+              return "<div>"+p.ar+"<span>"+v.txt+" "+v.p+"</span></div>";
+            }).join("");
+            var el = document.createElement("button");
+            el.type = "button";
+            el.className = "gcard";
+            el.innerHTML = '<div class="gh"><span class="gn">'+job.c.n+'</span><span class="gc">'+job.c.c+'</span></div>'+
+                           '<div class="gt">'+cells+'</div>';
+            el.addEventListener("click", function(){
+              sel = job.i; $("city").value = String(job.i);
+              viewDate = ymd; render();
+              window.scrollTo({top:0, behavior:"smooth"});
+            });
+            grid.appendChild(el);
+          }).catch(function(){
+            fail++;
+            var el = document.createElement("div");
+            el.className = "gcard";
+            el.innerHTML = '<div class="gh"><span class="gn">'+job.c.n+'</span><span class="gc">'+job.c.c+'</span></div>'+
+                           '<div class="state" style="padding:0">تعذّر التحميل</div>';
+            grid.appendChild(el);
+          }).then(function(){
+            active--; done++;
+            if(done % 4 === 0) st.textContent = "تم تحميل "+done+" من "+CITIES.length+"…";
+            next();
+          });
+        })(job);
+      }
+    }
+    st.textContent = "جارٍ تحميل مواقيت "+CITIES.length+" عاصمة…";
+    next();
+  }
+
+  fillCities();
+  viewDate = ymdIn(CITIES[sel].tz);
+  render();
+
+  $("prev").addEventListener("click", function(){ step(-1); });
+  $("nextday").addEventListener("click", function(){ step(1); });
+  $("today").addEventListener("click", function(){
+    userDate = false;
+    viewDate = ymdIn(CITIES[sel].tz); resetAll(); render();
+  });
+
+  /* اليوم بيتغيّر لوحده: لو الصفحة مفتوحة بعد نص الليل، أو رجع للتاب بعد ساعات */
+  function checkDay(){
+    if(userDate) return;
+    var t = ymdIn(CITIES[sel].tz);
+    if(t !== viewDate){ viewDate = t; resetAll(); render(); }
+  }
+  setInterval(checkDay, 60000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) checkDay(); });
+  $("loadall").addEventListener("click", loadAll);
+})();
+</script>
+</body>
+</html>
