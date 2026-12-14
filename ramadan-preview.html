@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة ثيم رمضان — ميديا أون لاين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:#0a0e1d;color:#eef1ff}
+.pvbar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#121a3c;border-bottom:1px solid rgba(148,163,255,.28);font-size:13.5px}
+.pvbar b{color:#f6c453}
+.pvbar .sp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.pvbar button{font:inherit;font-weight:700;background:#161f47;color:#eef1ff;border:1px solid rgba(148,163,255,.3);border-radius:10px;padding:7px 12px;cursor:pointer}
+.pvbar button:hover{border-color:#8b5cf6}
+.wrap{position:relative;height:calc(100% - 46px)}
+iframe{width:100%;height:100%;border:0;display:block;background:#0a0e1d}
+.note{font-size:12px;color:#a6b0d8}
+</style>
+</head>
+<body>
+<div class="pvbar">
+  <span><b>معاينة</b> — ثيم رمضان على الصفحة الرئيسية (تجربة غير منشورة)</span>
+  <span class="note">الزينة لا تغطي أي نص. الصفحة الحقيقية لم تتغير.</span>
+  <span class="sp"><button id="tgl" type="button">إيقاف الزينة للمقارنة</button></span>
+</div>
+<div class="wrap"><iframe id="fr" src="/media-online/" title="الصفحة الرئيسية بالثيم"></iframe></div>
+<script>
+const FR=document.getElementById('fr');
+const THEME=`
+<style id="ramadan-theme">
+:root{--rm-gold:#f6c453;--rm-gold2:#e8a33d;--rm-teal:#22d3ee}
+body{background-image:
+  radial-gradient(900px 500px at 85% -80px, rgba(246,196,83,.16), transparent 60%),
+  radial-gradient(800px 480px at 10% -60px, rgba(34,211,238,.14), transparent 60%) !important}
+.brand .t1{background:linear-gradient(90deg,var(--rm-gold),#ffd98a) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+.ticker .lbl{background:linear-gradient(90deg,var(--rm-gold),var(--rm-gold2)) !important;color:#241703 !important}
+.nb.on::after{background:linear-gradient(90deg,var(--rm-gold),var(--rm-gold2)) !important}
+.mark{box-shadow:0 8px 24px rgba(246,196,83,.28),0 2px 6px rgba(0,0,0,.4) !important}
+#rm-deco{position:fixed;inset:0;pointer-events:none;z-index:5}
+#rm-deco .lantern{position:absolute;top:0;width:46px;filter:drop-shadow(0 6px 14px rgba(246,196,83,.35))}
+#rm-deco .cannon{position:absolute;bottom:18px;left:18px;width:74px;opacity:.95}
+#rm-deco .cannon .flash{opacity:0}
+#rm-deco .cannon.fire .flash{animation:rmflash 1.1s ease-out}
+@keyframes rmflash{0%{opacity:0}8%{opacity:1}60%{opacity:.55}100%{opacity:0}}
+@media (max-width:640px){
+  #rm-deco .lantern{width:32px}
+  #rm-deco .cannon{width:56px;bottom:10px;left:10px}
+}
+@media (prefers-reduced-motion:reduce){#rm-deco .cannon.fire .flash{animation:none}}
+</style>`;
+
+const DECO=`
+<div id="rm-deco" aria-hidden="true">
+  <svg class="lantern" style="right:6%;top:0" viewBox="0 0 60 120"><g fill="none" stroke="#f6c453" stroke-width="2"><line x1="30" y1="0" x2="30" y2="18"/><path d="M14 18h32"/></g><path d="M18 22h24l6 12v46l-6 12H18l-6-12V34z" fill="#1b2350" stroke="#f6c453" stroke-width="2"/><path d="M22 30h16l4 8v38l-4 8H22l-4-8V38z" fill="#f6c453" opacity=".22"/><g stroke="#f6c453" stroke-width="1.6"><line x1="30" y1="98" x2="30" y2="112"/><path d="M24 112h12"/></g></svg>
+  <svg class="lantern" style="right:16%;top:0;animation-delay:.6s" viewBox="0 0 60 120"><g fill="none" stroke="#e8a33d" stroke-width="2"><line x1="30" y1="0" x2="30" y2="14"/><path d="M16 14h28"/></g><path d="M19 18h22l5 11v40l-5 11H19l-5-11V29z" fill="#1b2350" stroke="#e8a33d" stroke-width="2"/><path d="M23 26h14l3 7v32l-3 7H23l-3-7V33z" fill="#e8a33d" opacity=".2"/></svg>
+  <svg class="lantern" style="left:8%;top:0" viewBox="0 0 60 120"><g fill="none" stroke="#f6c453" stroke-width="2"><line x1="30" y1="0" x2="30" y2="20"/><path d="M15 20h30"/></g><path d="M18 24h24l6 12v44l-6 12H18l-6-12V36z" fill="#1b2350" stroke="#f6c453" stroke-width="2"/><path d="M22 32h16l4 8v36l-4 8H22l-4-8V40z" fill="#f6c453" opacity=".2"/></svg>
+  <svg class="cannon" id="rm-cannon" viewBox="0 0 120 100">
+    <g stroke="#f6c453" stroke-width="3" fill="#1b2350">
+      <rect x="18" y="52" width="66" height="18" rx="8"/>
+      <circle cx="34" cy="80" r="12"/><circle cx="70" cy="80" r="12"/>
+      <rect x="76" y="46" width="26" height="14" rx="6"/>
+    </g>
+    <circle class="flash" cx="108" cy="46" r="14" fill="#ffd98a"/>
+    <circle class="flash" cx="108" cy="46" r="24" fill="#f6c453" opacity=".35"/>
+  </svg>
+</div>`;
+
+function apply(){
+  const d=FR.contentDocument; if(!d) return;
+  if(!d.getElementById('ramadan-theme')) d.head.insertAdjacentHTML('beforeend',THEME);
+  if(!d.getElementById('rm-deco')) d.body.insertAdjacentHTML('beforeend',DECO);
+  const c=d.getElementById('rm-cannon');
+  if(c && !c.dataset.started){ c.dataset.started='1';
+    const fire=()=>{ c.classList.add('fire'); setTimeout(()=>c.classList.remove('fire'),1200); };
+    setTimeout(fire,2500); setInterval(fire,9000);
+  }
+}
+function clear(){
+  const d=FR.contentDocument; if(!d) return;
+  ['ramadan-theme','rm-deco'].forEach(id=>{const e=d.getElementById(id); if(e) e.remove();});
+}
+FR.addEventListener('load',()=>{ setTimeout(apply,600); });
+let on=true;
+document.getElementById('tgl').addEventListener('click',e=>{
+  on=!on; if(on){apply(); e.target.textContent='إيقاف الزينة للمقارنة';}
+  else {clear(); e.target.textContent='تشغيل الزينة';}
+});
+</script>
+</body>
+</html>
