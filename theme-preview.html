@@ -4,171 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>معاينة ثيمات المناسبات — ميديا أون لاين</title>
+<title>معاينة ثيمات المناسبات - ميديا أون لاين</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:#0a0e1d;color:#eef1ff}
-.pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;background:#121a3c;border-bottom:1px solid rgba(148,163,255,.28);font-size:13px}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:#0a0e1d;color:#eef1ff;display:flex;flex-direction:column}
+.pvbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#121a3c;border-bottom:1px solid rgba(148,163,255,.28);font-size:13px}
 .pvbar b{color:#f6c453}
-.pvbar .sp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
-.pvbar button{font:inherit;font-weight:700;background:#161f47;color:#eef1ff;border:1px solid rgba(148,163,255,.3);border-radius:10px;padding:6px 11px;cursor:pointer}
-.pvbar button.on{border-color:#f6c453;color:#f6c453}
-.wrap{position:relative;height:calc(100% - 44px)}
-iframe{width:100%;height:100%;border:0;display:block;background:#0a0e1d}
+.pvbar .sp{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pvbar button{font:inherit;font-weight:700;background:#1c2550;color:#dfe4ff;border:1px solid rgba(148,163,255,.35);border-radius:9px;padding:5px 12px;cursor:pointer}
+.pvbar button.on{background:#f6c453;color:#1b2350;border-color:#f6c453}
+.pvbar .hint{font-size:11px;opacity:.62}
+.wrap{flex:1;min-height:0}
+iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
 <div class="pvbar">
-  <span><b>معاينة</b> — ثيمات المناسبات على الصفحة الرئيسية (تجربة غير منشورة)</span>
+  <b>معاينة الثيم</b>
   <span class="sp">
     <button id="b-ram" type="button">رمضان</button>
     <button id="b-eid" type="button">العيد</button>
     <button id="b-off" type="button">بدون زينة</button>
   </span>
+  <span class="hint">صفحة معاينة غير مفهرسة</span>
 </div>
 <div class="wrap"><iframe id="fr" src="/media-online/" title="الصفحة الرئيسية بالثيم"></iframe></div>
 <script>
 const FR=document.getElementById('fr');
-const CSS_RAM=`
-<style id="rm-css">
-body{background-image:radial-gradient(900px 500px at 85% -80px, rgba(246,196,83,.16), transparent 60%),radial-gradient(800px 480px at 10% -60px, rgba(34,211,238,.14), transparent 60%) !important}
-.brand .t1{background:linear-gradient(90deg,#f6c453,#ffd98a) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
-.ticker .lbl{background:linear-gradient(90deg,#f6c453,#e8a33d) !important;color:#241703 !important}
-.nb.on::after{background:linear-gradient(90deg,#f6c453,#e8a33d) !important}
-.mark{box-shadow:0 8px 24px rgba(246,196,83,.28),0 2px 6px rgba(0,0,0,.4) !important}
-</style>`;
-const DECO_RAM=`
-<div id="rm-garland" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:60"><style>@keyframes rmswing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}@media (prefers-reduced-motion:reduce){#rm-garland svg{animation:none !important}}@media (max-width:640px){#rm-garland .hm{display:none}#rm-sign{top:252px !important}#rm-sign .rmsign{font-size:11.5px;padding:2px 9px;border-width:1.5px}#rm-sign div:first-child{height:10px}}</style><div id="rm-sign" style="position:absolute;top:0;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none"><div style="width:1.6px;height:16px;background:#b98b52;opacity:.7;margin:0 auto"></div><div class="rmsign" style="background:#1b2350;border:2px solid #f6c453;border-radius:12px;padding:3px 12px;color:#ffd98a;font:900 13px/1.25 Cairo,Tahoma,Arial,sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">رمضان كريم</div></div><svg style="position:absolute;top:0;left:0;width:100%;height:6px" viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M0 3 Q 25 8 50 3 T 100 3" stroke="#b98b52" stroke-width="1.2" fill="none" opacity=".55"/></svg><svg style="position:absolute;top:0;left:4%;width:34px;opacity:1;transform-origin:50% 0;animation:rmswing 7s ease-in-out infinite alternate" viewBox="0 0 60 72"><line x1="30" y1="0" x2="30" y2="12" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 18 h24 l6 12 v40 l-6 12 H18 l-6 -12 V30 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 26 h16 l4 8 v32 l-4 8 H22 l-4 -8 V58 z" fill="#f6c453" opacity=".75"/><path d="M24 32 h12 l3 6 v28 l-3 6 H24 l-3 -6 V52 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:12%;width:28px;opacity:1;transform-origin:50% 0;animation:rmswing 8.5s ease-in-out infinite alternate" viewBox="0 0 60 90"><line x1="30" y1="0" x2="30" y2="30" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 36 h24 l6 12 v40 l-6 12 H18 l-6 -12 V48 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 44 h16 l4 8 v32 l-4 8 H22 l-4 -8 V76 z" fill="#f6c453" opacity=".75"/><path d="M24 50 h12 l3 6 v28 l-3 6 H24 l-3 -6 V70 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:20%;width:38px;opacity:1;transform-origin:50% 0;animation:rmswing 6.2s ease-in-out infinite alternate" viewBox="0 0 60 66"><line x1="30" y1="0" x2="30" y2="6" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 12 h24 l6 12 v40 l-6 12 H18 l-6 -12 V24 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 20 h16 l4 8 v32 l-4 8 H22 l-4 -8 V52 z" fill="#f6c453" opacity=".75"/><path d="M24 26 h12 l3 6 v28 l-3 6 H24 l-3 -6 V46 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:28%;width:26px;opacity:1;transform-origin:50% 0;animation:rmswing 9.5s ease-in-out infinite alternate" viewBox="0 0 60 94"><line x1="30" y1="0" x2="30" y2="34" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 40 h24 l6 12 v40 l-6 12 H18 l-6 -12 V52 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 48 h16 l4 8 v32 l-4 8 H22 l-4 -8 V80 z" fill="#f6c453" opacity=".75"/><path d="M24 54 h12 l3 6 v28 l-3 6 H24 l-3 -6 V74 z" fill="#ffd98a" opacity=".8"/></svg><svg class="hm" style="position:absolute;top:0;left:64%;width:30px;opacity:1;transform-origin:50% 0;animation:rmswing 7.6s ease-in-out infinite alternate" viewBox="0 0 60 70"><line x1="30" y1="0" x2="30" y2="10" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 16 h24 l6 12 v40 l-6 12 H18 l-6 -12 V28 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 24 h16 l4 8 v32 l-4 8 H22 l-4 -8 V56 z" fill="#f6c453" opacity=".75"/><path d="M24 30 h12 l3 6 v28 l-3 6 H24 l-3 -6 V50 z" fill="#ffd98a" opacity=".8"/></svg><svg class="hm" style="position:absolute;top:0;left:72%;width:36px;opacity:1;transform-origin:50% 0;animation:rmswing 8.2s ease-in-out infinite alternate" viewBox="0 0 60 86"><line x1="30" y1="0" x2="30" y2="26" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 32 h24 l6 12 v40 l-6 12 H18 l-6 -12 V44 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 40 h16 l4 8 v32 l-4 8 H22 l-4 -8 V72 z" fill="#f6c453" opacity=".75"/><path d="M24 46 h12 l3 6 v28 l-3 6 H24 l-3 -6 V66 z" fill="#ffd98a" opacity=".8"/></svg><svg class="hm" style="position:absolute;top:0;left:80%;width:26px;opacity:1;transform-origin:50% 0;animation:rmswing 6.8s ease-in-out infinite alternate" viewBox="0 0 60 64"><line x1="30" y1="0" x2="30" y2="4" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 10 h24 l6 12 v40 l-6 12 H18 l-6 -12 V22 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 18 h16 l4 8 v32 l-4 8 H22 l-4 -8 V50 z" fill="#f6c453" opacity=".75"/><path d="M24 24 h12 l3 6 v28 l-3 6 H24 l-3 -6 V44 z" fill="#ffd98a" opacity=".8"/></svg><svg class="hm" style="position:absolute;top:0;left:88%;width:32px;opacity:1;transform-origin:50% 0;animation:rmswing 9s ease-in-out infinite alternate" viewBox="0 0 60 80"><line x1="30" y1="0" x2="30" y2="20" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 26 h24 l6 12 v40 l-6 12 H18 l-6 -12 V38 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 34 h16 l4 8 v32 l-4 8 H22 l-4 -8 V66 z" fill="#f6c453" opacity=".75"/><path d="M24 40 h12 l3 6 v28 l-3 6 H24 l-3 -6 V60 z" fill="#ffd98a" opacity=".8"/></svg></div>
-  <svg id="rm-cannon" style="position:absolute;bottom:14px;left:14px;width:84px;pointer-events:none" viewBox="0 0 120 100">
-    <g stroke="#f6c453" stroke-width="3" fill="#1b2350"><rect x="18" y="52" width="66" height="18" rx="8"/><circle cx="34" cy="80" r="12"/><circle cx="70" cy="80" r="12"/><rect x="76" y="46" width="26" height="14" rx="6"/></g>
-    <circle class="flash" cx="108" cy="46" r="14" fill="#ffd98a" opacity="0"/><circle class="flash" cx="108" cy="46" r="24" fill="#f6c453" opacity="0"/>
-  </svg>
-  <style>.flash{transition:opacity .18s} #rm-cannon.fire .flash{opacity:.95}</style>
-`;
-const CSS_EID=`
-<style id="eid-css">
-body{background-image:radial-gradient(900px 500px at 85% -80px, rgba(34,211,238,.18), transparent 60%),radial-gradient(800px 480px at 10% -60px, rgba(255,183,197,.14), transparent 60%) !important}
-.brand .t1{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
-.ticker .lbl{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;color:#052026 !important}
-.nb.on::after{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important}
-.mark{box-shadow:0 8px 24px rgba(34,211,238,.3),0 2px 6px rgba(0,0,0,.4) !important}
-</style>`;
-const DECO_EID=`
-<div id="eid-deco" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:60">
-  <svg style="position:absolute;top:24%;right:4px;width:34px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#22d3ee" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#a7f3d0"/></svg>
-  <svg style="position:absolute;top:44%;right:4px;width:28px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#ffb7c5" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#ffb7c5"/></svg>
-  <svg style="position:absolute;top:64%;right:4px;width:24px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#f6c453" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#f6c453"/></svg>
-  <svg style="position:absolute;top:32%;left:4px;width:30px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#a7f3d0" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#a7f3d0"/></svg>
-  <svg style="position:absolute;top:58%;left:4px;width:26px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#22d3ee" opacity=".85"/><path d="M20 43l-3 12h6z" fill="#22d3ee"/></svg>
-  <svg style="position:absolute;bottom:12px;left:12px;width:104px" viewBox="0 0 160 100">
-    <ellipse cx="80" cy="86" rx="66" ry="10" fill="#1b2350" stroke="#22d3ee" stroke-width="2"/>
-    <circle cx="52" cy="70" r="18" fill="#e9c99a" stroke="#b98b52" stroke-width="2"/><circle cx="52" cy="70" r="5" fill="#b98b52"/>
-    <circle cx="86" cy="72" r="17" fill="#e3bd88" stroke="#b98b52" stroke-width="2"/><circle cx="86" cy="72" r="4.5" fill="#b98b52"/>
-    <rect x="106" y="54" width="18" height="18" rx="4" fill="#ffb7c5" stroke="#d98fa0" stroke-width="2"/>
-    <rect x="128" y="60" width="16" height="16" rx="4" fill="#a7f3d0" stroke="#6fbfa5" stroke-width="2"/>
-    <rect x="112" y="74" width="16" height="16" rx="4" fill="#f6c453" stroke="#c79a2e" stroke-width="2"/>
-  </svg>
-  <style>@media(max-width:640px){#eid-deco svg{width:28px} #eid-deco svg:last-of-type{width:70px}}</style>
-</div>`;
-let timer=null;
+const CSS_RAM="<style id=\"rm-css\">\n.topbar{padding-top:62px !important;background:linear-gradient(180deg,#141c40 0,#141c40 62px,#ffffff 62px) !important}\n.brand .t1{background:linear-gradient(90deg,#f6c453,#ffd98a) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}\n.ticker .lbl{background:linear-gradient(90deg,#f6c453,#e8a33d) !important;color:#241703 !important}\n.nb.on::after{background:linear-gradient(90deg,#f6c453,#e8a33d) !important}\nbody{background-image:radial-gradient(900px 520px at 88% -110px, rgba(246,196,83,.16), transparent 60%),radial-gradient(760px 460px at 6% -90px, rgba(255,217,138,.13), transparent 60%) !important}\n@media(max-width:640px){\n.topbar{padding-top:54px !important;background:linear-gradient(180deg,#141c40 0,#141c40 54px,#ffffff 54px) !important}\n#rm-sign .rmsign{font-size:11px !important;padding:1px 9px !important;border-radius:9px !important}\n}\n</style>";
+const CSS_EID="<style id=\"eid-css\">\n.topbar{padding-top:62px !important;background:linear-gradient(180deg,#082f36 0,#082f36 62px,#ffffff 62px) !important}\n.brand .t1{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}\n.ticker .lbl{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;color:#052026 !important}\n.nb.on::after{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important}\nbody{background-image:radial-gradient(900px 520px at 88% -110px, rgba(34,211,238,.15), transparent 60%),radial-gradient(760px 460px at 6% -90px, rgba(255,183,197,.12), transparent 60%) !important}\n@media(max-width:640px){\n.topbar{padding-top:54px !important;background:linear-gradient(180deg,#082f36 0,#082f36 54px,#ffffff 54px) !important}\n}\n</style>";
+const DECO_RAM="<div id=\"rm-deco\" aria-hidden=\"true\" style=\"position:absolute;top:0;left:0;right:0;height:66px;pointer-events:none;z-index:45;overflow:hidden\"><style>\n@keyframes rmsw{from{transform:rotate(-2.3deg)}to{transform:rotate(2.3deg)}}\n.lt{position:absolute;animation:rmsw 7s ease-in-out infinite alternate}\n.lt:nth-of-type(2n){animation-duration:8.6s}\n.lt:nth-of-type(3n){animation-duration:6.4s}\n@media (prefers-reduced-motion:reduce){.lt{animation:none !important}}\n@media (max-width:640px){.lt.m{display:none}}\n</style><svg style=\"position:absolute;top:5px;left:0;width:100%;height:5px\" viewBox=\"0 0 100 5\" preserveAspectRatio=\"none\"><path d=\"M0 3 Q 25 7 50 3 T 100 3\" stroke=\"#f6c453\" stroke-width=\"1.1\" fill=\"none\" opacity=\".45\"/></svg><div class=\"lt \" style=\"left:3%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:34px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"6\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"12\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 18 h24 l7 12 v44 l-7 12 H18 l-7 -12 V24 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 27 h16 l5 9 v38 l-5 9 H22 l-5 -9 V36 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 34 h12 l3 7 v30 l-3 7 H24 l-3 -7 V41 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"44\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt \" style=\"left:10%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:26px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"16\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"22\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 28 h24 l7 12 v44 l-7 12 H18 l-7 -12 V34 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 37 h16 l5 9 v38 l-5 9 H22 l-5 -9 V46 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 44 h12 l3 7 v30 l-3 7 H24 l-3 -7 V51 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"54\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt \" style=\"left:17%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:31px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"2\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"8\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 14 h24 l7 12 v44 l-7 12 H18 l-7 -12 V20 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 23 h16 l5 9 v38 l-5 9 H22 l-5 -9 V32 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 30 h12 l3 7 v30 l-3 7 H24 l-3 -7 V37 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"40\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt \" style=\"right:3%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:29px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"10\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"16\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 22 h24 l7 12 v44 l-7 12 H18 l-7 -12 V28 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 31 h16 l5 9 v38 l-5 9 H22 l-5 -9 V40 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 38 h12 l3 7 v30 l-3 7 H24 l-3 -7 V45 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"48\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt \" style=\"right:10%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:24px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"20\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"26\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 32 h24 l7 12 v44 l-7 12 H18 l-7 -12 V38 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 41 h16 l5 9 v38 l-5 9 H22 l-5 -9 V50 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 48 h12 l3 7 v30 l-3 7 H24 l-3 -7 V55 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"58\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt \" style=\"right:17%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:33px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"4\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"10\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 16 h24 l7 12 v44 l-7 12 H18 l-7 -12 V22 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 25 h16 l5 9 v38 l-5 9 H22 l-5 -9 V34 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 32 h12 l3 7 v30 l-3 7 H24 l-3 -7 V39 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"42\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt m\" style=\"left:4%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:26px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"4\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"10\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 16 h24 l7 12 v44 l-7 12 H18 l-7 -12 V22 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 25 h16 l5 9 v38 l-5 9 H22 l-5 -9 V34 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 32 h12 l3 7 v30 l-3 7 H24 l-3 -7 V39 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"42\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt m\" style=\"left:15%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:21px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"12\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"18\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 24 h24 l7 12 v44 l-7 12 H18 l-7 -12 V30 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 33 h16 l5 9 v38 l-5 9 H22 l-5 -9 V42 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 40 h12 l3 7 v30 l-3 7 H24 l-3 -7 V47 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"50\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div class=\"lt m\" style=\"right:4%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 60 100\" style=\"display:block;width:24px;height:auto\"><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"6\" stroke=\"#f6c453\" stroke-width=\"1.3\" opacity=\".7\"/><rect x=\"18\" y=\"12\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#f6c453\" opacity=\".85\"/><path d=\"M18 18 h24 l7 12 v44 l-7 12 H18 l-7 -12 V24 z\" fill=\"#fdf3d8\" stroke=\"#b98b52\" stroke-width=\"2\"/><path d=\"M22 27 h16 l5 9 v38 l-5 9 H22 l-5 -9 V36 z\" fill=\"#f6c453\" opacity=\".72\"/><path d=\"M24 34 h12 l3 7 v30 l-3 7 H24 l-3 -7 V41 z\" fill=\"#ffd98a\" opacity=\".85\"/><circle cx=\"30\" cy=\"44\" r=\"3\" fill=\"#fff8e1\" opacity=\".9\"/></svg></div><div id=\"rm-sign\" style=\"position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none\"><div style=\"width:1.5px;height:9px;background:#f6c453;opacity:.7\"></div><div class=\"rmsign\" style=\"background:#1b2350;border:1.5px solid #f6c453;border-radius:11px;padding:2px 12px;color:#ffd98a;font:900 13px/1.35 Cairo,Tahoma,Arial,sans-serif;white-space:nowrap;letter-spacing:0;box-shadow:0 6px 16px rgba(0,0,0,.28)\">رمضان كريم</div></div></div>";
+const DECO_EID="<div id=\"eid-deco\" aria-hidden=\"true\" style=\"position:absolute;top:0;left:0;right:0;height:66px;pointer-events:none;z-index:45;overflow:hidden\"><style>\n@keyframes rmsw{from{transform:rotate(-2.3deg)}to{transform:rotate(2.3deg)}}\n.lt{position:absolute;animation:rmsw 7s ease-in-out infinite alternate}\n.lt:nth-of-type(2n){animation-duration:8.6s}\n.lt:nth-of-type(3n){animation-duration:6.4s}\n@media (prefers-reduced-motion:reduce){.lt{animation:none !important}}\n@media (max-width:640px){.lt.m{display:none}}\n</style><svg style=\"position:absolute;top:5px;left:0;width:100%;height:5px\" viewBox=\"0 0 100 5\" preserveAspectRatio=\"none\"><path d=\"M0 3 Q 25 7 50 3 T 100 3\" stroke=\"#f6c453\" stroke-width=\"1.1\" fill=\"none\" opacity=\".45\"/></svg><div class=\"lt \" style=\"left:4%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 40 90\" style=\"display:block;width:30px;height:auto\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"6\" stroke=\"#f6c453\" stroke-width=\"1.2\" opacity=\".6\"/><ellipse cx=\"20\" cy=\"20\" rx=\"11\" ry=\"13\" fill=\"#f6c453\" opacity=\".92\"/><path d=\"M20 33 l-4 6 h8 z\" fill=\"#f6c453\" opacity=\".92\"/></svg></div><div class=\"lt \" style=\"left:12%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 40 90\" style=\"display:block;width:24px;height:auto\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"16\" stroke=\"#f6c453\" stroke-width=\"1.2\" opacity=\".6\"/><ellipse cx=\"20\" cy=\"30\" rx=\"11\" ry=\"13\" fill=\"#ffb7c5\" opacity=\".92\"/><path d=\"M20 43 l-4 6 h8 z\" fill=\"#ffb7c5\" opacity=\".92\"/></svg></div><div class=\"lt \" style=\"left:20%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 40 90\" style=\"display:block;width:27px;height:auto\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"4\" stroke=\"#f6c453\" stroke-width=\"1.2\" opacity=\".6\"/><ellipse cx=\"20\" cy=\"18\" rx=\"11\" ry=\"13\" fill=\"#a7f3d0\" opacity=\".92\"/><path d=\"M20 31 l-4 6 h8 z\" fill=\"#a7f3d0\" opacity=\".92\"/></svg></div><div class=\"lt m\" style=\"right:4%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 40 90\" style=\"display:block;width:26px;height:auto\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"12\" stroke=\"#f6c453\" stroke-width=\"1.2\" opacity=\".6\"/><ellipse cx=\"20\" cy=\"26\" rx=\"11\" ry=\"13\" fill=\"#22d3ee\" opacity=\".92\"/><path d=\"M20 39 l-4 6 h8 z\" fill=\"#22d3ee\" opacity=\".92\"/></svg></div><div class=\"lt m\" style=\"right:12%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 40 90\" style=\"display:block;width:22px;height:auto\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"2\" stroke=\"#f6c453\" stroke-width=\"1.2\" opacity=\".6\"/><ellipse cx=\"20\" cy=\"16\" rx=\"11\" ry=\"13\" fill=\"#fda4af\" opacity=\".92\"/><path d=\"M20 29 l-4 6 h8 z\" fill=\"#fda4af\" opacity=\".92\"/></svg></div><div class=\"lt m\" style=\"right:20%;top:0;transform-origin:50% 0\"><svg viewBox=\"0 0 40 90\" style=\"display:block;width:29px;height:auto\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"18\" stroke=\"#f6c453\" stroke-width=\"1.2\" opacity=\".6\"/><ellipse cx=\"20\" cy=\"32\" rx=\"11\" ry=\"13\" fill=\"#fcd34d\" opacity=\".92\"/><path d=\"M20 45 l-4 6 h8 z\" fill=\"#fcd34d\" opacity=\".92\"/></svg></div></div>";
+let current='off';
 function clearAll(){
   const d=FR.contentDocument; if(!d) return;
-  ['rm-css','eid-css','rm-deco','eid-deco'].forEach(id=>{const e=d.getElementById(id); if(e) e.remove();});
-  if(timer){clearInterval(timer); timer=null;}
+  d.querySelectorAll('#rm-css,#eid-css,#rm-deco,#eid-deco').forEach(function(e){e.remove();});
+  const tb=d.querySelector('.topbar'); if(tb){tb.style.removeProperty('padding-top');tb.style.removeProperty('background');}
 }
 function apply(kind){
-  const d=FR.contentDocument; if(!d) return;
+  const d=FR.contentDocument; if(!d||!d.body) return;
   clearAll();
-  if(kind==='ramadan'){
-    d.head.insertAdjacentHTML('beforeend',CSS_RAM);
-    d.body.insertAdjacentHTML('beforeend',DECO_RAM);
-    const c=d.getElementById('rm-cannon');
-    if(c){const fire=()=>{c.classList.add('fire');setTimeout(()=>c.classList.remove('fire'),900);};
-      setTimeout(fire,1800); timer=setInterval(fire,9000);}
-  } else if(kind==='eid'){
-    d.head.insertAdjacentHTML('beforeend',CSS_EID);
-    d.body.insertAdjacentHTML('beforeend',DECO_EID);
-  }
-  ['b-ram','b-eid','b-off'].forEach(id=>document.getElementById(id).classList.remove('on'));
-  document.getElementById(kind==='ramadan'?'b-ram':kind==='eid'?'b-eid':'b-off').classList.add('on');
-  history.replaceState(null,'','?theme='+kind);
+  current=kind;
+  if(kind==='ramadan'){ d.head.insertAdjacentHTML('beforeend',CSS_RAM); d.body.insertAdjacentHTML('beforeend',DECO_RAM); }
+  else if(kind==='eid'){ d.head.insertAdjacentHTML('beforeend',CSS_EID); d.body.insertAdjacentHTML('beforeend',DECO_EID); }
+  mark(kind);
 }
-const start=new URLSearchParams(location.search).get('theme')||'ramadan';
-FR.addEventListener('load',()=>setTimeout(()=>apply(start),700));
-document.getElementById('b-ram').onclick=()=>apply('ramadan');
-document.getElementById('b-eid').onclick=()=>apply('eid');
-document.getElementById('b-off').onclick=()=>apply('off');
-</script>
-</body>
-</html>
-.brand .t1{background:linear-gradient(90deg,#f6c453,#ffd98a) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
-.ticker .lbl{background:linear-gradient(90deg,#f6c453,#e8a33d) !important;color:#241703 !important}
-.nb.on::after{background:linear-gradient(90deg,#f6c453,#e8a33d) !important}
-.mark{box-shadow:0 8px 24px rgba(246,196,83,.28),0 2px 6px rgba(0,0,0,.4) !important}
-</style>`;
-const DECO_RAM=`
-<div id="rm-garland" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:60"><style>@keyframes rmswing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}@media (prefers-reduced-motion:reduce){#rm-garland svg{animation:none !important}}@media (max-width:640px){#rm-garland .g{display:none}#rm-sign .rmsign{font-size:11.5px;padding:2px 9px;border-width:1.5px}#rm-sign div:first-child{height:10px}}</style><div id="rm-sign" style="position:absolute;top:0;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none"><div style="width:1.6px;height:16px;background:#b98b52;opacity:.7;margin:0 auto"></div><div class="rmsign" style="background:#1b2350;border:2px solid #f6c453;border-radius:12px;padding:3px 12px;color:#ffd98a;font:900 13px/1.25 Cairo,Tahoma,Arial,sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)">رمضان كريم</div></div><svg style="position:absolute;top:0;left:0;width:100%;height:6px" viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M0 3 Q 25 8 50 3 T 100 3" stroke="#b98b52" stroke-width="1.2" fill="none" opacity=".55"/></svg><svg style="position:absolute;top:0;left:4%;width:34px;opacity:1;transform-origin:50% 0;animation:rmswing 7s ease-in-out infinite alternate" viewBox="0 0 60 72"><line x1="30" y1="0" x2="30" y2="12" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 18 h24 l6 12 v40 l-6 12 H18 l-6 -12 V30 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 26 h16 l4 8 v32 l-4 8 H22 l-4 -8 V58 z" fill="#f6c453" opacity=".75"/><path d="M24 32 h12 l3 6 v28 l-3 6 H24 l-3 -6 V52 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:12%;width:28px;opacity:1;transform-origin:50% 0;animation:rmswing 8.5s ease-in-out infinite alternate" viewBox="0 0 60 90"><line x1="30" y1="0" x2="30" y2="30" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 36 h24 l6 12 v40 l-6 12 H18 l-6 -12 V48 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 44 h16 l4 8 v32 l-4 8 H22 l-4 -8 V76 z" fill="#f6c453" opacity=".75"/><path d="M24 50 h12 l3 6 v28 l-3 6 H24 l-3 -6 V70 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:20%;width:38px;opacity:1;transform-origin:50% 0;animation:rmswing 6.2s ease-in-out infinite alternate" viewBox="0 0 60 66"><line x1="30" y1="0" x2="30" y2="6" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 12 h24 l6 12 v40 l-6 12 H18 l-6 -12 V24 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 20 h16 l4 8 v32 l-4 8 H22 l-4 -8 V52 z" fill="#f6c453" opacity=".75"/><path d="M24 26 h12 l3 6 v28 l-3 6 H24 l-3 -6 V46 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:28%;width:26px;opacity:1;transform-origin:50% 0;animation:rmswing 9.5s ease-in-out infinite alternate" viewBox="0 0 60 94"><line x1="30" y1="0" x2="30" y2="34" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 40 h24 l6 12 v40 l-6 12 H18 l-6 -12 V52 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 48 h16 l4 8 v32 l-4 8 H22 l-4 -8 V80 z" fill="#f6c453" opacity=".75"/><path d="M24 54 h12 l3 6 v28 l-3 6 H24 l-3 -6 V74 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:64%;width:30px;opacity:1;transform-origin:50% 0;animation:rmswing 7.6s ease-in-out infinite alternate" viewBox="0 0 60 70"><line x1="30" y1="0" x2="30" y2="10" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 16 h24 l6 12 v40 l-6 12 H18 l-6 -12 V28 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 24 h16 l4 8 v32 l-4 8 H22 l-4 -8 V56 z" fill="#f6c453" opacity=".75"/><path d="M24 30 h12 l3 6 v28 l-3 6 H24 l-3 -6 V50 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:72%;width:36px;opacity:1;transform-origin:50% 0;animation:rmswing 8.2s ease-in-out infinite alternate" viewBox="0 0 60 86"><line x1="30" y1="0" x2="30" y2="26" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 32 h24 l6 12 v40 l-6 12 H18 l-6 -12 V44 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 40 h16 l4 8 v32 l-4 8 H22 l-4 -8 V72 z" fill="#f6c453" opacity=".75"/><path d="M24 46 h12 l3 6 v28 l-3 6 H24 l-3 -6 V66 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:80%;width:26px;opacity:1;transform-origin:50% 0;animation:rmswing 6.8s ease-in-out infinite alternate" viewBox="0 0 60 64"><line x1="30" y1="0" x2="30" y2="4" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 10 h24 l6 12 v40 l-6 12 H18 l-6 -12 V22 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 18 h16 l4 8 v32 l-4 8 H22 l-4 -8 V50 z" fill="#f6c453" opacity=".75"/><path d="M24 24 h12 l3 6 v28 l-3 6 H24 l-3 -6 V44 z" fill="#ffd98a" opacity=".8"/></svg><svg style="position:absolute;top:0;left:88%;width:32px;opacity:1;transform-origin:50% 0;animation:rmswing 9s ease-in-out infinite alternate" viewBox="0 0 60 80"><line x1="30" y1="0" x2="30" y2="20" stroke="#b98b52" stroke-width="1.4" opacity=".7"/><path d="M18 26 h24 l6 12 v40 l-6 12 H18 l-6 -12 V38 z" fill="#fdf3d8" stroke="#b98b52" stroke-width="2"/><path d="M22 34 h16 l4 8 v32 l-4 8 H22 l-4 -8 V66 z" fill="#f6c453" opacity=".75"/><path d="M24 40 h12 l3 6 v28 l-3 6 H24 l-3 -6 V60 z" fill="#ffd98a" opacity=".8"/></svg></div>
-  <svg id="rm-cannon" style="position:absolute;bottom:14px;left:14px;width:84px;pointer-events:none" viewBox="0 0 120 100">
-    <g stroke="#f6c453" stroke-width="3" fill="#1b2350"><rect x="18" y="52" width="66" height="18" rx="8"/><circle cx="34" cy="80" r="12"/><circle cx="70" cy="80" r="12"/><rect x="76" y="46" width="26" height="14" rx="6"/></g>
-    <circle class="flash" cx="108" cy="46" r="14" fill="#ffd98a" opacity="0"/><circle class="flash" cx="108" cy="46" r="24" fill="#f6c453" opacity="0"/>
-  </svg>
-  <style>.flash{transition:opacity .18s} #rm-cannon.fire .flash{opacity:.95}</style>
-`;
-const CSS_EID=`
-<style id="eid-css">
-body{background-image:radial-gradient(900px 500px at 85% -80px, rgba(34,211,238,.18), transparent 60%),radial-gradient(800px 480px at 10% -60px, rgba(255,183,197,.14), transparent 60%) !important}
-.brand .t1{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
-.ticker .lbl{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;color:#052026 !important}
-.nb.on::after{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important}
-.mark{box-shadow:0 8px 24px rgba(34,211,238,.3),0 2px 6px rgba(0,0,0,.4) !important}
-</style>`;
-const DECO_EID=`
-<div id="eid-deco" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:60">
-  <svg style="position:absolute;top:24%;right:4px;width:34px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#22d3ee" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#a7f3d0"/></svg>
-  <svg style="position:absolute;top:44%;right:4px;width:28px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#ffb7c5" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#ffb7c5"/></svg>
-  <svg style="position:absolute;top:64%;right:4px;width:24px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#f6c453" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#f6c453"/></svg>
-  <svg style="position:absolute;top:32%;left:4px;width:30px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#a7f3d0" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#a7f3d0"/></svg>
-  <svg style="position:absolute;top:58%;left:4px;width:26px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#22d3ee" opacity=".85"/><path d="M20 43l-3 12h6z" fill="#22d3ee"/></svg>
-  <svg style="position:absolute;bottom:12px;left:12px;width:104px" viewBox="0 0 160 100">
-    <ellipse cx="80" cy="86" rx="66" ry="10" fill="#1b2350" stroke="#22d3ee" stroke-width="2"/>
-    <circle cx="52" cy="70" r="18" fill="#e9c99a" stroke="#b98b52" stroke-width="2"/><circle cx="52" cy="70" r="5" fill="#b98b52"/>
-    <circle cx="86" cy="72" r="17" fill="#e3bd88" stroke="#b98b52" stroke-width="2"/><circle cx="86" cy="72" r="4.5" fill="#b98b52"/>
-    <rect x="106" y="54" width="18" height="18" rx="4" fill="#ffb7c5" stroke="#d98fa0" stroke-width="2"/>
-    <rect x="128" y="60" width="16" height="16" rx="4" fill="#a7f3d0" stroke="#6fbfa5" stroke-width="2"/>
-    <rect x="112" y="74" width="16" height="16" rx="4" fill="#f6c453" stroke="#c79a2e" stroke-width="2"/>
-  </svg>
-  <style>@media(max-width:640px){#eid-deco svg{width:28px} #eid-deco svg:last-of-type{width:70px}}</style>
-</div>`;
-let timer=null;
-function clearAll(){
-  const d=FR.contentDocument; if(!d) return;
-  ['rm-css','eid-css','rm-deco','eid-deco'].forEach(id=>{const e=d.getElementById(id); if(e) e.remove();});
-  if(timer){clearInterval(timer); timer=null;}
+function mark(kind){
+  document.getElementById('b-ram').classList.toggle('on',kind==='ramadan');
+  document.getElementById('b-eid').classList.toggle('on',kind==='eid');
+  document.getElementById('b-off').classList.toggle('on',kind==='off');
+  const u=new URL(location.href); if(kind==='off'){u.searchParams.set('theme','off');}else{u.searchParams.set('theme',kind);}
+  history.replaceState(null,'',u.toString());
 }
-function apply(kind){
-  const d=FR.contentDocument; if(!d) return;
-  clearAll();
-  if(kind==='ramadan'){
-    d.head.insertAdjacentHTML('beforeend',CSS_RAM);
-    d.body.insertAdjacentHTML('beforeend',DECO_RAM);
-    const c=d.getElementById('rm-cannon');
-    if(c){const fire=()=>{c.classList.add('fire');setTimeout(()=>c.classList.remove('fire'),900);};
-      setTimeout(fire,1800); timer=setInterval(fire,9000);}
-  } else if(kind==='eid'){
-    d.head.insertAdjacentHTML('beforeend',CSS_EID);
-    d.body.insertAdjacentHTML('beforeend',DECO_EID);
-  }
-  ['b-ram','b-eid','b-off'].forEach(id=>document.getElementById(id).classList.remove('on'));
-  document.getElementById(kind==='ramadan'?'b-ram':kind==='eid'?'b-eid':'b-off').classList.add('on');
-  history.replaceState(null,'','?theme='+kind);
-}
-const start=new URLSearchParams(location.search).get('theme')||'ramadan';
-FR.addEventListener('load',()=>setTimeout(()=>apply(start),700));
-document.getElementById('b-ram').onclick=()=>apply('ramadan');
-document.getElementById('b-eid').onclick=()=>apply('eid');
-document.getElementById('b-off').onclick=()=>apply('off');
+const start=(new URLSearchParams(location.search).get('theme')||'ramadan').toLowerCase();
+FR.addEventListener('load',function(){ setTimeout(function(){ apply(start==='eid'?'eid':(start==='off'?'off':'ramadan')); },600); });
+document.getElementById('b-ram').addEventListener('click',function(){apply('ramadan');});
+document.getElementById('b-eid').addEventListener('click',function(){apply('eid');});
+document.getElementById('b-off').addEventListener('click',function(){apply('off');});
 </script>
 </body>
 </html>
