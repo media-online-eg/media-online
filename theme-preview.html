@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة ثيمات المناسبات — ميديا أون لاين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:#0a0e1d;color:#eef1ff}
+.pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;background:#121a3c;border-bottom:1px solid rgba(148,163,255,.28);font-size:13px}
+.pvbar b{color:#f6c453}
+.pvbar .sp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.pvbar button{font:inherit;font-weight:700;background:#161f47;color:#eef1ff;border:1px solid rgba(148,163,255,.3);border-radius:10px;padding:6px 11px;cursor:pointer}
+.pvbar button.on{border-color:#f6c453;color:#f6c453}
+.wrap{position:relative;height:calc(100% - 44px)}
+iframe{width:100%;height:100%;border:0;display:block;background:#0a0e1d}
+</style>
+</head>
+<body>
+<div class="pvbar">
+  <span><b>معاينة</b> — ثيمات المناسبات على الصفحة الرئيسية (تجربة غير منشورة)</span>
+  <span class="sp">
+    <button id="b-ram" type="button">رمضان</button>
+    <button id="b-eid" type="button">العيد</button>
+    <button id="b-off" type="button">بدون زينة</button>
+  </span>
+</div>
+<div class="wrap"><iframe id="fr" src="/media-online/" title="الصفحة الرئيسية بالثيم"></iframe></div>
+<script>
+const FR=document.getElementById('fr');
+const CSS_RAM=`
+<style id="rm-css">
+body{background-image:radial-gradient(900px 500px at 85% -80px, rgba(246,196,83,.16), transparent 60%),radial-gradient(800px 480px at 10% -60px, rgba(34,211,238,.14), transparent 60%) !important}
+.brand .t1{background:linear-gradient(90deg,#f6c453,#ffd98a) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+.ticker .lbl{background:linear-gradient(90deg,#f6c453,#e8a33d) !important;color:#241703 !important}
+.nb.on::after{background:linear-gradient(90deg,#f6c453,#e8a33d) !important}
+.mark{box-shadow:0 8px 24px rgba(246,196,83,.28),0 2px 6px rgba(0,0,0,.4) !important}
+</style>`;
+const DECO_RAM=`
+<div id="rm-deco" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:5">
+  <svg style="position:absolute;top:0;right:6%;width:44px" viewBox="0 0 60 120"><g fill="none" stroke="#f6c453" stroke-width="2"><line x1="30" y1="0" x2="30" y2="18"/><path d="M14 18h32"/></g><path d="M18 22h24l6 12v46l-6 12H18l-6-12V34z" fill="#1b2350" stroke="#f6c453" stroke-width="2"/><path d="M22 30h16l4 8v38l-4 8H22l-4-8V38z" fill="#f6c453" opacity=".22"/></svg>
+  <svg style="position:absolute;top:0;right:17%;width:44px" viewBox="0 0 60 120"><g fill="none" stroke="#e8a33d" stroke-width="2"><line x1="30" y1="0" x2="30" y2="14"/><path d="M16 14h28"/></g><path d="M19 18h22l5 11v40l-5 11H19l-5-11V29z" fill="#1b2350" stroke="#e8a33d" stroke-width="2"/><path d="M23 26h14l3 7v32l-3 7H23l-3-7V33z" fill="#e8a33d" opacity=".2"/></svg>
+  <svg style="position:absolute;top:0;left:8%;width:44px" viewBox="0 0 60 120"><g fill="none" stroke="#f6c453" stroke-width="2"><line x1="30" y1="0" x2="30" y2="20"/><path d="M15 20h30"/></g><path d="M18 24h24l6 12v44l-6 12H18l-6-12V36z" fill="#1b2350" stroke="#f6c453" stroke-width="2"/><path d="M22 32h16l4 8v36l-4 8H22l-4-8V40z" fill="#f6c453" opacity=".2"/></svg>
+  <svg id="rm-cannon" style="position:absolute;bottom:16px;left:16px;width:70px" viewBox="0 0 120 100">
+    <g stroke="#f6c453" stroke-width="3" fill="#1b2350"><rect x="18" y="52" width="66" height="18" rx="8"/><circle cx="34" cy="80" r="12"/><circle cx="70" cy="80" r="12"/><rect x="76" y="46" width="26" height="14" rx="6"/></g>
+    <circle class="flash" cx="108" cy="46" r="14" fill="#ffd98a" opacity="0"/><circle class="flash" cx="108" cy="46" r="24" fill="#f6c453" opacity="0"/>
+  </svg>
+  <style>.flash{transition:opacity .18s} #rm-cannon.fire .flash{opacity:.95} @media(max-width:640px){#rm-deco svg{width:30px}}</style>
+</div>`;
+const CSS_EID=`
+<style id="eid-css">
+body{background-image:radial-gradient(900px 500px at 85% -80px, rgba(34,211,238,.18), transparent 60%),radial-gradient(800px 480px at 10% -60px, rgba(255,183,197,.14), transparent 60%) !important}
+.brand .t1{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+.ticker .lbl{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important;color:#052026 !important}
+.nb.on::after{background:linear-gradient(90deg,#22d3ee,#a7f3d0) !important}
+.mark{box-shadow:0 8px 24px rgba(34,211,238,.3),0 2px 6px rgba(0,0,0,.4) !important}
+</style>`;
+const DECO_EID=`
+<div id="eid-deco" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:5">
+  <svg style="position:absolute;top:0;right:5%;width:40px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#22d3ee" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#a7f3d0"/></svg>
+  <svg style="position:absolute;top:0;right:13%;width:34px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#ffb7c5" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#ffb7c5"/></svg>
+  <svg style="position:absolute;top:0;right:20%;width:30px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#f6c453" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#f6c453"/></svg>
+  <svg style="position:absolute;top:0;left:6%;width:36px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#a7f3d0" opacity=".9"/><path d="M20 43l-3 12h6z" fill="#a7f3d0"/></svg>
+  <svg style="position:absolute;top:0;left:14%;width:30px" viewBox="0 0 40 60"><ellipse cx="20" cy="22" rx="15" ry="19" fill="#22d3ee" opacity=".85"/><path d="M20 43l-3 12h6z" fill="#22d3ee"/></svg>
+  <svg style="position:absolute;bottom:14px;left:14px;width:96px" viewBox="0 0 160 100">
+    <ellipse cx="80" cy="86" rx="66" ry="10" fill="#1b2350" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="52" cy="70" r="18" fill="#e9c99a" stroke="#b98b52" stroke-width="2"/><circle cx="52" cy="70" r="5" fill="#b98b52"/>
+    <circle cx="86" cy="72" r="17" fill="#e3bd88" stroke="#b98b52" stroke-width="2"/><circle cx="86" cy="72" r="4.5" fill="#b98b52"/>
+    <rect x="106" y="54" width="18" height="18" rx="4" fill="#ffb7c5" stroke="#d98fa0" stroke-width="2"/>
+    <rect x="128" y="60" width="16" height="16" rx="4" fill="#a7f3d0" stroke="#6fbfa5" stroke-width="2"/>
+    <rect x="112" y="74" width="16" height="16" rx="4" fill="#f6c453" stroke="#c79a2e" stroke-width="2"/>
+  </svg>
+  <style>@media(max-width:640px){#eid-deco svg{width:28px} #eid-deco svg:last-of-type{width:70px}}</style>
+</div>`;
+let timer=null;
+function clearAll(){
+  const d=FR.contentDocument; if(!d) return;
+  ['rm-css','eid-css','rm-deco','eid-deco'].forEach(id=>{const e=d.getElementById(id); if(e) e.remove();});
+  if(timer){clearInterval(timer); timer=null;}
+}
+function apply(kind){
+  const d=FR.contentDocument; if(!d) return;
+  clearAll();
+  if(kind==='ramadan'){
+    d.head.insertAdjacentHTML('beforeend',CSS_RAM);
+    d.body.insertAdjacentHTML('beforeend',DECO_RAM);
+    const c=d.getElementById('rm-cannon');
+    if(c){const fire=()=>{c.classList.add('fire');setTimeout(()=>c.classList.remove('fire'),900);};
+      setTimeout(fire,1800); timer=setInterval(fire,9000);}
+  } else if(kind==='eid'){
+    d.head.insertAdjacentHTML('beforeend',CSS_EID);
+    d.body.insertAdjacentHTML('beforeend',DECO_EID);
+  }
+  ['b-ram','b-eid','b-off'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById(kind==='ramadan'?'b-ram':kind==='eid'?'b-eid':'b-off').classList.add('on');
+  history.replaceState(null,'','?theme='+kind);
+}
+const start=new URLSearchParams(location.search).get('theme')||'ramadan';
+FR.addEventListener('load',()=>setTimeout(()=>apply(start),700));
+document.getElementById('b-ram').onclick=()=>apply('ramadan');
+document.getElementById('b-eid').onclick=()=>apply('eid');
+document.getElementById('b-off').onclick=()=>apply('off');
+</script>
+</body>
+</html>
