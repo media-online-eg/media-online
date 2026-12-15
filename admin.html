@@ -42,6 +42,12 @@ textarea{min-height:110px;resize:vertical}
 .note a{color:var(--c1);font-weight:800}
 .logout{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;display:block;margin:18px auto 0}
 </style>
+<link rel="manifest" href="admin-manifest.json">
+<meta name="theme-color" content="#0a0e1d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لوحة التحكم">
 </head>
 <body>
 <div class="wrap">
@@ -240,6 +246,13 @@ $("c-go").onclick=function(){
   });
 };
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/media-online/sw.js', { scope: '/media-online/' }).catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
