@@ -4,14 +4,12 @@
    - الملفات الثابتة (صور/خطوط/أنماط/سكربتات): النسخة المحفوظة مع تحديث في الخلفية.
    - لوحة التحكم (admin): الشبكة فقط، بلا أي كاش، حتى لا تظهر نسخة قديمة.
 */
-const CACHE = 'mo-site-v1';
+const CACHE = 'mo-site-v2';
 const PRECACHE = [
   '/media-online/',
   '/media-online/index.html',
   '/media-online/404.html',
-  '/media-online/manifest.json',
-  '/media-online/icons/icon-192.png',
-  '/media-online/icons/icon-512.png'
+  '/media-online/manifest.json'
 ];
 
 self.addEventListener('install', function (e) {
