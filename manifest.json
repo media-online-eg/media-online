@@ -1,0 +1,42 @@
+{
+ "id": "/media-online/",
+ "name": "ميديا أون لاين",
+ "short_name": "ميديا أون لاين",
+ "description": "بوابتك للتقنيات الرقمية الحديثة — أخبار ومعرفة عربية",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/media-online/?source=pwa",
+ "scope": "/media-online/",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "portrait-primary",
+ "background_color": "#0a0e1d",
+ "theme_color": "#0a0e1d",
+ "categories": [
+  "news",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
