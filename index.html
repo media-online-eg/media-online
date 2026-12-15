@@ -6,6 +6,12 @@
 <title>ميديا أون لاين | بوابتك للتقنيات الرقمية الحديثة</title>
 <meta name="description" content="ميديا أون لاين: منصة عربية للأخبار والمعرفة، تقنية وذكاء اصطناعي وأمن سيبراني وإعلام ورياضة واقتصاد وفنون وتنمية بشرية وصحة نفسية، ومعها «نور على نور» للأسئلة الدينية والقرآن الكريم، مع شروحات عملية وأدوات مجانية.">
 <link rel="alternate" type="application/rss+xml" title="ميديا أون لاين" href="feed.xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0e1d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ميديا أون لاين">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1132,6 +1138,13 @@ f.addEventListener('submit',function(e){e.preventDefault();var m=document.getEle
   .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){last=Date.now();f.reset();say('وصلتنا رسالتك، شكرًا لك.','ok')}else if(j&&/activat/i.test(j.message||'')){say('الصندوق في انتظار التفعيل من صاحب الموقع. لم تصل رسالتك بعد، راسلنا على البريد مؤقتًا.','er')}else{say('تعذر الإرسال الآن. جرّب لاحقًا أو راسلنا على البريد.','er')}})
   .catch(function(){say('تعذر الإرسال الآن. جرّب لاحقًا أو راسلنا على البريد.','er')}).then(function(){b.disabled=false});
 });})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/media-online/sw.js', { scope: '/media-online/' }).catch(function () {});
+  });
+}
 </script>
 </body>
         </html>
