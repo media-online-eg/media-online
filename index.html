@@ -1030,7 +1030,7 @@ setInterval(quranDay,60000);
     var shownQ=0;
     Array.prototype.forEach.call(g.children,function(c){
       var ok=(sub==='all')||c.getAttribute('data-sub')===sub;
-      c.style.display=ok?'':'none';
+      c.style.setProperty('display',ok?'':'none',ok?'':'important');
       if(ok)shownQ++;
     });
     if(sub==='quran'&&qc)qc.scrollIntoView({block:'center'});
