@@ -274,6 +274,7 @@ def page(title, desc, cat_name, date, body, cover, link, related, canonical, slu
 <footer>
 <span>ميديا أون لاين © 2026 — تصميم وتطوير: {author}</span>
 <span><a href="{site}articles/">كل المقالات</a> &nbsp; <a href="{site}feed.xml">RSS</a></span>
+<span><a href="https://bila-hudud.vercel.app/" target="_blank" rel="noopener">منصة تعليمية بلا حدود</a> &nbsp; <a href="https://media-online-eg.github.io/salati/" target="_blank" rel="noopener">تطبيق صلاتي</a></span>
 </footer>
 </div>
 {counter}
@@ -387,7 +388,7 @@ def main():
 <style>body{margin:0;background:#e8f3ff;color:#06182e;font-family:Tahoma,system-ui,sans-serif;line-height:2;padding:24px}
 a{color:#0a54c8;text-decoration:underline}h1{font-size:26px}li{margin:9px 0;font-size:16px}.d{color:#33496a;font-size:13px}
 .wrap{max-width:820px;margin:0 auto}%s</style></head><body><div class="wrap">
-<h1>كل المقالات</h1><ul>%s</ul><p><a href="%s">العودة للموقع</a></p></div></body></html>"""
+<h1>كل المقالات</h1><ul>%s</ul><p><a href="%s">العودة للموقع</a> &nbsp;|&nbsp; <a href="https://bila-hudud.vercel.app/" target="_blank" rel="noopener">منصة تعليمية بلا حدود</a> &nbsp; <a href="https://media-online-eg.github.io/salati/" target="_blank" rel="noopener">تطبيق صلاتي</a></p></div></body></html>"""
                 % (SITE, THEME_C, items, SITE))
     urls.append(SITE + "articles/")
     write_feed(arts)
