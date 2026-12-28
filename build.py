@@ -391,6 +391,9 @@ a{color:#0a54c8;text-decoration:underline}h1{font-size:26px}li{margin:9px 0;font
 <h1>كل المقالات</h1><ul>%s</ul><p><a href="%s">العودة للموقع</a> &nbsp;|&nbsp; <a href="https://bila-hudud.vercel.app/" target="_blank" rel="noopener">منصة تعليمية بلا حدود</a> &nbsp; <a href="https://media-online-eg.github.io/salati/" target="_blank" rel="noopener">تطبيق صلاتي</a></p></div></body></html>"""
                 % (SITE, THEME_C, items, SITE))
     urls.append(SITE + "articles/")
+    # صفحات قسم «نور على نور» — ثابتة، بتتضاف للسايت ماب في كل بناء
+    for _p in ("noor/adhan.html", "noor/dua.html", "noor/fadl.html", "noor/food.html", "noor/friday.html", "noor/hajj.html", "noor/home.html", "noor/illness.html", "noor/index.html", "noor/istighfar.html", "noor/jawami.html", "noor/market.html", "noor/masa.html", "noor/masjid.html", "noor/names.html", "noor/prayer.html", "noor/rain.html", "noor/rajab.html", "noor/ruqyah.html", "noor/sabah.html", "noor/sleep.html", "noor/tasbeeh.html", "noor/toilet.html", "noor/travel.html", "noor/worry.html", "noor/wudu.html"):
+        urls.append(SITE + _p)
     write_feed(arts)
     write_404()
     write_videos()
